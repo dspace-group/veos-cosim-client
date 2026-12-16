@@ -50,7 +50,9 @@ struct TcpChannelParam {
     return values;
 }
 
-void EstablishConnection(const TcpChannelParam& param, std::unique_ptr<Channel>& connectChannel, std::unique_ptr<Channel>& acceptChannel)
+void EstablishConnection(const TcpChannelParam& param,
+                         std::unique_ptr<Channel>& connectChannel,
+                         std::unique_ptr<Channel>& acceptChannel)
 {
     const char* ipAddress = GetLoopBackAddress(param.addressFamily);
 
@@ -128,9 +130,12 @@ TEST(TestTcpChannelFrameSize, RejectsBufferedFrameSmallerThanHeader)
     TestRejectsInvalidBufferedFrameSize(0);
 }
 
-INSTANTIATE_TEST_SUITE_P(, TestTcpChannel, testing::ValuesIn(GetTcpChannelTestParameters()), [](const testing::TestParamInfo<TestTcpChannel::ParamType>& info) {
-    return fmt::format("{}_{}", info.param.addressFamily, info.param.access);
-});
+INSTANTIATE_TEST_SUITE_P(,
+                         TestTcpChannel,
+                         testing::ValuesIn(GetTcpChannelTestParameters()),
+                         [](const testing::TestParamInfo<TestTcpChannel::ParamType>& info) {
+                             return fmt::format("{}_{}", info.param.addressFamily, info.param.access);
+                         });
 
 TEST_F(TestTcpChannel, StartServerWithoutListenAddressesShouldNotListen)
 {
@@ -167,7 +172,8 @@ TEST_F(TestTcpChannel, StartServerWithOverlappingListenAddressesShouldFail)
         GTEST_SKIP() << "IPv4 is required.";
     }
 
-    for (const std::vector<std::string>& listenAddresses : std::vector<std::vector<std::string>>{{"127.0.0.1", "127.0.0.1"}, {"0.0.0.0", "127.0.0.1"}}) {
+    for (const std::vector<std::string>& listenAddresses :
+         std::vector<std::vector<std::string>>{{"127.0.0.1", "127.0.0.1"}, {"0.0.0.0", "127.0.0.1"}}) {
         // Arrange
         std::unique_ptr<ChannelServer> server;
 

@@ -13,7 +13,8 @@ template <typename Lhs, typename Rhs>
 {
     using Left = std::remove_cv_t<std::remove_reference_t<Lhs>>;
     using Right = std::remove_cv_t<std::remove_reference_t<Rhs>>;
-    if constexpr (std::is_integral_v<Left> && std::is_integral_v<Right> && std::is_signed_v<Left> != std::is_signed_v<Right>) {
+    if constexpr (std::is_integral_v<Left> && std::is_integral_v<Right> &&
+                  std::is_signed_v<Left> != std::is_signed_v<Right>) {
         return std::is_signed_v<decltype(Left{} + Right{})>;
     }
     return true;

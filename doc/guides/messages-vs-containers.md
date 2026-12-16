@@ -14,7 +14,8 @@
 For each supported bus type, DsVeosCoSim offers two related API families:
 
 - message APIs, for example [DsVeosCoSim_ReceiveCanMessage](../api-reference/functions/DsVeosCoSim_ReceiveCanMessage.md)
-- message-container APIs, for example [DsVeosCoSim_ReceiveCanMessageContainer](../api-reference/functions/DsVeosCoSim_ReceiveCanMessageContainer.md)
+- message-container APIs, for example
+  [DsVeosCoSim_ReceiveCanMessageContainer](../api-reference/functions/DsVeosCoSim_ReceiveCanMessageContainer.md)
 
 Both represent received or transmitted bus data, but they use different public data structures.
 
@@ -37,7 +38,8 @@ Use message-container APIs if:
 ## Selection Rules
 
 - Choose one representation per bus type per connection when possible.
-- Do not register both a message callback and a message-container callback for the same bus type unless you explicitly want the container callback to take precedence.
+- Do not register both a message callback and a message-container callback for the same bus type unless you explicitly
+  want the container callback to take precedence.
 - Do not mix receive callbacks and pull-based receive functions for the same data kind on the same connection.
 
 ## Recommended Approach

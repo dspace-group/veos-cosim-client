@@ -13,16 +13,20 @@
 
 ## Introduction
 
-dSPACE provides the VEOS co-simulation interface for implementing co-simulations with VEOS. This lets you couple VEOS with domain-specific simulators,
+dSPACE provides the VEOS co-simulation interface for implementing co-simulations with VEOS. This lets you couple VEOS
+with domain-specific simulators,
 such as data replay tools and sensor signal simulators.
 
-The co-simulation interface enables the exchange of simulated CAN, LIN, and Ethernet bus messages as well as I/O signals.
+The co-simulation interface enables the exchange of simulated CAN, LIN, and Ethernet bus messages as well as
+I/O signals.
 
 ## Co-simulation architecture
 
-Co-simulation with VEOS is implemented in a client-server architecture, where the VEOS Simulator provides the overall simulation time for all co-simulation participants.
+Co-simulation with VEOS is implemented in a client-server architecture, where the VEOS Simulator provides the overall
+simulation time for all co-simulation participants.
 
-Each participant uses a co-simulation (CoSim) client to connect via TCP to a CoSim server that runs in the VEOS Simulator. Refer to the following illustration.
+Each participant uses a co-simulation (CoSim) client to connect via TCP to a CoSim server that runs in the VEOS
+Simulator. Refer to the following illustration.
 
 ```mermaid
 flowchart TB
@@ -64,8 +68,10 @@ For more information, refer to [Basics on CoSim Servers](basics-servers.md).
 
 ### CoSim client
 
-Each co-simulation participant uses a CoSim client to connect to one or more CoSim servers. The CoSim client is set up via C++ source code and CMake.
-Alternatively, it can be set up as a dynamic library if you want to work with the co-simulation interface via Python, for example.
+Each co-simulation participant uses a CoSim client to connect to one or more CoSim servers. The CoSim client is set up
+via C++ source code and CMake.
+Alternatively, it can be set up as a dynamic library if you want to work with the co-simulation interface via Python,
+for example.
 
 For more information, refer to [Basics on CoSim Clients](basics-clients.md).
 

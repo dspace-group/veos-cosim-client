@@ -50,14 +50,20 @@ namespace {
         return CreateOk();
     }
 
-    int32_t sizeNeeded = MultiByteToWideChar(CP_UTF8, 0, utf8String.c_str(), static_cast<int32_t>(utf8String.size()), nullptr, 0);
+    int32_t sizeNeeded =
+        MultiByteToWideChar(CP_UTF8, 0, utf8String.c_str(), static_cast<int32_t>(utf8String.size()), nullptr, 0);
     if (sizeNeeded <= 0) {
         LogError(GetLastWindowsError(), "Could not convert UTF-8 string to wide string.");
         return CreateError();
     }
 
     utf16String.resize(static_cast<size_t>(sizeNeeded));
-    sizeNeeded = MultiByteToWideChar(CP_UTF8, 0, utf8String.c_str(), static_cast<int32_t>(utf8String.size()), utf16String.data(), sizeNeeded);
+    sizeNeeded = MultiByteToWideChar(CP_UTF8,
+                                     0,
+                                     utf8String.c_str(),
+                                     static_cast<int32_t>(utf8String.size()),
+                                     utf16String.data(),
+                                     sizeNeeded);
     if (sizeNeeded <= 0) {
         LogError(GetLastWindowsError(), "Could not convert UTF-8 string to wide string.");
         return CreateError();
@@ -277,7 +283,8 @@ SharedMemory& SharedMemory::operator=(SharedMemory&& other) noexcept
 
     DWORD sizeHigh{};
     auto sizeLow = static_cast<DWORD>(size);
-    Handle handle(CreateFileMappingW(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, sizeHigh, sizeLow, fullName.c_str()));
+    Handle handle(
+        CreateFileMappingW(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, sizeHigh, sizeLow, fullName.c_str()));
     if (!handle.IsValid()) {
         LogError(GetLastWindowsError(), "Could not create or open shared memory.");
         return CreateError();
@@ -338,7 +345,11 @@ void SharedMemory::Close()
     return _data != nullptr && _handle.IsValid();
 }
 
-ShmPipePart::ShmPipePart(NamedEvent newDataEvent, NamedEvent newSpaceEvent, SharedMemory sharedMemory, bool isWriter, bool isServer)
+ShmPipePart::ShmPipePart(NamedEvent newDataEvent,
+                         NamedEvent newSpaceEvent,
+                         SharedMemory sharedMemory,
+                         bool isWriter,
+                         bool isServer)
     : _newDataEvent(std::move(newDataEvent))
     , _newSpaceEvent(std::move(newSpaceEvent))
     , _sharedMemory(std::move(sharedMemory))
@@ -552,7 +563,8 @@ void ShmPipePart::Disconnect() const
     }
 
     if (!_counterPartProcess.IsValid()) {
-        _counterPartProcess = Handle(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, counterPartPid));
+        _counterPartProcess =
+            Handle(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, counterPartPid));
         if (!_counterPartProcess.IsValid()) {
             return CreateNotConnected();
         }
@@ -678,7 +690,8 @@ void ShmPipePart::Disconnect() const
     _counterPartDetectionStart = {};
 
     if (!_counterPartProcess.IsValid()) {
-        _counterPartProcess = Handle(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, counterPartPid));
+        _counterPartProcess =
+            Handle(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, counterPartPid));
     }
 
     if (IsProcessRunning(_counterPartProcess)) {
@@ -702,13 +715,15 @@ void ShmPipePart::SetOwnPid(uint32_t pid) const
 [[nodiscard]] uint32_t ShmPipePart::GetOwnPid() const
 {
     auto& header = *_sharedMemory.As<Header>();
-    return _isServer ? header.serverPid.load(std::memory_order_acquire) : header.clientPid.load(std::memory_order_acquire);
+    return _isServer ? header.serverPid.load(std::memory_order_acquire)
+                     : header.clientPid.load(std::memory_order_acquire);
 }
 
 [[nodiscard]] uint32_t ShmPipePart::GetCounterPartPid() const
 {
     auto& header = *_sharedMemory.As<Header>();
-    return _isServer ? header.clientPid.load(std::memory_order_acquire) : header.serverPid.load(std::memory_order_acquire);
+    return _isServer ? header.clientPid.load(std::memory_order_acquire)
+                     : header.serverPid.load(std::memory_order_acquire);
 }
 
 [[nodiscard]] bool ShmPipePart::HasCounterPartDisconnected() const

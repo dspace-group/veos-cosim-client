@@ -353,92 +353,115 @@ void InitializeCallbacks(Callbacks& newCallbacks, const DsVeosCoSim_Callbacks& c
     void* userData = callbacks.userData;
 
     if (auto cb = callbacks.canMessageReceivedCallback) {
-        newCallbacks.canMessageReceivedCallback = [cb, userData](SimulationTime simulationTime, const CanController& controller, const CanMessage& message) {
-            cb(simulationTime.count(), Convert(&controller), Convert(&message), userData);
-        };
+        newCallbacks.canMessageReceivedCallback =
+            [cb, userData](SimulationTime simulationTime, const CanController& controller, const CanMessage& message) {
+                cb(simulationTime.count(), Convert(&controller), Convert(&message), userData);
+            };
     }
 
     if (auto cb = callbacks.canMessageContainerReceivedCallback) {
-        newCallbacks.canMessageContainerReceivedCallback =
-            [cb, userData](SimulationTime simulationTime, const CanController& canController, const CanMessageContainer& messageContainer) {
-                cb(simulationTime.count(), Convert(&canController), Convert(&messageContainer), userData);
-            };
-    }
-
-    if (auto cb = callbacks.ethMessageReceivedCallback) {
-        newCallbacks.ethMessageReceivedCallback = [cb, userData](SimulationTime simulationTime, const EthController& controller, const EthMessage& message) {
-            cb(simulationTime.count(), Convert(&controller), Convert(&message), userData);
+        newCallbacks.canMessageContainerReceivedCallback = [cb, userData](SimulationTime simulationTime,
+                                                                          const CanController& canController,
+                                                                          const CanMessageContainer& messageContainer) {
+            cb(simulationTime.count(), Convert(&canController), Convert(&messageContainer), userData);
         };
     }
 
-    if (auto cb = callbacks.ethMessageContainerReceivedCallback) {
-        newCallbacks.ethMessageContainerReceivedCallback =
-            [cb, userData](SimulationTime simulationTime, const EthController& controller, const EthMessageContainer& messageContainer) {
-                cb(simulationTime.count(), Convert(&controller), Convert(&messageContainer), userData);
+    if (auto cb = callbacks.ethMessageReceivedCallback) {
+        newCallbacks.ethMessageReceivedCallback =
+            [cb, userData](SimulationTime simulationTime, const EthController& controller, const EthMessage& message) {
+                cb(simulationTime.count(), Convert(&controller), Convert(&message), userData);
             };
     }
 
+    if (auto cb = callbacks.ethMessageContainerReceivedCallback) {
+        newCallbacks.ethMessageContainerReceivedCallback = [cb, userData](SimulationTime simulationTime,
+                                                                          const EthController& controller,
+                                                                          const EthMessageContainer& messageContainer) {
+            cb(simulationTime.count(), Convert(&controller), Convert(&messageContainer), userData);
+        };
+    }
+
     if (auto cb = callbacks.linMessageReceivedCallback) {
-        newCallbacks.linMessageReceivedCallback = [cb, userData](SimulationTime simulationTime, const LinController& linController, const LinMessage& message) {
+        newCallbacks.linMessageReceivedCallback = [cb, userData](SimulationTime simulationTime,
+                                                                 const LinController& linController,
+                                                                 const LinMessage& message) {
             cb(simulationTime.count(), Convert(&linController), Convert(&message), userData);
         };
     }
 
     if (auto cb = callbacks.linMessageContainerReceivedCallback) {
-        newCallbacks.linMessageContainerReceivedCallback =
-            [cb, userData](SimulationTime simulationTime, const LinController& controller, const LinMessageContainer& messageContainer) {
-                cb(simulationTime.count(), Convert(&controller), Convert(&messageContainer), userData);
-            };
+        newCallbacks.linMessageContainerReceivedCallback = [cb, userData](SimulationTime simulationTime,
+                                                                          const LinController& controller,
+                                                                          const LinMessageContainer& messageContainer) {
+            cb(simulationTime.count(), Convert(&controller), Convert(&messageContainer), userData);
+        };
     }
 
     if (auto cb = callbacks.frMessageReceivedCallback) {
-        newCallbacks.frMessageReceivedCallback = [cb, userData](SimulationTime simulationTime, const FrController& controller, const FrMessage& message) {
-            cb(simulationTime.count(), Convert(&controller), Convert(&message), userData);
-        };
-    }
-
-    if (auto cb = callbacks.frMessageContainerReceivedCallback) {
-        newCallbacks.frMessageContainerReceivedCallback =
-            [cb, userData](SimulationTime simulationTime, const FrController& controller, const FrMessageContainer& messageContainer) {
-                cb(simulationTime.count(), Convert(&controller), Convert(&messageContainer), userData);
+        newCallbacks.frMessageReceivedCallback =
+            [cb, userData](SimulationTime simulationTime, const FrController& controller, const FrMessage& message) {
+                cb(simulationTime.count(), Convert(&controller), Convert(&message), userData);
             };
     }
 
-    if (auto cb = callbacks.incomingSignalChangedCallback) {
-        newCallbacks.incomingSignalChangedCallback = [cb,
-                                                      userData](SimulationTime simulationTime, const IoSignal& ioSignal, uint32_t length, const void* value) {
-            cb(simulationTime.count(), Convert(&ioSignal), length, value, userData);
+    if (auto cb = callbacks.frMessageContainerReceivedCallback) {
+        newCallbacks.frMessageContainerReceivedCallback = [cb, userData](SimulationTime simulationTime,
+                                                                         const FrController& controller,
+                                                                         const FrMessageContainer& messageContainer) {
+            cb(simulationTime.count(), Convert(&controller), Convert(&messageContainer), userData);
         };
     }
 
+    if (auto cb = callbacks.incomingSignalChangedCallback) {
+        newCallbacks.incomingSignalChangedCallback =
+            [cb,
+             userData](SimulationTime simulationTime, const IoSignal& ioSignal, uint32_t length, const void* value) {
+                cb(simulationTime.count(), Convert(&ioSignal), length, value, userData);
+            };
+    }
+
     if (auto cb = callbacks.simulationStartedCallback) {
-        newCallbacks.simulationStartedCallback = [cb, userData](SimulationTime simulationTime) { cb(simulationTime.count(), userData); };
+        newCallbacks.simulationStartedCallback = [cb, userData](SimulationTime simulationTime) {
+            cb(simulationTime.count(), userData);
+        };
     }
 
     if (auto cb = callbacks.simulationStoppedCallback) {
-        newCallbacks.simulationStoppedCallback = [cb, userData](SimulationTime simulationTime) { cb(simulationTime.count(), userData); };
+        newCallbacks.simulationStoppedCallback = [cb, userData](SimulationTime simulationTime) {
+            cb(simulationTime.count(), userData);
+        };
     }
 
     if (auto cb = callbacks.simulationPausedCallback) {
-        newCallbacks.simulationPausedCallback = [cb, userData](SimulationTime simulationTime) { cb(simulationTime.count(), userData); };
+        newCallbacks.simulationPausedCallback = [cb, userData](SimulationTime simulationTime) {
+            cb(simulationTime.count(), userData);
+        };
     }
 
     if (auto cb = callbacks.simulationContinuedCallback) {
-        newCallbacks.simulationContinuedCallback = [cb, userData](SimulationTime simulationTime) { cb(simulationTime.count(), userData); };
+        newCallbacks.simulationContinuedCallback = [cb, userData](SimulationTime simulationTime) {
+            cb(simulationTime.count(), userData);
+        };
     }
 
     if (auto cb = callbacks.simulationTerminatedCallback) {
-        newCallbacks.simulationTerminatedCallback = [cb, userData](SimulationTime simulationTime, TerminateReason reason) {
+        newCallbacks.simulationTerminatedCallback = [cb, userData](SimulationTime simulationTime,
+                                                                   TerminateReason reason) {
             cb(simulationTime.count(), Convert(reason), userData);
         };
     }
 
     if (auto cb = callbacks.simulationBeginStepCallback) {
-        newCallbacks.simulationBeginStepCallback = [cb, userData](SimulationTime simulationTime) { cb(simulationTime.count(), userData); };
+        newCallbacks.simulationBeginStepCallback = [cb, userData](SimulationTime simulationTime) {
+            cb(simulationTime.count(), userData);
+        };
     }
 
     if (auto cb = callbacks.simulationEndStepCallback) {
-        newCallbacks.simulationEndStepCallback = [cb, userData](SimulationTime simulationTime) { cb(simulationTime.count(), userData); };
+        newCallbacks.simulationEndStepCallback = [cb, userData](SimulationTime simulationTime) {
+            cb(simulationTime.count(), userData);
+        };
     }
 }
 
@@ -506,7 +529,8 @@ DsVeosCoSim_Result DsVeosCoSim_Disconnect(DsVeosCoSim_Handle handle)
     return DsVeosCoSim_Result_Ok;
 }
 
-DsVeosCoSim_Result DsVeosCoSim_GetConnectionState(DsVeosCoSim_Handle handle, DsVeosCoSim_ConnectionState* connectionState)
+DsVeosCoSim_Result DsVeosCoSim_GetConnectionState(DsVeosCoSim_Handle handle,
+                                                  DsVeosCoSim_ConnectionState* connectionState)
 {
     CheckNotNull(handle);
     CheckNotNull(connectionState);
@@ -541,7 +565,9 @@ DsVeosCoSim_Result DsVeosCoSim_StartPollingBasedCoSimulation(DsVeosCoSim_Handle 
     return Convert(client->StartPollingBasedCoSimulation(newCallbacks));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_PollCommand(DsVeosCoSim_Handle handle, DsVeosCoSim_SimulationTime* simulationTime, DsVeosCoSim_Command* command)
+DsVeosCoSim_Result DsVeosCoSim_PollCommand(DsVeosCoSim_Handle handle,
+                                           DsVeosCoSim_SimulationTime* simulationTime,
+                                           DsVeosCoSim_Command* command)
 {
     CheckNotNull(handle);
     CheckNotNull(simulationTime);
@@ -575,7 +601,8 @@ DsVeosCoSim_Result DsVeosCoSim_FinishCommand(DsVeosCoSim_Handle handle)
     return Convert(client->FinishCommand());
 }
 
-DsVeosCoSim_Result DsVeosCoSim_SetNextSimulationTime(DsVeosCoSim_Handle handle, DsVeosCoSim_SimulationTime simulationTime)
+DsVeosCoSim_Result DsVeosCoSim_SetNextSimulationTime(DsVeosCoSim_Handle handle,
+                                                     DsVeosCoSim_SimulationTime simulationTime)
 {
     CheckNotNull(handle);
 
@@ -594,7 +621,9 @@ DsVeosCoSim_Result DsVeosCoSim_GetStepSize(DsVeosCoSim_Handle handle, DsVeosCoSi
     return Convert(client->GetStepSize(*Convert(stepSize)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_GetIncomingSignals(DsVeosCoSim_Handle handle, uint32_t* incomingSignalsCount, const DsVeosCoSim_IoSignal** incomingSignals)
+DsVeosCoSim_Result DsVeosCoSim_GetIncomingSignals(DsVeosCoSim_Handle handle,
+                                                  uint32_t* incomingSignalsCount,
+                                                  const DsVeosCoSim_IoSignal** incomingSignals)
 {
     CheckNotNull(handle);
     CheckNotNull(incomingSignalsCount);
@@ -605,7 +634,10 @@ DsVeosCoSim_Result DsVeosCoSim_GetIncomingSignals(DsVeosCoSim_Handle handle, uin
     return Convert(client->GetIncomingSignals(*incomingSignalsCount, *Convert(incomingSignals)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_ReadIncomingSignal(DsVeosCoSim_Handle handle, DsVeosCoSim_IoSignalId incomingSignalId, uint32_t* length, void* value)
+DsVeosCoSim_Result DsVeosCoSim_ReadIncomingSignal(DsVeosCoSim_Handle handle,
+                                                  DsVeosCoSim_IoSignalId incomingSignalId,
+                                                  uint32_t* length,
+                                                  void* value)
 {
     CheckNotNull(handle);
     CheckNotNull(length);
@@ -616,7 +648,9 @@ DsVeosCoSim_Result DsVeosCoSim_ReadIncomingSignal(DsVeosCoSim_Handle handle, DsV
     return Convert(client->Read(Convert(incomingSignalId), *length, value));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_GetOutgoingSignals(DsVeosCoSim_Handle handle, uint32_t* outgoingSignalsCount, const DsVeosCoSim_IoSignal** outgoingSignals)
+DsVeosCoSim_Result DsVeosCoSim_GetOutgoingSignals(DsVeosCoSim_Handle handle,
+                                                  uint32_t* outgoingSignalsCount,
+                                                  const DsVeosCoSim_IoSignal** outgoingSignals)
 {
     CheckNotNull(handle);
     CheckNotNull(outgoingSignalsCount);
@@ -627,7 +661,10 @@ DsVeosCoSim_Result DsVeosCoSim_GetOutgoingSignals(DsVeosCoSim_Handle handle, uin
     return Convert(client->GetOutgoingSignals(*outgoingSignalsCount, *Convert(outgoingSignals)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_WriteOutgoingSignal(DsVeosCoSim_Handle handle, DsVeosCoSim_IoSignalId outgoingSignalId, uint32_t length, const void* value)
+DsVeosCoSim_Result DsVeosCoSim_WriteOutgoingSignal(DsVeosCoSim_Handle handle,
+                                                   DsVeosCoSim_IoSignalId outgoingSignalId,
+                                                   uint32_t length,
+                                                   const void* value)
 {
     CheckNotNull(handle);
     if (length > 0) {
@@ -639,7 +676,9 @@ DsVeosCoSim_Result DsVeosCoSim_WriteOutgoingSignal(DsVeosCoSim_Handle handle, Ds
     return Convert(client->Write(Convert(outgoingSignalId), length, value));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_GetCanControllers(DsVeosCoSim_Handle handle, uint32_t* canControllersCount, const DsVeosCoSim_CanController** canControllers)
+DsVeosCoSim_Result DsVeosCoSim_GetCanControllers(DsVeosCoSim_Handle handle,
+                                                 uint32_t* canControllersCount,
+                                                 const DsVeosCoSim_CanController** canControllers)
 {
     CheckNotNull(handle);
     CheckNotNull(canControllersCount);
@@ -660,7 +699,8 @@ DsVeosCoSim_Result DsVeosCoSim_ReceiveCanMessage(DsVeosCoSim_Handle handle, DsVe
     return Convert(client->Receive(*Convert(message)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_ReceiveCanMessageContainer(DsVeosCoSim_Handle handle, DsVeosCoSim_CanMessageContainer* messageContainer)
+DsVeosCoSim_Result DsVeosCoSim_ReceiveCanMessageContainer(DsVeosCoSim_Handle handle,
+                                                          DsVeosCoSim_CanMessageContainer* messageContainer)
 {
     CheckNotNull(handle);
     CheckNotNull(messageContainer);
@@ -680,7 +720,8 @@ DsVeosCoSim_Result DsVeosCoSim_TransmitCanMessage(DsVeosCoSim_Handle handle, con
     return Convert(client->Transmit(*Convert(message)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_TransmitCanMessageContainer(DsVeosCoSim_Handle handle, const DsVeosCoSim_CanMessageContainer* messageContainer)
+DsVeosCoSim_Result DsVeosCoSim_TransmitCanMessageContainer(DsVeosCoSim_Handle handle,
+                                                           const DsVeosCoSim_CanMessageContainer* messageContainer)
 {
     CheckNotNull(handle);
     CheckNotNull(messageContainer);
@@ -690,7 +731,9 @@ DsVeosCoSim_Result DsVeosCoSim_TransmitCanMessageContainer(DsVeosCoSim_Handle ha
     return Convert(client->Transmit(*Convert(messageContainer)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_GetEthControllers(DsVeosCoSim_Handle handle, uint32_t* ethControllersCount, const DsVeosCoSim_EthController** ethControllers)
+DsVeosCoSim_Result DsVeosCoSim_GetEthControllers(DsVeosCoSim_Handle handle,
+                                                 uint32_t* ethControllersCount,
+                                                 const DsVeosCoSim_EthController** ethControllers)
 {
     CheckNotNull(handle);
     CheckNotNull(ethControllersCount);
@@ -711,7 +754,8 @@ DsVeosCoSim_Result DsVeosCoSim_ReceiveEthMessage(DsVeosCoSim_Handle handle, DsVe
     return Convert(client->Receive(*Convert(message)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_ReceiveEthMessageContainer(DsVeosCoSim_Handle handle, DsVeosCoSim_EthMessageContainer* messageContainer)
+DsVeosCoSim_Result DsVeosCoSim_ReceiveEthMessageContainer(DsVeosCoSim_Handle handle,
+                                                          DsVeosCoSim_EthMessageContainer* messageContainer)
 {
     CheckNotNull(handle);
     CheckNotNull(messageContainer);
@@ -731,7 +775,8 @@ DsVeosCoSim_Result DsVeosCoSim_TransmitEthMessage(DsVeosCoSim_Handle handle, con
     return Convert(client->Transmit(*Convert(message)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_TransmitEthMessageContainer(DsVeosCoSim_Handle handle, const DsVeosCoSim_EthMessageContainer* messageContainer)
+DsVeosCoSim_Result DsVeosCoSim_TransmitEthMessageContainer(DsVeosCoSim_Handle handle,
+                                                           const DsVeosCoSim_EthMessageContainer* messageContainer)
 {
     CheckNotNull(handle);
     CheckNotNull(messageContainer);
@@ -741,7 +786,9 @@ DsVeosCoSim_Result DsVeosCoSim_TransmitEthMessageContainer(DsVeosCoSim_Handle ha
     return Convert(client->Transmit(*Convert(messageContainer)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_GetLinControllers(DsVeosCoSim_Handle handle, uint32_t* linControllersCount, const DsVeosCoSim_LinController** linControllers)
+DsVeosCoSim_Result DsVeosCoSim_GetLinControllers(DsVeosCoSim_Handle handle,
+                                                 uint32_t* linControllersCount,
+                                                 const DsVeosCoSim_LinController** linControllers)
 {
     CheckNotNull(handle);
     CheckNotNull(linControllersCount);
@@ -762,7 +809,8 @@ DsVeosCoSim_Result DsVeosCoSim_ReceiveLinMessage(DsVeosCoSim_Handle handle, DsVe
     return Convert(client->Receive(*Convert(message)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_ReceiveLinMessageContainer(DsVeosCoSim_Handle handle, DsVeosCoSim_LinMessageContainer* messageContainer)
+DsVeosCoSim_Result DsVeosCoSim_ReceiveLinMessageContainer(DsVeosCoSim_Handle handle,
+                                                          DsVeosCoSim_LinMessageContainer* messageContainer)
 {
     CheckNotNull(handle);
     CheckNotNull(messageContainer);
@@ -782,7 +830,8 @@ DsVeosCoSim_Result DsVeosCoSim_TransmitLinMessage(DsVeosCoSim_Handle handle, con
     return Convert(client->Transmit(*Convert(message)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_TransmitLinMessageContainer(DsVeosCoSim_Handle handle, const DsVeosCoSim_LinMessageContainer* messageContainer)
+DsVeosCoSim_Result DsVeosCoSim_TransmitLinMessageContainer(DsVeosCoSim_Handle handle,
+                                                           const DsVeosCoSim_LinMessageContainer* messageContainer)
 {
     CheckNotNull(handle);
     CheckNotNull(messageContainer);
@@ -792,7 +841,9 @@ DsVeosCoSim_Result DsVeosCoSim_TransmitLinMessageContainer(DsVeosCoSim_Handle ha
     return Convert(client->Transmit(*Convert(messageContainer)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_GetFrControllers(DsVeosCoSim_Handle handle, uint32_t* frControllersCount, const DsVeosCoSim_FrController** frControllers)
+DsVeosCoSim_Result DsVeosCoSim_GetFrControllers(DsVeosCoSim_Handle handle,
+                                                uint32_t* frControllersCount,
+                                                const DsVeosCoSim_FrController** frControllers)
 {
     CheckNotNull(handle);
     CheckNotNull(frControllersCount);
@@ -813,7 +864,8 @@ DsVeosCoSim_Result DsVeosCoSim_ReceiveFrMessage(DsVeosCoSim_Handle handle, DsVeo
     return Convert(client->Receive(*Convert(message)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_ReceiveFrMessageContainer(DsVeosCoSim_Handle handle, DsVeosCoSim_FrMessageContainer* messageContainer)
+DsVeosCoSim_Result DsVeosCoSim_ReceiveFrMessageContainer(DsVeosCoSim_Handle handle,
+                                                         DsVeosCoSim_FrMessageContainer* messageContainer)
 {
     CheckNotNull(handle);
     CheckNotNull(messageContainer);
@@ -833,7 +885,8 @@ DsVeosCoSim_Result DsVeosCoSim_TransmitFrMessage(DsVeosCoSim_Handle handle, cons
     return Convert(client->Transmit(*Convert(message)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_TransmitFrMessageContainer(DsVeosCoSim_Handle handle, const DsVeosCoSim_FrMessageContainer* messageContainer)
+DsVeosCoSim_Result DsVeosCoSim_TransmitFrMessageContainer(DsVeosCoSim_Handle handle,
+                                                          const DsVeosCoSim_FrMessageContainer* messageContainer)
 {
     CheckNotNull(handle);
     CheckNotNull(messageContainer);
@@ -879,7 +932,8 @@ DsVeosCoSim_Result DsVeosCoSim_ContinueSimulation(DsVeosCoSim_Handle handle)
     return Convert(client->Continue());
 }
 
-DsVeosCoSim_Result DsVeosCoSim_TerminateSimulation(DsVeosCoSim_Handle handle, DsVeosCoSim_TerminateReason terminateReason)
+DsVeosCoSim_Result DsVeosCoSim_TerminateSimulation(DsVeosCoSim_Handle handle,
+                                                   DsVeosCoSim_TerminateReason terminateReason)
 {
     CheckNotNull(handle);
 
@@ -888,7 +942,8 @@ DsVeosCoSim_Result DsVeosCoSim_TerminateSimulation(DsVeosCoSim_Handle handle, Ds
     return Convert(client->Terminate(Convert(terminateReason)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_GetCurrentSimulationTime(DsVeosCoSim_Handle handle, DsVeosCoSim_SimulationTime* simulationTime)
+DsVeosCoSim_Result DsVeosCoSim_GetCurrentSimulationTime(DsVeosCoSim_Handle handle,
+                                                        DsVeosCoSim_SimulationTime* simulationTime)
 {
     CheckNotNull(handle);
     CheckNotNull(simulationTime);
@@ -898,7 +953,8 @@ DsVeosCoSim_Result DsVeosCoSim_GetCurrentSimulationTime(DsVeosCoSim_Handle handl
     return Convert(client->GetCurrentSimulationTime(*Convert(simulationTime)));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_GetSimulationState(DsVeosCoSim_Handle handle, DsVeosCoSim_SimulationState* simulationState)
+DsVeosCoSim_Result DsVeosCoSim_GetSimulationState(DsVeosCoSim_Handle handle,
+                                                  DsVeosCoSim_SimulationState* simulationState)
 {
     CheckNotNull(handle);
     CheckNotNull(simulationState);
@@ -971,7 +1027,9 @@ size_t DsVeosCoSim_GetDataTypeSize(DsVeosCoSim_DataType dataType)
     return GetDataTypeSize(Convert(dataType));
 }
 
-DsVeosCoSim_Result DsVeosCoSim_WriteCanMessageContainerToMessage(const DsVeosCoSim_CanMessageContainer* messageContainer, DsVeosCoSim_CanMessage* message)
+DsVeosCoSim_Result DsVeosCoSim_WriteCanMessageContainerToMessage(
+    const DsVeosCoSim_CanMessageContainer* messageContainer,
+    DsVeosCoSim_CanMessage* message)
 {
     CheckNotNull(messageContainer);
     CheckNotNull(message);
@@ -981,7 +1039,8 @@ DsVeosCoSim_Result DsVeosCoSim_WriteCanMessageContainerToMessage(const DsVeosCoS
     return DsVeosCoSim_Result_Ok;
 }
 
-DsVeosCoSim_Result DsVeosCoSim_WriteCanMessageToMessageContainer(const DsVeosCoSim_CanMessage* message, DsVeosCoSim_CanMessageContainer* messageContainer)
+DsVeosCoSim_Result DsVeosCoSim_WriteCanMessageToMessageContainer(const DsVeosCoSim_CanMessage* message,
+                                                                 DsVeosCoSim_CanMessageContainer* messageContainer)
 {
     CheckNotNull(message);
     CheckNotNull(messageContainer);
@@ -991,7 +1050,9 @@ DsVeosCoSim_Result DsVeosCoSim_WriteCanMessageToMessageContainer(const DsVeosCoS
     return DsVeosCoSim_Result_Ok;
 }
 
-DsVeosCoSim_Result DsVeosCoSim_WriteEthMessageContainerToMessage(const DsVeosCoSim_EthMessageContainer* messageContainer, DsVeosCoSim_EthMessage* message)
+DsVeosCoSim_Result DsVeosCoSim_WriteEthMessageContainerToMessage(
+    const DsVeosCoSim_EthMessageContainer* messageContainer,
+    DsVeosCoSim_EthMessage* message)
 {
     CheckNotNull(messageContainer);
     CheckNotNull(message);
@@ -1001,7 +1062,8 @@ DsVeosCoSim_Result DsVeosCoSim_WriteEthMessageContainerToMessage(const DsVeosCoS
     return DsVeosCoSim_Result_Ok;
 }
 
-DsVeosCoSim_Result DsVeosCoSim_WriteEthMessageToMessageContainer(const DsVeosCoSim_EthMessage* message, DsVeosCoSim_EthMessageContainer* messageContainer)
+DsVeosCoSim_Result DsVeosCoSim_WriteEthMessageToMessageContainer(const DsVeosCoSim_EthMessage* message,
+                                                                 DsVeosCoSim_EthMessageContainer* messageContainer)
 {
     CheckNotNull(message);
     CheckNotNull(messageContainer);
@@ -1011,7 +1073,9 @@ DsVeosCoSim_Result DsVeosCoSim_WriteEthMessageToMessageContainer(const DsVeosCoS
     return DsVeosCoSim_Result_Ok;
 }
 
-DsVeosCoSim_Result DsVeosCoSim_WriteLinMessageContainerToMessage(const DsVeosCoSim_LinMessageContainer* messageContainer, DsVeosCoSim_LinMessage* message)
+DsVeosCoSim_Result DsVeosCoSim_WriteLinMessageContainerToMessage(
+    const DsVeosCoSim_LinMessageContainer* messageContainer,
+    DsVeosCoSim_LinMessage* message)
 {
     CheckNotNull(messageContainer);
     CheckNotNull(message);
@@ -1021,7 +1085,8 @@ DsVeosCoSim_Result DsVeosCoSim_WriteLinMessageContainerToMessage(const DsVeosCoS
     return DsVeosCoSim_Result_Ok;
 }
 
-DsVeosCoSim_Result DsVeosCoSim_WriteLinMessageToMessageContainer(const DsVeosCoSim_LinMessage* message, DsVeosCoSim_LinMessageContainer* messageContainer)
+DsVeosCoSim_Result DsVeosCoSim_WriteLinMessageToMessageContainer(const DsVeosCoSim_LinMessage* message,
+                                                                 DsVeosCoSim_LinMessageContainer* messageContainer)
 {
     CheckNotNull(message);
     CheckNotNull(messageContainer);
@@ -1031,7 +1096,8 @@ DsVeosCoSim_Result DsVeosCoSim_WriteLinMessageToMessageContainer(const DsVeosCoS
     return DsVeosCoSim_Result_Ok;
 }
 
-DsVeosCoSim_Result DsVeosCoSim_WriteFrMessageContainerToMessage(const DsVeosCoSim_FrMessageContainer* messageContainer, DsVeosCoSim_FrMessage* message)
+DsVeosCoSim_Result DsVeosCoSim_WriteFrMessageContainerToMessage(const DsVeosCoSim_FrMessageContainer* messageContainer,
+                                                                DsVeosCoSim_FrMessage* message)
 {
     CheckNotNull(messageContainer);
     CheckNotNull(message);
@@ -1041,7 +1107,8 @@ DsVeosCoSim_Result DsVeosCoSim_WriteFrMessageContainerToMessage(const DsVeosCoSi
     return DsVeosCoSim_Result_Ok;
 }
 
-DsVeosCoSim_Result DsVeosCoSim_WriteFrMessageToMessageContainer(const DsVeosCoSim_FrMessage* message, DsVeosCoSim_FrMessageContainer* messageContainer)
+DsVeosCoSim_Result DsVeosCoSim_WriteFrMessageToMessageContainer(const DsVeosCoSim_FrMessage* message,
+                                                                DsVeosCoSim_FrMessageContainer* messageContainer)
 {
     CheckNotNull(message);
     CheckNotNull(messageContainer);
@@ -1051,121 +1118,169 @@ DsVeosCoSim_Result DsVeosCoSim_WriteFrMessageToMessageContainer(const DsVeosCoSi
     return DsVeosCoSim_Result_Ok;
 }
 
-DsVeosCoSim_Result DsVeosCoSim_SimulationTimeToString(DsVeosCoSim_SimulationTime simulationTime, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_SimulationTimeToString(DsVeosCoSim_SimulationTime simulationTime,
+                                                      char* buffer,
+                                                      uint32_t* bufferSize)
 {
     return CopyStringToBuffer(SimulationTimeToString(SimulationTime(simulationTime)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_IoSignalToString(const DsVeosCoSim_IoSignal* ioSignal, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_IoSignalToString(const DsVeosCoSim_IoSignal* ioSignal,
+                                                char* buffer,
+                                                uint32_t* bufferSize)
 {
     CheckNotNull(ioSignal);
     return CopyStringToBuffer(format_as(*Convert(ioSignal)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_CanControllerToString(const DsVeosCoSim_CanController* controller, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_CanControllerToString(const DsVeosCoSim_CanController* controller,
+                                                     char* buffer,
+                                                     uint32_t* bufferSize)
 {
     CheckNotNull(controller);
     return CopyStringToBuffer(format_as(*Convert(controller)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_EthControllerToString(const DsVeosCoSim_EthController* controller, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_EthControllerToString(const DsVeosCoSim_EthController* controller,
+                                                     char* buffer,
+                                                     uint32_t* bufferSize)
 {
     CheckNotNull(controller);
     return CopyStringToBuffer(format_as(*Convert(controller)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_LinControllerToString(const DsVeosCoSim_LinController* controller, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_LinControllerToString(const DsVeosCoSim_LinController* controller,
+                                                     char* buffer,
+                                                     uint32_t* bufferSize)
 {
     CheckNotNull(controller);
     return CopyStringToBuffer(format_as(*Convert(controller)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_FrControllerToString(const DsVeosCoSim_FrController* controller, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_FrControllerToString(const DsVeosCoSim_FrController* controller,
+                                                    char* buffer,
+                                                    uint32_t* bufferSize)
 {
     CheckNotNull(controller);
     return CopyStringToBuffer(format_as(*Convert(controller)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_ValueToString(DsVeosCoSim_DataType dataType, uint32_t length, const void* value, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_ValueToString(DsVeosCoSim_DataType dataType,
+                                             uint32_t length,
+                                             const void* value,
+                                             char* buffer,
+                                             uint32_t* bufferSize)
 {
     return CopyStringToBuffer(ValueToString(Convert(dataType), length, value), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_DataToString(const uint8_t* data, size_t dataLength, char separator, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_DataToString(const uint8_t* data,
+                                            size_t dataLength,
+                                            char separator,
+                                            char* buffer,
+                                            uint32_t* bufferSize)
 {
     return CopyStringToBuffer(DataToString(data, dataLength, separator), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_IoDataToString(const DsVeosCoSim_IoSignal* ioSignal, uint32_t length, const void* value, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_IoDataToString(const DsVeosCoSim_IoSignal* ioSignal,
+                                              uint32_t length,
+                                              const void* value,
+                                              char* buffer,
+                                              uint32_t* bufferSize)
 {
     CheckNotNull(ioSignal);
     return CopyStringToBuffer(IoDataToString(*Convert(ioSignal), length, value), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_CanMessageToString(const DsVeosCoSim_CanMessage* message, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_CanMessageToString(const DsVeosCoSim_CanMessage* message,
+                                                  char* buffer,
+                                                  uint32_t* bufferSize)
 {
     CheckNotNull(message);
     return CopyStringToBuffer(format_as(*Convert(message)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_EthMessageToString(const DsVeosCoSim_EthMessage* message, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_EthMessageToString(const DsVeosCoSim_EthMessage* message,
+                                                  char* buffer,
+                                                  uint32_t* bufferSize)
 {
     CheckNotNull(message);
     return CopyStringToBuffer(format_as(*Convert(message)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_LinMessageToString(const DsVeosCoSim_LinMessage* message, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_LinMessageToString(const DsVeosCoSim_LinMessage* message,
+                                                  char* buffer,
+                                                  uint32_t* bufferSize)
 {
     CheckNotNull(message);
     return CopyStringToBuffer(format_as(*Convert(message)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_FrMessageToString(const DsVeosCoSim_FrMessage* message, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_FrMessageToString(const DsVeosCoSim_FrMessage* message,
+                                                 char* buffer,
+                                                 uint32_t* bufferSize)
 {
     CheckNotNull(message);
     return CopyStringToBuffer(format_as(*Convert(message)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_CanMessageContainerToString(const DsVeosCoSim_CanMessageContainer* messageContainer, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_CanMessageContainerToString(const DsVeosCoSim_CanMessageContainer* messageContainer,
+                                                           char* buffer,
+                                                           uint32_t* bufferSize)
 {
     CheckNotNull(messageContainer);
     return CopyStringToBuffer(format_as(*Convert(messageContainer)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_EthMessageContainerToString(const DsVeosCoSim_EthMessageContainer* messageContainer, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_EthMessageContainerToString(const DsVeosCoSim_EthMessageContainer* messageContainer,
+                                                           char* buffer,
+                                                           uint32_t* bufferSize)
 {
     CheckNotNull(messageContainer);
     return CopyStringToBuffer(format_as(*Convert(messageContainer)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_LinMessageContainerToString(const DsVeosCoSim_LinMessageContainer* messageContainer, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_LinMessageContainerToString(const DsVeosCoSim_LinMessageContainer* messageContainer,
+                                                           char* buffer,
+                                                           uint32_t* bufferSize)
 {
     CheckNotNull(messageContainer);
     return CopyStringToBuffer(format_as(*Convert(messageContainer)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_FrMessageContainerToString(const DsVeosCoSim_FrMessageContainer* messageContainer, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_FrMessageContainerToString(const DsVeosCoSim_FrMessageContainer* messageContainer,
+                                                          char* buffer,
+                                                          uint32_t* bufferSize)
 {
     CheckNotNull(messageContainer);
     return CopyStringToBuffer(format_as(*Convert(messageContainer)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_CanMessageFlagsToString(DsVeosCoSim_CanMessageFlags flags, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_CanMessageFlagsToString(DsVeosCoSim_CanMessageFlags flags,
+                                                       char* buffer,
+                                                       uint32_t* bufferSize)
 {
     return CopyStringToBuffer(format_as(ConvertCanMessageFlags(flags)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_EthMessageFlagsToString(DsVeosCoSim_EthMessageFlags flags, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_EthMessageFlagsToString(DsVeosCoSim_EthMessageFlags flags,
+                                                       char* buffer,
+                                                       uint32_t* bufferSize)
 {
     return CopyStringToBuffer(format_as(ConvertEthMessageFlags(flags)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_LinMessageFlagsToString(DsVeosCoSim_LinMessageFlags flags, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_LinMessageFlagsToString(DsVeosCoSim_LinMessageFlags flags,
+                                                       char* buffer,
+                                                       uint32_t* bufferSize)
 {
     return CopyStringToBuffer(format_as(ConvertLinMessageFlags(flags)), buffer, bufferSize);
 }
 
-DsVeosCoSim_Result DsVeosCoSim_FrMessageFlagsToString(DsVeosCoSim_FrMessageFlags flags, char* buffer, uint32_t* bufferSize)
+DsVeosCoSim_Result DsVeosCoSim_FrMessageFlagsToString(DsVeosCoSim_FrMessageFlags flags,
+                                                      char* buffer,
+                                                      uint32_t* bufferSize)
 {
     return CopyStringToBuffer(format_as(ConvertFrMessageFlags(flags)), buffer, bufferSize);
 }
@@ -1258,7 +1373,8 @@ static_assert(CanMessageFlags::Error == ConvertCanMessageFlags(DsVeosCoSim_CanMe
 static_assert(CanMessageFlags::Drop == ConvertCanMessageFlags(DsVeosCoSim_CanMessageFlags_Drop));
 static_assert(CanMessageFlags::ExtendedId == ConvertCanMessageFlags(DsVeosCoSim_CanMessageFlags_ExtendedId));
 static_assert(CanMessageFlags::BitRateSwitch == ConvertCanMessageFlags(DsVeosCoSim_CanMessageFlags_BitRateSwitch));
-static_assert(CanMessageFlags::FlexibleDataRateFormat == ConvertCanMessageFlags(DsVeosCoSim_CanMessageFlags_FlexibleDataRateFormat));
+static_assert(CanMessageFlags::FlexibleDataRateFormat ==
+              ConvertCanMessageFlags(DsVeosCoSim_CanMessageFlags_FlexibleDataRateFormat));
 static_assert(CanMessageFlags::WakeEvent == ConvertCanMessageFlags(DsVeosCoSim_CanMessageFlags_WakeEvent));
 
 static_assert(sizeof(EthMessageFlags) == sizeof(DsVeosCoSim_EthMessageFlags));
@@ -1275,7 +1391,8 @@ static_assert(LinMessageFlags::Header == ConvertLinMessageFlags(DsVeosCoSim_LinM
 static_assert(LinMessageFlags::Response == ConvertLinMessageFlags(DsVeosCoSim_LinMessageFlags_Response));
 static_assert(LinMessageFlags::WakeEvent == ConvertLinMessageFlags(DsVeosCoSim_LinMessageFlags_WakeEvent));
 static_assert(LinMessageFlags::SleepEvent == ConvertLinMessageFlags(DsVeosCoSim_LinMessageFlags_SleepEvent));
-static_assert(LinMessageFlags::EnhancedChecksum == ConvertLinMessageFlags(DsVeosCoSim_LinMessageFlags_EnhancedChecksum));
+static_assert(LinMessageFlags::EnhancedChecksum ==
+              ConvertLinMessageFlags(DsVeosCoSim_LinMessageFlags_EnhancedChecksum));
 static_assert(LinMessageFlags::TransferOnce == ConvertLinMessageFlags(DsVeosCoSim_LinMessageFlags_TransferOnce));
 static_assert(LinMessageFlags::ParityFailure == ConvertLinMessageFlags(DsVeosCoSim_LinMessageFlags_ParityFailure));
 static_assert(LinMessageFlags::Collision == ConvertLinMessageFlags(DsVeosCoSim_LinMessageFlags_Collision));
@@ -1306,7 +1423,8 @@ static_assert(sizeof(CanController) == sizeof(DsVeosCoSim_CanController));
 static_assert(offsetof(CanController, id) == offsetof(DsVeosCoSim_CanController, id));
 static_assert(offsetof(CanController, queueSize) == offsetof(DsVeosCoSim_CanController, queueSize));
 static_assert(offsetof(CanController, bitsPerSecond) == offsetof(DsVeosCoSim_CanController, bitsPerSecond));
-static_assert(offsetof(CanController, flexibleDataRateBitsPerSecond) == offsetof(DsVeosCoSim_CanController, flexibleDataRateBitsPerSecond));
+static_assert(offsetof(CanController, flexibleDataRateBitsPerSecond) ==
+              offsetof(DsVeosCoSim_CanController, flexibleDataRateBitsPerSecond));
 static_assert(offsetof(CanController, name) == offsetof(DsVeosCoSim_CanController, name));
 static_assert(offsetof(CanController, channelName) == offsetof(DsVeosCoSim_CanController, channelName));
 static_assert(offsetof(CanController, clusterName) == offsetof(DsVeosCoSim_CanController, clusterName));

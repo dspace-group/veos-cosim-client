@@ -21,7 +21,8 @@ namespace DsVeosCoSim {
 [[maybe_unused]] constexpr uint32_t ProtocolVersionLatest = ProtocolVersion2;
 
 using SerializeFunction = std::function<Result(ChannelWriter& writer)>;
-using DeserializeFunction = std::function<Result(ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks)>;
+using DeserializeFunction =
+    std::function<Result(ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks)>;
 
 class IProtocol {
   public:
@@ -114,8 +115,12 @@ class IProtocol {
     [[nodiscard]] virtual Result ReadStop(ChannelReader& reader, SimulationTime& simulationTime) = 0;
     [[nodiscard]] virtual Result SendStop(ChannelWriter& writer, SimulationTime simulationTime) = 0;
 
-    [[nodiscard]] virtual Result ReadTerminate(ChannelReader& reader, SimulationTime& simulationTime, TerminateReason& reason) = 0;
-    [[nodiscard]] virtual Result SendTerminate(ChannelWriter& writer, SimulationTime simulationTime, TerminateReason reason) = 0;
+    [[nodiscard]] virtual Result ReadTerminate(ChannelReader& reader,
+                                               SimulationTime& simulationTime,
+                                               TerminateReason& reason) = 0;
+    [[nodiscard]] virtual Result SendTerminate(ChannelWriter& writer,
+                                               SimulationTime simulationTime,
+                                               TerminateReason reason) = 0;
 
     [[nodiscard]] virtual Result ReadPause(ChannelReader& reader, SimulationTime& simulationTime) = 0;
     [[nodiscard]] virtual Result SendPause(ChannelWriter& writer, SimulationTime simulationTime) = 0;

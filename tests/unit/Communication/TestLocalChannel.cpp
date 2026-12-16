@@ -20,7 +20,9 @@ namespace {
     return GenerateString("LocalChannel");
 }
 
-void EstablishConnection(const std::string& name, std::unique_ptr<Channel>& connectChannel, std::unique_ptr<Channel>& acceptChannel)
+void EstablishConnection(const std::string& name,
+                         std::unique_ptr<Channel>& connectChannel,
+                         std::unique_ptr<Channel>& acceptChannel)
 {
     std::unique_ptr<ChannelServer> server;
     AssertOk(CreateLocalChannelServer(name, server));

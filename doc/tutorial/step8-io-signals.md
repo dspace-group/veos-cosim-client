@@ -363,10 +363,12 @@ The modification of the first client makes the client check at each step if the 
 is a multiple of 10 milliseconds. If yes, it changes the value of the outgoing signal to
 the current simulation time in seconds.
 
-The second client performs a callback-based simulation in which the `OnSignal` function is called when the input signal changes.
+The second client performs a callback-based simulation in which the `OnSignal` function is called when the input signal
+changes.
 It then prints the new value and the corresponding simulation time.
 
-The `OnEndStep` function is called at the end of each simulation step. It reads the first incoming signal in the list (`ioSignals[0]`)
+The `OnEndStep` function is called at the end of each simulation step. It reads the first incoming signal in the list
+(`ioSignals[0]`)
 and prints its value and the corresponding simulation time.
 
 ## 5 Running the Co-Simulation

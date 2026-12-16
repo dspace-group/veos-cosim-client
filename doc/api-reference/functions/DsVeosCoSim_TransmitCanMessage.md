@@ -12,11 +12,13 @@
 
 Transmits a CAN message to the VEOS CoSim server.
 
-The `DsVeosCoSim_TransmitCanMessage` function can be called in any callback handler. The timestamp property of transmission bus messages will be ignored.
+The `DsVeosCoSim_TransmitCanMessage` function can be called in any callback handler.
+The timestamp property of transmission bus messages will be ignored.
 
 > [!NOTE]
 > Currently, the DsVeosCoSim client cannot buffer more than 512 bus messages for each bus controller.
-> If the buffer is full, the `DsVeosCoSim_TransmitCanMessage` function returns [DsVeosCoSim_Result_Full](../enumerations/DsVeosCoSim_Result.md).
+> If the buffer is full, the `DsVeosCoSim_TransmitCanMessage` function returns
+> [DsVeosCoSim_Result_Full](../enumerations/DsVeosCoSim_Result.md).
 
 ## Syntax
 

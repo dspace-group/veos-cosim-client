@@ -72,20 +72,30 @@ struct FrMessageContainer;
 using SimulationTime = std::chrono::nanoseconds;
 
 using SimulationCallback = std::function<void(SimulationTime simulationTime)>;
-using SimulationTerminatedCallback = std::function<void(SimulationTime simulationTime, TerminateReason terminateReason)>;
-using IncomingSignalChangedCallback = std::function<void(SimulationTime simulationTime, const IoSignal& signal, uint32_t length, const void* value)>;
-using CanMessageReceivedCallback = std::function<void(SimulationTime simulationTime, const CanController& canController, const CanMessage& canMessage)>;
-using EthMessageReceivedCallback = std::function<void(SimulationTime simulationTime, const EthController& ethController, const EthMessage& ethMessage)>;
-using LinMessageReceivedCallback = std::function<void(SimulationTime simulationTime, const LinController& linController, const LinMessage& linMessage)>;
-using FrMessageReceivedCallback = std::function<void(SimulationTime simulationTime, const FrController& linController, const FrMessage& frMessage)>;
-using CanMessageContainerReceivedCallback =
-    std::function<void(SimulationTime simulationTime, const CanController& canController, const CanMessageContainer& canMessageContainer)>;
-using EthMessageContainerReceivedCallback =
-    std::function<void(SimulationTime simulationTime, const EthController& ethController, const EthMessageContainer& ethMessageContainer)>;
-using LinMessageContainerReceivedCallback =
-    std::function<void(SimulationTime simulationTime, const LinController& linController, const LinMessageContainer& linMessageContainer)>;
-using FrMessageContainerReceivedCallback =
-    std::function<void(SimulationTime simulationTime, const FrController& frController, const FrMessageContainer& frMessageContainer)>;
+using SimulationTerminatedCallback =
+    std::function<void(SimulationTime simulationTime, TerminateReason terminateReason)>;
+using IncomingSignalChangedCallback =
+    std::function<void(SimulationTime simulationTime, const IoSignal& signal, uint32_t length, const void* value)>;
+using CanMessageReceivedCallback = std::function<
+    void(SimulationTime simulationTime, const CanController& canController, const CanMessage& canMessage)>;
+using EthMessageReceivedCallback = std::function<
+    void(SimulationTime simulationTime, const EthController& ethController, const EthMessage& ethMessage)>;
+using LinMessageReceivedCallback = std::function<
+    void(SimulationTime simulationTime, const LinController& linController, const LinMessage& linMessage)>;
+using FrMessageReceivedCallback =
+    std::function<void(SimulationTime simulationTime, const FrController& linController, const FrMessage& frMessage)>;
+using CanMessageContainerReceivedCallback = std::function<void(SimulationTime simulationTime,
+                                                               const CanController& canController,
+                                                               const CanMessageContainer& canMessageContainer)>;
+using EthMessageContainerReceivedCallback = std::function<void(SimulationTime simulationTime,
+                                                               const EthController& ethController,
+                                                               const EthMessageContainer& ethMessageContainer)>;
+using LinMessageContainerReceivedCallback = std::function<void(SimulationTime simulationTime,
+                                                               const LinController& linController,
+                                                               const LinMessageContainer& linMessageContainer)>;
+using FrMessageContainerReceivedCallback = std::function<void(SimulationTime simulationTime,
+                                                              const FrController& frController,
+                                                              const FrMessageContainer& frMessageContainer)>;
 
 enum class CoSimType : uint32_t {
     Client,

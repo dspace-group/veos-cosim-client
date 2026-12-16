@@ -70,10 +70,14 @@ class TestBusExchange : public Test {
         _localReceiverChannel.reset();
     }
 
-    void Transfer(ConnectionKind connectionKind, const BusExchange& senderBusExchange, const BusExchange& receiverBusExchange)
+    void Transfer(ConnectionKind connectionKind,
+                  const BusExchange& senderBusExchange,
+                  const BusExchange& receiverBusExchange)
     {
-        ChannelReader& reader = connectionKind == ConnectionKind::Remote ? _remoteReceiverChannel->GetReader() : _localReceiverChannel->GetReader();
-        ChannelWriter& writer = connectionKind == ConnectionKind::Remote ? _remoteSenderChannel->GetWriter() : _localSenderChannel->GetWriter();
+        ChannelReader& reader = connectionKind == ConnectionKind::Remote ? _remoteReceiverChannel->GetReader()
+                                                                         : _localReceiverChannel->GetReader();
+        ChannelWriter& writer = connectionKind == ConnectionKind::Remote ? _remoteSenderChannel->GetWriter()
+                                                                         : _localSenderChannel->GetWriter();
 
         AssertOk(senderBusExchange.Serialize(writer));
         AssertOk(writer.EndWrite());
@@ -86,58 +90,64 @@ class TestBusExchange : public Test {
                   BusExchange& receiverBusExchange,
                   std::deque<std::tuple<TController, TMessageContainer>>& expectedCallbacks)
     {
-        ChannelReader& reader = connectionKind == ConnectionKind::Remote ? _remoteReceiverChannel->GetReader() : _localReceiverChannel->GetReader();
-        ChannelWriter& writer = connectionKind == ConnectionKind::Remote ? _remoteSenderChannel->GetWriter() : _localSenderChannel->GetWriter();
+        ChannelReader& reader = connectionKind == ConnectionKind::Remote ? _remoteReceiverChannel->GetReader()
+                                                                         : _localReceiverChannel->GetReader();
+        ChannelWriter& writer = connectionKind == ConnectionKind::Remote ? _remoteSenderChannel->GetWriter()
+                                                                         : _localSenderChannel->GetWriter();
 
         SimulationTime expectedSimulationTime = GenerateSimulationTime();
 
         Callbacks callbacks{};
         if constexpr (std::is_same_v<TController, CanController>) {
-            callbacks.canMessageContainerReceivedCallback =
-                [&](SimulationTime simulationTime, const CanController& controller, const CanMessageContainer& messageContainer) {
-                    ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
-                    ASSERT_FALSE(expectedCallbacks.empty());
-                    auto& [expectedController, expectedMessageContainer] = expectedCallbacks.front();
-                    ASSERT_CHECKED_EQ(expectedController, controller);
-                    ASSERT_CHECKED_EQ(expectedMessageContainer, messageContainer);
-                    expectedCallbacks.pop_front();
-                };
+            callbacks.canMessageContainerReceivedCallback = [&](SimulationTime simulationTime,
+                                                                const CanController& controller,
+                                                                const CanMessageContainer& messageContainer) {
+                ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
+                ASSERT_FALSE(expectedCallbacks.empty());
+                auto& [expectedController, expectedMessageContainer] = expectedCallbacks.front();
+                ASSERT_CHECKED_EQ(expectedController, controller);
+                ASSERT_CHECKED_EQ(expectedMessageContainer, messageContainer);
+                expectedCallbacks.pop_front();
+            };
         }
 
         if constexpr (std::is_same_v<TController, EthController>) {
-            callbacks.ethMessageContainerReceivedCallback =
-                [&](SimulationTime simulationTime, const EthController& controller, const EthMessageContainer& messageContainer) {
-                    ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
-                    ASSERT_FALSE(expectedCallbacks.empty());
-                    auto& [expectedController, expectedMessageContainer] = expectedCallbacks.front();
-                    ASSERT_CHECKED_EQ(expectedController, controller);
-                    ASSERT_CHECKED_EQ(expectedMessageContainer, messageContainer);
-                    expectedCallbacks.pop_front();
-                };
+            callbacks.ethMessageContainerReceivedCallback = [&](SimulationTime simulationTime,
+                                                                const EthController& controller,
+                                                                const EthMessageContainer& messageContainer) {
+                ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
+                ASSERT_FALSE(expectedCallbacks.empty());
+                auto& [expectedController, expectedMessageContainer] = expectedCallbacks.front();
+                ASSERT_CHECKED_EQ(expectedController, controller);
+                ASSERT_CHECKED_EQ(expectedMessageContainer, messageContainer);
+                expectedCallbacks.pop_front();
+            };
         }
 
         if constexpr (std::is_same_v<TController, LinController>) {
-            callbacks.linMessageContainerReceivedCallback =
-                [&](SimulationTime simulationTime, const LinController& controller, const LinMessageContainer& messageContainer) {
-                    ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
-                    ASSERT_FALSE(expectedCallbacks.empty());
-                    auto& [expectedController, expectedMessageContainer] = expectedCallbacks.front();
-                    ASSERT_CHECKED_EQ(expectedController, controller);
-                    ASSERT_CHECKED_EQ(expectedMessageContainer, messageContainer);
-                    expectedCallbacks.pop_front();
-                };
+            callbacks.linMessageContainerReceivedCallback = [&](SimulationTime simulationTime,
+                                                                const LinController& controller,
+                                                                const LinMessageContainer& messageContainer) {
+                ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
+                ASSERT_FALSE(expectedCallbacks.empty());
+                auto& [expectedController, expectedMessageContainer] = expectedCallbacks.front();
+                ASSERT_CHECKED_EQ(expectedController, controller);
+                ASSERT_CHECKED_EQ(expectedMessageContainer, messageContainer);
+                expectedCallbacks.pop_front();
+            };
         }
 
         if constexpr (std::is_same_v<TController, FrController>) {
-            callbacks.frMessageContainerReceivedCallback =
-                [&](SimulationTime simulationTime, const FrController& controller, const FrMessageContainer& messageContainer) {
-                    ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
-                    ASSERT_FALSE(expectedCallbacks.empty());
-                    auto& [expectedController, expectedMessageContainer] = expectedCallbacks.front();
-                    ASSERT_CHECKED_EQ(expectedController, controller);
-                    ASSERT_CHECKED_EQ(expectedMessageContainer, messageContainer);
-                    expectedCallbacks.pop_front();
-                };
+            callbacks.frMessageContainerReceivedCallback = [&](SimulationTime simulationTime,
+                                                               const FrController& controller,
+                                                               const FrMessageContainer& messageContainer) {
+                ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
+                ASSERT_FALSE(expectedCallbacks.empty());
+                auto& [expectedController, expectedMessageContainer] = expectedCallbacks.front();
+                ASSERT_CHECKED_EQ(expectedController, controller);
+                ASSERT_CHECKED_EQ(expectedMessageContainer, messageContainer);
+                expectedCallbacks.pop_front();
+            };
         }
 
         AssertOk(senderBusExchange.Serialize(writer));
@@ -153,54 +163,60 @@ class TestBusExchange : public Test {
                   BusExchange& receiverBusExchange,
                   std::deque<std::tuple<TController, TMessage>>& expectedCallbacks)
     {
-        ChannelReader& reader = connectionKind == ConnectionKind::Remote ? _remoteReceiverChannel->GetReader() : _localReceiverChannel->GetReader();
-        ChannelWriter& writer = connectionKind == ConnectionKind::Remote ? _remoteSenderChannel->GetWriter() : _localSenderChannel->GetWriter();
+        ChannelReader& reader = connectionKind == ConnectionKind::Remote ? _remoteReceiverChannel->GetReader()
+                                                                         : _localReceiverChannel->GetReader();
+        ChannelWriter& writer = connectionKind == ConnectionKind::Remote ? _remoteSenderChannel->GetWriter()
+                                                                         : _localSenderChannel->GetWriter();
 
         SimulationTime expectedSimulationTime = GenerateSimulationTime();
 
         Callbacks callbacks{};
         if constexpr (std::is_same_v<TController, CanController>) {
-            callbacks.canMessageReceivedCallback = [&](SimulationTime simulationTime, const CanController& controller, const CanMessage& message) {
-                ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
-                ASSERT_FALSE(expectedCallbacks.empty());
-                auto& [expectedController, expectedMessage] = expectedCallbacks.front();
-                ASSERT_CHECKED_EQ(expectedController, controller);
-                ASSERT_CHECKED_EQ(expectedMessage, message);
-                expectedCallbacks.pop_front();
-            };
+            callbacks.canMessageReceivedCallback =
+                [&](SimulationTime simulationTime, const CanController& controller, const CanMessage& message) {
+                    ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
+                    ASSERT_FALSE(expectedCallbacks.empty());
+                    auto& [expectedController, expectedMessage] = expectedCallbacks.front();
+                    ASSERT_CHECKED_EQ(expectedController, controller);
+                    ASSERT_CHECKED_EQ(expectedMessage, message);
+                    expectedCallbacks.pop_front();
+                };
         }
 
         if constexpr (std::is_same_v<TController, EthController>) {
-            callbacks.ethMessageReceivedCallback = [&](SimulationTime simulationTime, const EthController& controller, const EthMessage& message) {
-                ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
-                ASSERT_FALSE(expectedCallbacks.empty());
-                auto& [expectedController, expectedMessage] = expectedCallbacks.front();
-                ASSERT_CHECKED_EQ(expectedController, controller);
-                ASSERT_CHECKED_EQ(expectedMessage, message);
-                expectedCallbacks.pop_front();
-            };
+            callbacks.ethMessageReceivedCallback =
+                [&](SimulationTime simulationTime, const EthController& controller, const EthMessage& message) {
+                    ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
+                    ASSERT_FALSE(expectedCallbacks.empty());
+                    auto& [expectedController, expectedMessage] = expectedCallbacks.front();
+                    ASSERT_CHECKED_EQ(expectedController, controller);
+                    ASSERT_CHECKED_EQ(expectedMessage, message);
+                    expectedCallbacks.pop_front();
+                };
         }
 
         if constexpr (std::is_same_v<TController, LinController>) {
-            callbacks.linMessageReceivedCallback = [&](SimulationTime simulationTime, const LinController& controller, const LinMessage& message) {
-                ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
-                ASSERT_FALSE(expectedCallbacks.empty());
-                auto& [expectedController, expectedMessage] = expectedCallbacks.front();
-                ASSERT_CHECKED_EQ(expectedController, controller);
-                ASSERT_CHECKED_EQ(expectedMessage, message);
-                expectedCallbacks.pop_front();
-            };
+            callbacks.linMessageReceivedCallback =
+                [&](SimulationTime simulationTime, const LinController& controller, const LinMessage& message) {
+                    ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
+                    ASSERT_FALSE(expectedCallbacks.empty());
+                    auto& [expectedController, expectedMessage] = expectedCallbacks.front();
+                    ASSERT_CHECKED_EQ(expectedController, controller);
+                    ASSERT_CHECKED_EQ(expectedMessage, message);
+                    expectedCallbacks.pop_front();
+                };
         }
 
         if constexpr (std::is_same_v<TController, FrController>) {
-            callbacks.frMessageReceivedCallback = [&](SimulationTime simulationTime, const FrController& controller, const FrMessage& message) {
-                ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
-                ASSERT_FALSE(expectedCallbacks.empty());
-                auto& [expectedController, expectedMessage] = expectedCallbacks.front();
-                ASSERT_CHECKED_EQ(expectedController, controller);
-                ASSERT_CHECKED_EQ(expectedMessage, message);
-                expectedCallbacks.pop_front();
-            };
+            callbacks.frMessageReceivedCallback =
+                [&](SimulationTime simulationTime, const FrController& controller, const FrMessage& message) {
+                    ASSERT_CHECKED_EQ(simulationTime, expectedSimulationTime);
+                    ASSERT_FALSE(expectedCallbacks.empty());
+                    auto& [expectedController, expectedMessage] = expectedCallbacks.front();
+                    ASSERT_CHECKED_EQ(expectedController, controller);
+                    ASSERT_CHECKED_EQ(expectedMessage, message);
+                    expectedCallbacks.pop_front();
+                };
         }
 
         AssertOk(senderBusExchange.Serialize(writer));
@@ -247,14 +263,54 @@ struct Param {
     }
 };
 
-using Parameters = Types<Param<CanControllerContainer, CanController, CanMessageContainer, CanMessage, CoSimType::Client, ConnectionKind::Local>,
-                         Param<CanControllerContainer, CanController, CanMessageContainer, CanMessage, CoSimType::Server, ConnectionKind::Remote>,
-                         Param<EthControllerContainer, EthController, EthMessageContainer, EthMessage, CoSimType::Client, ConnectionKind::Remote>,
-                         Param<EthControllerContainer, EthController, EthMessageContainer, EthMessage, CoSimType::Server, ConnectionKind::Local>,
-                         Param<LinControllerContainer, LinController, LinMessageContainer, LinMessage, CoSimType::Client, ConnectionKind::Local>,
-                         Param<LinControllerContainer, LinController, LinMessageContainer, LinMessage, CoSimType::Server, ConnectionKind::Remote>,
-                         Param<FrControllerContainer, FrController, FrMessageContainer, FrMessage, CoSimType::Client, ConnectionKind::Remote>,
-                         Param<FrControllerContainer, FrController, FrMessageContainer, FrMessage, CoSimType::Server, ConnectionKind::Local>>;
+using Parameters = Types<Param<CanControllerContainer,
+                               CanController,
+                               CanMessageContainer,
+                               CanMessage,
+                               CoSimType::Client,
+                               ConnectionKind::Local>,
+                         Param<CanControllerContainer,
+                               CanController,
+                               CanMessageContainer,
+                               CanMessage,
+                               CoSimType::Server,
+                               ConnectionKind::Remote>,
+                         Param<EthControllerContainer,
+                               EthController,
+                               EthMessageContainer,
+                               EthMessage,
+                               CoSimType::Client,
+                               ConnectionKind::Remote>,
+                         Param<EthControllerContainer,
+                               EthController,
+                               EthMessageContainer,
+                               EthMessage,
+                               CoSimType::Server,
+                               ConnectionKind::Local>,
+                         Param<LinControllerContainer,
+                               LinController,
+                               LinMessageContainer,
+                               LinMessage,
+                               CoSimType::Client,
+                               ConnectionKind::Local>,
+                         Param<LinControllerContainer,
+                               LinController,
+                               LinMessageContainer,
+                               LinMessage,
+                               CoSimType::Server,
+                               ConnectionKind::Remote>,
+                         Param<FrControllerContainer,
+                               FrController,
+                               FrMessageContainer,
+                               FrMessage,
+                               CoSimType::Client,
+                               ConnectionKind::Remote>,
+                         Param<FrControllerContainer,
+                               FrController,
+                               FrMessageContainer,
+                               FrMessage,
+                               CoSimType::Server,
+                               ConnectionKind::Local>>;
 
 class NameGenerator {
   public:
@@ -439,7 +495,12 @@ TYPED_TEST(TestBusExchange, ReceiveMessageContainerOnEmptyBuffer)
     AssertOk(CreateBusExchange(coSimType, connectionKind, name, {controller}, *protocol, senderBusExchange));
 
     std::unique_ptr<BusExchange> receiverBusExchange;
-    AssertOk(CreateBusExchange(GetCounterPart(coSimType), connectionKind, GetCounterPart(name, connectionKind), {controller}, *protocol, receiverBusExchange));
+    AssertOk(CreateBusExchange(GetCounterPart(coSimType),
+                               connectionKind,
+                               GetCounterPart(name, connectionKind),
+                               {controller},
+                               *protocol,
+                               receiverBusExchange));
 
     TestBusExchange<TypeParam>::Transfer(connectionKind, *senderBusExchange, *receiverBusExchange);
 
@@ -473,7 +534,12 @@ TYPED_TEST(TestBusExchange, ReceiveMessageContainerOnEmptyBufferByEvent)
     AssertOk(CreateBusExchange(coSimType, connectionKind, name, {controller}, *protocol, senderBusExchange));
 
     std::unique_ptr<BusExchange> receiverBusExchange;
-    AssertOk(CreateBusExchange(GetCounterPart(coSimType), connectionKind, GetCounterPart(name, connectionKind), {controller}, *protocol, receiverBusExchange));
+    AssertOk(CreateBusExchange(GetCounterPart(coSimType),
+                               connectionKind,
+                               GetCounterPart(name, connectionKind),
+                               {controller},
+                               *protocol,
+                               receiverBusExchange));
 
     std::deque<std::tuple<TController, TMessageContainer>> expectedEvents;
 
@@ -505,7 +571,12 @@ TYPED_TEST(TestBusExchange, ReceiveTransmittedMessageContainer)
     AssertOk(CreateBusExchange(coSimType, connectionKind, name, {controller}, *protocol, senderBusExchange));
 
     std::unique_ptr<BusExchange> receiverBusExchange;
-    AssertOk(CreateBusExchange(GetCounterPart(coSimType), connectionKind, GetCounterPart(name, connectionKind), {controller}, *protocol, receiverBusExchange));
+    AssertOk(CreateBusExchange(GetCounterPart(coSimType),
+                               connectionKind,
+                               GetCounterPart(name, connectionKind),
+                               {controller},
+                               *protocol,
+                               receiverBusExchange));
 
     TMessageContainer sendMessageContainer{};
     FillWithRandom(sendMessageContainer, controller.id);
@@ -547,7 +618,12 @@ TYPED_TEST(TestBusExchange, TransmitAndReceiveMessageContainerSimultaneously)
     AssertOk(CreateBusExchange(coSimType, connectionKind, name, {controller}, *protocol, busExchange1));
 
     std::unique_ptr<BusExchange> busExchange2;
-    AssertOk(CreateBusExchange(GetCounterPart(coSimType), connectionKind, GetCounterPart(name, connectionKind), {controller}, *protocol, busExchange2));
+    AssertOk(CreateBusExchange(GetCounterPart(coSimType),
+                               connectionKind,
+                               GetCounterPart(name, connectionKind),
+                               {controller},
+                               *protocol,
+                               busExchange2));
 
     TMessageContainer sendMessageContainer1{};
     FillWithRandom(sendMessageContainer1, controller.id);
@@ -598,7 +674,12 @@ TYPED_TEST(TestBusExchange, ReceiveTransmittedMessageContainerByEvent)
     AssertOk(CreateBusExchange(coSimType, connectionKind, name, {controller}, *protocol, senderBusExchange));
 
     std::unique_ptr<BusExchange> receiverBusExchange;
-    AssertOk(CreateBusExchange(GetCounterPart(coSimType), connectionKind, GetCounterPart(name, connectionKind), {controller}, *protocol, receiverBusExchange));
+    AssertOk(CreateBusExchange(GetCounterPart(coSimType),
+                               connectionKind,
+                               GetCounterPart(name, connectionKind),
+                               {controller},
+                               *protocol,
+                               receiverBusExchange));
 
     std::deque<std::tuple<TController, TMessageContainer>> expectedEvents;
 
@@ -637,12 +718,18 @@ TYPED_TEST(TestBusExchange, ReceiveTransmittedMessageContainerByRawMessageEvent)
     AssertOk(CreateBusExchange(coSimType, connectionKind, name, {controller}, *protocol, senderBusExchange));
 
     std::unique_ptr<BusExchange> receiverBusExchange;
-    AssertOk(CreateBusExchange(GetCounterPart(coSimType), connectionKind, GetCounterPart(name, connectionKind), {controller}, *protocol, receiverBusExchange));
+    AssertOk(CreateBusExchange(GetCounterPart(coSimType),
+                               connectionKind,
+                               GetCounterPart(name, connectionKind),
+                               {controller},
+                               *protocol,
+                               receiverBusExchange));
 
     TMessageContainer sendMessageContainer{};
     FillWithRandom(sendMessageContainer, controller.id);
 
-    // Convert to raw message — data pointer into sendMessageContainer.data, which remains alive for the duration of the test
+    // Convert to raw message — data pointer into sendMessageContainer.data,
+    // which remains alive for the duration of the test
     TMessage expectedMessage{};
     sendMessageContainer.WriteTo(expectedMessage);
 
@@ -681,7 +768,8 @@ TYPED_TEST(TestBusExchange, ReceiveMultipleTransmittedMessageContainers)
     AssertOk(CreateProtocol(ProtocolVersionLatest, protocol));
 
     std::unique_ptr<BusExchange> senderBusExchange;
-    AssertOk(CreateBusExchange(coSimType, connectionKind, name, {controller1, controller2}, *protocol, senderBusExchange));
+    AssertOk(
+        CreateBusExchange(coSimType, connectionKind, name, {controller1, controller2}, *protocol, senderBusExchange));
 
     std::unique_ptr<BusExchange> receiverBusExchange;
     AssertOk(CreateBusExchange(GetCounterPart(coSimType),
@@ -742,7 +830,8 @@ TYPED_TEST(TestBusExchange, ReceiveTransmittedMessageContainersByEventWithTransf
     AssertOk(CreateProtocol(ProtocolVersionLatest, protocol));
 
     std::unique_ptr<BusExchange> senderBusExchange;
-    AssertOk(CreateBusExchange(coSimType, connectionKind, name, {controller1, controller2}, *protocol, senderBusExchange));
+    AssertOk(
+        CreateBusExchange(coSimType, connectionKind, name, {controller1, controller2}, *protocol, senderBusExchange));
 
     std::unique_ptr<BusExchange> receiverBusExchange;
     AssertOk(CreateBusExchange(GetCounterPart(coSimType),
@@ -796,7 +885,12 @@ TYPED_TEST(TestBusExchange, DoNotReceiveNotFullyTransmittedMessageContainer)
     AssertOk(CreateBusExchange(coSimType, connectionKind, fakeName, {controller}, *protocol, fakeSenderBusExchange));
 
     std::unique_ptr<BusExchange> receiverBusExchange;
-    AssertOk(CreateBusExchange(GetCounterPart(coSimType), connectionKind, GetCounterPart(name, connectionKind), {controller}, *protocol, receiverBusExchange));
+    AssertOk(CreateBusExchange(GetCounterPart(coSimType),
+                               connectionKind,
+                               GetCounterPart(name, connectionKind),
+                               {controller},
+                               *protocol,
+                               receiverBusExchange));
 
     TMessageContainer sendMessageContainer{};
     FillWithRandom(sendMessageContainer, controller.id);
@@ -840,7 +934,12 @@ TYPED_TEST(TestBusExchange, DoNotReceiveNotFullyTransmittedMessageContainerByEve
     AssertOk(CreateBusExchange(coSimType, connectionKind, fakeName, {controller}, *protocol, fakeSenderBusExchange));
 
     std::unique_ptr<BusExchange> receiverBusExchange;
-    AssertOk(CreateBusExchange(GetCounterPart(coSimType), connectionKind, GetCounterPart(name, connectionKind), {controller}, *protocol, receiverBusExchange));
+    AssertOk(CreateBusExchange(GetCounterPart(coSimType),
+                               connectionKind,
+                               GetCounterPart(name, connectionKind),
+                               {controller},
+                               *protocol,
+                               receiverBusExchange));
 
     std::deque<std::tuple<TController, TMessageContainer>> expectedEvents;
 
@@ -850,7 +949,9 @@ TYPED_TEST(TestBusExchange, DoNotReceiveNotFullyTransmittedMessageContainerByEve
     AssertOk(senderBusExchange->Transmit(sendMessageContainer));
 
     // Act and assert
-    TestBusExchange<TypeParam>::Transfer(connectionKind, *fakeSenderBusExchange, *receiverBusExchange,
+    TestBusExchange<TypeParam>::Transfer(connectionKind,
+                                         *fakeSenderBusExchange,
+                                         *receiverBusExchange,
                                          expectedEvents);  // Should not transfer anything
 }
 
@@ -870,7 +971,8 @@ TYPED_TEST(TestBusExchange, InitializeWithZeroControllers)
     std::unique_ptr<BusExchange> busExchange;
 
     // Act
-    Result result = CreateBusExchange(coSimType, connectionKind, name, std::vector<TController>{}, *protocol, busExchange);
+    Result result =
+        CreateBusExchange(coSimType, connectionKind, name, std::vector<TController>{}, *protocol, busExchange);
 
     // Assert
     AssertOk(result);

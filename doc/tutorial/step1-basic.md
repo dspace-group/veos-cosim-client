@@ -23,7 +23,8 @@
 
 ## 1 Introduction
 
-This step shows how to create a basic CoSim client which connects to the CoSim server in VEOS and reports on its progress via log callbacks.
+This step shows how to create a basic CoSim client which connects to the CoSim server in VEOS and reports on its
+progress via log callbacks.
 
 ## 2 Precondition
 
@@ -120,7 +121,8 @@ handles and connect them to other CoSim servers on the same or other VEOS simula
 
 ### 4.3 Connect
 
-In `Step C`, a connection to the Example server running in VEOS is established via the [DsVeosCoSim_Connect](../api-reference/functions/DsVeosCoSim_Connect.md) function.
+In `Step C`, a connection to the Example server running in VEOS is established via the
+[DsVeosCoSim_Connect](../api-reference/functions/DsVeosCoSim_Connect.md) function.
 
 > [!Tip]
 > - The client can also connect to a server that is running on a different computer. In this case, you have to add
@@ -128,19 +130,25 @@ In `Step C`, a connection to the Example server running in VEOS is established v
 >
 > - The Example server uses a dynamic TCP port and a port mapper. However, if you specified a static TCP port,
 >   you have to provide this to the client via `DsVeosCoSim_ConnectConfig.remotePort`.
->   For more information, refer to [Connecting to a CoSim server](../basics/basics-clients.md#connecting-to-a-cosim-server).
+>   For more information, refer to
+>   [Connecting to a CoSim server](../basics/basics-clients.md#connecting-to-a-cosim-server).
 
 ### 4.4 Run Callback-based Co-Simulation
 
-In `Step D` a callback-based co-simulation is started. The [DsVeosCoSim_RunCallbackBasedCoSimulation](../api-reference/functions/DsVeosCoSim_RunCallbackBasedCoSimulation.md) function blocks
-until either [DsVeosCoSim_Disconnect](../api-reference/functions/DsVeosCoSim_Disconnect.md) function is called by a callback function or the simulation is unloaded in VEOS. Therefore, the
-expected return value is [DsVeosCoSim_Result_Disconnected](../api-reference/enumerations/DsVeosCoSim_Result.md) instead of [DsVeosCoSim_Result_Ok](../api-reference/enumerations/DsVeosCoSim_Result.md).
+In `Step D` a callback-based co-simulation is started. The
+[DsVeosCoSim_RunCallbackBasedCoSimulation](../api-reference/functions/DsVeosCoSim_RunCallbackBasedCoSimulation.md)
+function blocks until either [DsVeosCoSim_Disconnect](../api-reference/functions/DsVeosCoSim_Disconnect.md) function is
+called by a callback function or the simulation is unloaded in VEOS. Therefore, the expected return value is
+[DsVeosCoSim_Result_Disconnected](../api-reference/enumerations/DsVeosCoSim_Result.md) instead of
+[DsVeosCoSim_Result_Ok](../api-reference/enumerations/DsVeosCoSim_Result.md).
 
-In this example, the `simulationEndStepCallback` is called at the end of each simulation step and prints the corresponding simulation time in seconds as
+In this example, the `simulationEndStepCallback` is called at the end of each simulation step and prints the
+corresponding simulation time in seconds as
 specified in the `OnEndStep` function definition.
 
 > [!Tip]
-> You can also run polling-based co-simulations. Refer to [Step 7: Running a Polling-Based Simulation](step7-poll.md) for an example.
+> You can also run polling-based co-simulations. Refer to [Step 7: Running a Polling-Based Simulation](step7-poll.md)
+> for an example.
 
 ## 5 Running the Co-Simulation
 

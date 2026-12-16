@@ -67,10 +67,13 @@ void EstablishConnection(const TcpSocketParam& param, SocketClient& connectClien
 
 class TestTcpSocket : public testing::TestWithParam<TcpSocketParam> {};
 
-INSTANTIATE_TEST_SUITE_P(, TestTcpSocket, testing::ValuesIn(GetTcpSocketTestParameters()), [](const testing::TestParamInfo<TestTcpSocket::ParamType>& info) {
-    TcpSocketParam param = info.param;
-    return fmt::format("{}_{}", param.addressFamily, param.access);
-});
+INSTANTIATE_TEST_SUITE_P(,
+                         TestTcpSocket,
+                         testing::ValuesIn(GetTcpSocketTestParameters()),
+                         [](const testing::TestParamInfo<TestTcpSocket::ParamType>& info) {
+                             TcpSocketParam param = info.param;
+                             return fmt::format("{}_{}", param.addressFamily, param.access);
+                         });
 
 TEST(TestTcpSocketListener, CreateWithInvalidAddressShouldFail)
 {
@@ -234,7 +237,8 @@ TEST_P(TestTcpSocket, ConnectWithLocalPortShouldUseLocalPort)
     AssertOk(listener.GetLocalPort(serverPort));
 
     SocketClient connectClient;
-    AssertOk(SocketClient::TryConnect(GetLoopBackAddress(param.addressFamily), serverPort, clientPort, 0, connectClient));
+    AssertOk(
+        SocketClient::TryConnect(GetLoopBackAddress(param.addressFamily), serverPort, clientPort, 0, connectClient));
 
     SocketClient acceptClient;
     AssertOk(listener.TryAccept(acceptClient));

@@ -106,7 +106,9 @@ class CoSimClient final {
     [[nodiscard]] Result OnConnectError() const;
     [[nodiscard]] Result ReceiveConnectResponse();
     [[nodiscard]] Result RunCallbackBasedCoSimulationInternal();
-    [[nodiscard]] Result PollCommandInternal(SimulationTime& simulationTime, Command& command, uint32_t timeoutInMilliseconds);
+    [[nodiscard]] Result PollCommandInternal(SimulationTime& simulationTime,
+                                             Command& command,
+                                             uint32_t timeoutInMilliseconds);
     [[nodiscard]] Result FinishCommandInternal();
     [[nodiscard]] Result OnStep();
     [[nodiscard]] Result OnStart();

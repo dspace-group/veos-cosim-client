@@ -115,7 +115,8 @@ Result PortMapperServer::HandleGetPort(Channel& channel)
         return CreateOk();
     }
 
-    CheckResultWithMessage(_protocol->SendGetPortOk(channel.GetWriter(), search->second), "Could not send get port ok frame.");
+    CheckResultWithMessage(_protocol->SendGetPortOk(channel.GetWriter(), search->second),
+                           "Could not send get port ok frame.");
     return CreateOk();
 }
 
@@ -171,10 +172,13 @@ void PortMapperServer::DumpEntries()
     }
 }
 
-[[nodiscard]] Result CreatePortMapperServer(const std::vector<std::string>& listenAddresses, std::unique_ptr<PortMapperServer>& portMapperServer)
+[[nodiscard]] Result CreatePortMapperServer(const std::vector<std::string>& listenAddresses,
+                                            std::unique_ptr<PortMapperServer>& portMapperServer,
+                                            TcpConnectionCheck checkConnection)
 {
     std::unique_ptr<ChannelServer> tcpChannelServer;
-    CheckResult(CreateTcpChannelServer(GetPortMapperPort(), listenAddresses, tcpChannelServer));
+    CheckResult(
+        CreateTcpChannelServer(GetPortMapperPort(), listenAddresses, tcpChannelServer, std::move(checkConnection)));
 
     std::unique_ptr<ChannelServer> localChannelServer;
     CheckResult(CreateLocalChannelServer(GetPortMapperLocalName(), localChannelServer));
@@ -185,13 +189,17 @@ void PortMapperServer::DumpEntries()
 
     std::unique_ptr<IProtocol> protocol;
     CheckResult(CreateProtocol(ProtocolVersion1, protocol));
-    portMapperServer = std::make_unique<PortMapperServer>(std::move(tcpChannelServer), std::move(localChannelServer), std::move(protocol));
+    portMapperServer = std::make_unique<PortMapperServer>(std::move(tcpChannelServer),
+                                                          std::move(localChannelServer),
+                                                          std::move(protocol));
     return CreateOk();
 }
 
 namespace {
 
-[[nodiscard]] Result ConnectToPortMapper(const std::string& ipAddress, std::unique_ptr<Channel>& channel, std::unique_ptr<IProtocol>& protocol)
+[[nodiscard]] Result ConnectToPortMapper(const std::string& ipAddress,
+                                         std::unique_ptr<Channel>& channel,
+                                         std::unique_ptr<IProtocol>& protocol)
 {
     CheckResult(TryConnectToTcpChannel(ipAddress, GetPortMapperPort(), 0, ClientTimeoutInMilliseconds, channel));
     CheckResult(CreateProtocol(ProtocolVersion1, protocol));

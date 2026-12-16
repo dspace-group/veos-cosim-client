@@ -34,7 +34,8 @@ The function call was successful.
 
 > DsVeosCoSim_Result_Error
 
-The function call failed with an error. In this case, a log message is sent via the [DsVeosCoSim_LogCallback](../function-pointers/DsVeosCoSim_LogCallback.md) callback.
+The function call failed with an error. In this case, a log message is sent via the
+[DsVeosCoSim_LogCallback](../function-pointers/DsVeosCoSim_LogCallback.md) callback.
 
 > DsVeosCoSim_Result_Empty
 

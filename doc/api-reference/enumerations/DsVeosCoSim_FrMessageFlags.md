@@ -39,7 +39,8 @@ For transmit and receive messages. Indicates that the FlexRay message is transmi
 
 > DsVeosCoSim_FrMessageFlags_Error
 
-Only for receive messages. Indicates that the FlexRay message transmission failed due to an error from the VEOS CoSim server.
+Only for receive messages.
+Indicates that the FlexRay message transmission failed due to an error from the VEOS CoSim server.
 
 > DsVeosCoSim_FrMessageFlags_Drop
 

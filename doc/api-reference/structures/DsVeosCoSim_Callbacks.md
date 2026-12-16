@@ -46,7 +46,8 @@ Called when the simulation is started in VEOS.
 
 Called when the simulation is stopped in VEOS.
 
-> [DsVeosCoSim_SimulationTerminatedCallback](../function-pointers/DsVeosCoSim_SimulationTerminatedCallback.md) simulationTerminatedCallback
+> [DsVeosCoSim_SimulationTerminatedCallback](../function-pointers/DsVeosCoSim_SimulationTerminatedCallback.md)
+> simulationTerminatedCallback
 
 Called when the simulation is terminated in VEOS.
 
@@ -66,19 +67,23 @@ Called at the beginning of a simulation step.
 
 Called at the end of a simulation step.
 
-> [DsVeosCoSim_IncomingSignalChangedCallback](../function-pointers/DsVeosCoSim_IncomingSignalChangedCallback.md) incomingSignalChangedCallback
+> [DsVeosCoSim_IncomingSignalChangedCallback](../function-pointers/DsVeosCoSim_IncomingSignalChangedCallback.md)
+> incomingSignalChangedCallback
 
 Called when the value of an incoming I/O signal has changed.
 
-> [DsVeosCoSim_CanMessageReceivedCallback](../function-pointers/DsVeosCoSim_CanMessageReceivedCallback.md) canMessageReceivedCallback
+> [DsVeosCoSim_CanMessageReceivedCallback](../function-pointers/DsVeosCoSim_CanMessageReceivedCallback.md)
+> canMessageReceivedCallback
 
 Called when a new CAN message is received from the VEOS CoSim server.
 
-> [DsVeosCoSim_EthMessageReceivedCallback](../function-pointers/DsVeosCoSim_EthMessageReceivedCallback.md) ethMessageReceivedCallback
+> [DsVeosCoSim_EthMessageReceivedCallback](../function-pointers/DsVeosCoSim_EthMessageReceivedCallback.md)
+> ethMessageReceivedCallback
 
 Called when a new Ethernet message is received from the VEOS CoSim server.
 
-> [DsVeosCoSim_LinMessageReceivedCallback](../function-pointers/DsVeosCoSim_LinMessageReceivedCallback.md) linMessageReceivedCallback
+> [DsVeosCoSim_LinMessageReceivedCallback](../function-pointers/DsVeosCoSim_LinMessageReceivedCallback.md)
+> linMessageReceivedCallback
 
 Called when a new LIN message is received from the VEOS CoSim server.
 
@@ -86,23 +91,28 @@ Called when a new LIN message is received from the VEOS CoSim server.
 
 Arbitrary user data to be passed to every callback.
 
-> [DsVeosCoSim_CanMessageContainerReceivedCallback](../function-pointers/DsVeosCoSim_CanMessageContainerReceivedCallback.md) canMessageContainerReceivedCallback
+> [DsVeosCoSim_CanMessageContainerReceivedCallback](../function-pointers/DsVeosCoSim_CanMessageContainerReceivedCallback.md)
+> canMessageContainerReceivedCallback
 
 Called when a new CAN message container is received from the VEOS CoSim server.
 
-> [DsVeosCoSim_EthMessageContainerReceivedCallback](../function-pointers/DsVeosCoSim_EthMessageContainerReceivedCallback.md) ethMessageContainerReceivedCallback
+> [DsVeosCoSim_EthMessageContainerReceivedCallback](../function-pointers/DsVeosCoSim_EthMessageContainerReceivedCallback.md)
+> ethMessageContainerReceivedCallback
 
 Called when a new Ethernet message container is received from the VEOS CoSim server.
 
-> [DsVeosCoSim_LinMessageContainerReceivedCallback](../function-pointers/DsVeosCoSim_LinMessageContainerReceivedCallback.md) linMessageContainerReceivedCallback
+> [DsVeosCoSim_LinMessageContainerReceivedCallback](../function-pointers/DsVeosCoSim_LinMessageContainerReceivedCallback.md)
+> linMessageContainerReceivedCallback
 
 Called when a new LIN message container is received from the VEOS CoSim server.
 
-> [DsVeosCoSim_FrMessageContainerReceivedCallback](../function-pointers/DsVeosCoSim_FrMessageContainerReceivedCallback.md) frMessageContainerReceivedCallback
+> [DsVeosCoSim_FrMessageContainerReceivedCallback](../function-pointers/DsVeosCoSim_FrMessageContainerReceivedCallback.md)
+> frMessageContainerReceivedCallback
 
 Called when a new FlexRay message container is received from the VEOS CoSim server.
 
-> [DsVeosCoSim_FrMessageReceivedCallback](../function-pointers/DsVeosCoSim_FrMessageReceivedCallback.md) frMessageReceivedCallback
+> [DsVeosCoSim_FrMessageReceivedCallback](../function-pointers/DsVeosCoSim_FrMessageReceivedCallback.md)
+> frMessageReceivedCallback
 
 Called when a new FlexRay message is received from the VEOS CoSim server.
 

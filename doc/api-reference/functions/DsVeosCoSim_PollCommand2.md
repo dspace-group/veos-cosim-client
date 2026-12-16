@@ -13,11 +13,14 @@
 
 Polls the simulator for a command and waits up to the specified timeout.
 
-`DsVeosCoSim_PollCommand2` is only available if a polling based co-simulation was started with [DsVeosCoSim_StartPollingBasedCoSimulation](DsVeosCoSim_StartPollingBasedCoSimulation.md).
+`DsVeosCoSim_PollCommand2` is only available if a polling based co-simulation was started with
+[DsVeosCoSim_StartPollingBasedCoSimulation](DsVeosCoSim_StartPollingBasedCoSimulation.md).
 
-Use `timeoutInMilliseconds` to bound how long the call waits for the next command. A value of `0` performs a non-blocking poll.
+Use `timeoutInMilliseconds` to bound how long the call waits for the next command. A value of `0` performs a
+non-blocking poll.
 
-After `DsVeosCoSim_PollCommand2` returns with a new command, the command must be finished with [DsVeosCoSim_FinishCommand](DsVeosCoSim_FinishCommand.md).
+After `DsVeosCoSim_PollCommand2` returns with a new command, the command must be finished with
+[DsVeosCoSim_FinishCommand](DsVeosCoSim_FinishCommand.md).
 
 ## Syntax
 
@@ -51,7 +54,8 @@ The maximum time to wait in milliseconds. Use `0` for non-blocking.
 ## Return values
 
 A [DsVeosCoSim_Result](../enumerations/DsVeosCoSim_Result.md).
-Returns [DsVeosCoSim_Result_Timeout](../enumerations/DsVeosCoSim_Result.md) if no command arrives before the timeout expires.
+Returns [DsVeosCoSim_Result_Timeout](../enumerations/DsVeosCoSim_Result.md) if no command arrives before the timeout
+expires.
 
 ## See Also
 

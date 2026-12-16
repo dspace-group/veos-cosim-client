@@ -165,7 +165,8 @@ class ShmPipePart {
         // Use the existing padding so the shared-memory layout stays compatible.
         std::atomic<bool> serverDisconnected{};
         std::atomic<bool> clientDisconnected{};
-        std::byte connectionPadding[LockFreeCacheLineBytes - (2 * sizeof(std::atomic<uint32_t>)) - (2 * sizeof(std::atomic<bool>))];
+        std::byte connectionPadding[LockFreeCacheLineBytes - (2 * sizeof(std::atomic<uint32_t>)) -
+                                    (2 * sizeof(std::atomic<bool>))];
         alignas(LockFreeCacheLineBytes) std::atomic<uint32_t> writeIndex{};
         std::byte writeIndexPadding[LockFreeCacheLineBytes - sizeof(std::atomic<uint32_t>)];
         alignas(LockFreeCacheLineBytes) std::atomic<uint32_t> readIndex{};
@@ -176,7 +177,11 @@ class ShmPipePart {
     static_assert(offsetof(Header, readIndex) == 2 * LockFreeCacheLineBytes);
     static_assert(sizeof(Header) == 3 * LockFreeCacheLineBytes);
 
-    ShmPipePart(NamedEvent newDataEvent, NamedEvent newSpaceEvent, SharedMemory sharedMemory, bool isWriter, bool isServer);
+    ShmPipePart(NamedEvent newDataEvent,
+                NamedEvent newSpaceEvent,
+                SharedMemory sharedMemory,
+                bool isWriter,
+                bool isServer);
 
   public:
     static constexpr uint32_t PipeBufferSize = 65536;

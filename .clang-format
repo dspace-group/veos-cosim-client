@@ -11,7 +11,7 @@ BraceWrapping:
   AfterFunction:   true
 BreakBeforeBraces: Custom
 BreakConstructorInitializers: BeforeComma
-ColumnLimit: 160
+ColumnLimit: 120
 IncludeBlocks: Regroup
 IndentCaseLabels: false
 IndentWidth: 4

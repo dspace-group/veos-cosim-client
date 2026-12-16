@@ -13,7 +13,8 @@
 
 Called each time the VEOS CoSim client receives a log message.
 
-`DsVeosCoSim_LogCallback` can be registered with [DsVeosCoSim_SetLogCallback](../functions/DsVeosCoSim_SetLogCallback.md) function.
+`DsVeosCoSim_LogCallback` can be registered with
+[DsVeosCoSim_SetLogCallback](../functions/DsVeosCoSim_SetLogCallback.md) function.
 
 ## Syntax
 

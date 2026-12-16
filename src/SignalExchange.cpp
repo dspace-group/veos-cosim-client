@@ -67,7 +67,8 @@ namespace {
 
 }  // namespace
 
-SignalExchange::SignalExchange(std::unique_ptr<ISignalExchangePart> writePart, std::unique_ptr<ISignalExchangePart> readPart)
+SignalExchange::SignalExchange(std::unique_ptr<ISignalExchangePart> writePart,
+                               std::unique_ptr<ISignalExchangePart> readPart)
     : _writePart(std::move(writePart))
     , _readPart(std::move(readPart))
 {
@@ -101,7 +102,9 @@ void SignalExchange::ClearData() const
     return _writePart->Serialize(writer);
 }
 
-[[nodiscard]] Result SignalExchange::Deserialize(ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) const
+[[nodiscard]] Result SignalExchange::Deserialize(ChannelReader& reader,
+                                                 SimulationTime simulationTime,
+                                                 const Callbacks& callbacks) const
 {
     return _readPart->Deserialize(reader, simulationTime, callbacks);
 }

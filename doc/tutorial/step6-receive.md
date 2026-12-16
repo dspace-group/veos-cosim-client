@@ -21,7 +21,8 @@
 
 ## 1 Introduction
 
-This example shows how to receive data from other co-simulation participants using receive functions instead of data callbacks.
+This example shows how to receive data from other co-simulation participants using receive functions instead of data
+callbacks.
 
 ## 2 Preconditions
 
@@ -206,7 +207,10 @@ cmake --build ./build
 
 ## 4 What it does
 
-When the `OnEndStep` function is called at the end of each simulation step, it calls the [DsVeosCoSim_ReceiveCanMessage](../api-reference/functions/DsVeosCoSim_ReceiveCanMessage.md) function repeatedly until this function returns [DsVeosCoSim_Result_Empty](../api-reference/enumerations/DsVeosCoSim_Result.md). For each received message, information on the message ID and the simulation time is printed.
+When the `OnEndStep` function is called at the end of each simulation step, it calls the
+[DsVeosCoSim_ReceiveCanMessage](../api-reference/functions/DsVeosCoSim_ReceiveCanMessage.md) function repeatedly until
+this function returns [DsVeosCoSim_Result_Empty](../api-reference/enumerations/DsVeosCoSim_Result.md).
+For each received message, information on the message ID and the simulation time is printed.
 
 ## 5 Running the Co-Simulation
 
@@ -258,7 +262,8 @@ veos-sim show-log Controller.BusTransfer.pcapng > BusLog.pcapng
 
 ## 6 Client output and Bus Log Files
 
-The client produces the same output as in [Step 4: Using Data Callback Functions to Get Information on CAN Bus Messages](step4-callback.md).
+The client produces the same output as in
+[Step 4: Using Data Callback Functions to Get Information on CAN Bus Messages](step4-callback.md).
 
 The bus log files correspond to the bus log files produced by [Step 5: Sending Data](step5-send.md).
 

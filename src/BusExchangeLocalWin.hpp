@@ -64,8 +64,10 @@ class LocalBusExchangePart final : public IBusExchangePart<TBus> {
         CheckResult(ControllerRegistry<TBus>::Create(controllers, controllerRegistry));
 
         size_t combinedQueueCapacity = controllerRegistry.GetCombinedQueueCapacity();
-        size_t sizeOfMessageCountPerController = controllerRegistry.GetControllerStatesById().size() * sizeof(std::atomic<uint32_t>);
-        size_t sizeOfMessageQueue = sizeof(RingBufferView<TMessageContainer>) + (combinedQueueCapacity * sizeof(TMessageContainer));
+        size_t sizeOfMessageCountPerController =
+            controllerRegistry.GetControllerStatesById().size() * sizeof(std::atomic<uint32_t>);
+        size_t sizeOfMessageQueue =
+            sizeof(RingBufferView<TMessageContainer>) + (combinedQueueCapacity * sizeof(TMessageContainer));
 
         size_t sizeOfSharedMemory = 0;
         sizeOfSharedMemory += sizeOfMessageCountPerController;
@@ -77,7 +79,8 @@ class LocalBusExchangePart final : public IBusExchangePart<TBus> {
         auto* pointerToMessageCountPerController = sharedMemory.GetData();
         auto* pointerToMessageQueue = pointerToMessageCountPerController + sizeOfMessageCountPerController;
 
-        auto* sharedMessageCountByController = reinterpret_cast<std::atomic<uint32_t>*>(pointerToMessageCountPerController);
+        auto* sharedMessageCountByController =
+            reinterpret_cast<std::atomic<uint32_t>*>(pointerToMessageCountPerController);
         auto* sharedMessageQueue = reinterpret_cast<RingBufferView<TMessageContainer>*>(pointerToMessageQueue);
 
         sharedMessageQueue->Initialize(static_cast<uint32_t>(combinedQueueCapacity));
@@ -112,7 +115,8 @@ class LocalBusExchangePart final : public IBusExchangePart<TBus> {
     {
         ControllerStatePtr<TBus> controllerState{};
         CheckResult(_controllerRegistry.FindController(message.controllerId, controllerState));
-        std::atomic<uint32_t>& sharedQueuedMessageCount = _sharedMessageCountByController[controllerState->controllerSlot];
+        std::atomic<uint32_t>& sharedQueuedMessageCount =
+            _sharedMessageCountByController[controllerState->controllerSlot];
         CheckResult(CheckControllerQueueCapacity(sharedQueuedMessageCount, *controllerState));
 
         TMessageContainer messageContainer{};
@@ -128,7 +132,8 @@ class LocalBusExchangePart final : public IBusExchangePart<TBus> {
     {
         ControllerStatePtr<TBus> controllerState{};
         CheckResult(_controllerRegistry.FindController(messageContainer.controllerId, controllerState));
-        std::atomic<uint32_t>& sharedQueuedMessageCount = _sharedMessageCountByController[controllerState->controllerSlot];
+        std::atomic<uint32_t>& sharedQueuedMessageCount =
+            _sharedMessageCountByController[controllerState->controllerSlot];
         CheckResult(CheckControllerQueueCapacity(sharedQueuedMessageCount, *controllerState));
 
         _sharedMessageQueue->PushBack(messageContainer);
@@ -149,7 +154,8 @@ class LocalBusExchangePart final : public IBusExchangePart<TBus> {
 
         ControllerStatePtr<TBus> controllerState{};
         CheckResult(_controllerRegistry.FindController(message.controllerId, controllerState));
-        std::atomic<uint32_t>& sharedQueuedMessageCount = _sharedMessageCountByController[controllerState->controllerSlot];
+        std::atomic<uint32_t>& sharedQueuedMessageCount =
+            _sharedMessageCountByController[controllerState->controllerSlot];
         sharedQueuedMessageCount.fetch_sub(1);
         _pendingReceiveCount--;
         return CreateOk();
@@ -165,7 +171,8 @@ class LocalBusExchangePart final : public IBusExchangePart<TBus> {
 
         ControllerStatePtr<TBus> controllerState{};
         CheckResult(_controllerRegistry.FindController(messageContainer.controllerId, controllerState));
-        std::atomic<uint32_t>& sharedQueuedMessageCount = _sharedMessageCountByController[controllerState->controllerSlot];
+        std::atomic<uint32_t>& sharedQueuedMessageCount =
+            _sharedMessageCountByController[controllerState->controllerSlot];
         sharedQueuedMessageCount.fetch_sub(1);
         _pendingReceiveCount--;
         return CreateOk();
@@ -173,7 +180,8 @@ class LocalBusExchangePart final : public IBusExchangePart<TBus> {
 
     [[nodiscard]] Result Serialize(ChannelWriter& writer) override
     {
-        CheckResultWithMessage(_protocol.WriteSize(writer, _pendingTransmitNotificationCount), "Could not write transmit count.");
+        CheckResultWithMessage(_protocol.WriteSize(writer, _pendingTransmitNotificationCount),
+                               "Could not write transmit count.");
         _pendingTransmitNotificationCount = 0;
         return CreateOk();
     }
@@ -202,7 +210,8 @@ class LocalBusExchangePart final : public IBusExchangePart<TBus> {
 
             ControllerStatePtr<TBus> controllerState{};
             CheckResult(_controllerRegistry.FindController(messageContainer.controllerId, controllerState));
-            std::atomic<uint32_t>& sharedQueuedMessageCount = _sharedMessageCountByController[controllerState->controllerSlot];
+            std::atomic<uint32_t>& sharedQueuedMessageCount =
+                _sharedMessageCountByController[controllerState->controllerSlot];
             sharedQueuedMessageCount.fetch_sub(1);
             _pendingReceiveCount--;
 
@@ -222,11 +231,13 @@ class LocalBusExchangePart final : public IBusExchangePart<TBus> {
     }
 
   private:
-    [[nodiscard]] static Result CheckControllerQueueCapacity(const std::atomic<uint32_t>& sharedQueuedMessageCount, ControllerState<TBus>& controllerState)
+    [[nodiscard]] static Result CheckControllerQueueCapacity(const std::atomic<uint32_t>& sharedQueuedMessageCount,
+                                                             ControllerState<TBus>& controllerState)
     {
         if (sharedQueuedMessageCount.load(std::memory_order_acquire) == controllerState.controller.queueSize) {
             if (!controllerState.transmitWarningSent) {
-                LogWarning("Transmit buffer for controller '{}' is full. Messages are dropped.", controllerState.controller.name);
+                LogWarning("Transmit buffer for controller '{}' is full. Messages are dropped.",
+                           controllerState.controller.name);
                 controllerState.transmitWarningSent = true;
             }
 

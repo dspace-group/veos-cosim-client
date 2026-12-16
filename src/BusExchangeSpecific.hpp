@@ -36,7 +36,8 @@ class BusExchangeSpecific final {
     using TMessageContainer = typename TBus::MessageContainer;
     using TController = typename TBus::Controller;
 
-    BusExchangeSpecific(std::unique_ptr<IBusExchangePart<TBus>> outboundPart, std::unique_ptr<IBusExchangePart<TBus>> inboundPart)
+    BusExchangeSpecific(std::unique_ptr<IBusExchangePart<TBus>> outboundPart,
+                        std::unique_ptr<IBusExchangePart<TBus>> inboundPart)
         : _outboundPart(std::move(outboundPart))
         , _inboundPart(std::move(inboundPart))
     {
@@ -70,8 +71,10 @@ class BusExchangeSpecific final {
 
             // Local transport uses two shared-memory regions so each side can publish
             // and consume independently without swapping queue ownership.
-            CheckResult(LocalBusExchangePart<TBus>::Create(protocol, std::move(transmitPartName), controllers, outboundPart));
-            CheckResult(LocalBusExchangePart<TBus>::Create(protocol, std::move(receivePartName), controllers, inboundPart));
+            CheckResult(
+                LocalBusExchangePart<TBus>::Create(protocol, std::move(transmitPartName), controllers, outboundPart));
+            CheckResult(
+                LocalBusExchangePart<TBus>::Create(protocol, std::move(receivePartName), controllers, inboundPart));
         } else {
 #endif
             CheckResult(RemoteBusExchangePart<TBus>::Create(protocol, controllers, outboundPart));

@@ -32,11 +32,13 @@ For transmit and receive messages. Indicates that the Ethernet message is transm
 
 > DsVeosCoSim_EthMessageFlags_Error
 
-Only for receive messages. Indicates that the Ethernet message transmission failed due to an error from the VEOS CoSim server.
+Only for receive messages.
+Indicates that the Ethernet message transmission failed due to an error from the VEOS CoSim server.
 
 > DsVeosCoSim_EthMessageFlags_Drop
 
-Only for receive messages. Indicates that the Ethernet message was dropped due to a full buffer at the VEOS CoSim server.
+Only for receive messages.
+Indicates that the Ethernet message was dropped due to a full buffer at the VEOS CoSim server.
 
 ## See Also
 

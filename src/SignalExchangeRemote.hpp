@@ -48,7 +48,9 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
     RemoteSignalExchangePart(RemoteSignalExchangePart&&) = delete;
     RemoteSignalExchangePart& operator=(RemoteSignalExchangePart&&) = delete;
 
-    [[nodiscard]] static Result Create(IProtocol& protocol, const std::vector<IoSignal>& ioSignals, std::unique_ptr<ISignalExchangePart>& signalExchangePart)
+    [[nodiscard]] static Result Create(IProtocol& protocol,
+                                       const std::vector<IoSignal>& ioSignals,
+                                       std::unique_ptr<ISignalExchangePart>& signalExchangePart)
     {
         SignalRegistry signalRegistry;
         CheckResult(SignalRegistry::Create(ioSignals, signalRegistry));
@@ -66,8 +68,10 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
             signalStates[metaData.signalIndex] = std::move(signalState);
         }
 
-        signalExchangePart =
-            std::make_unique<RemoteSignalExchangePart>(protocol, std::move(signalRegistry), std::move(signalStates), std::move(changedSignalsQueue));
+        signalExchangePart = std::make_unique<RemoteSignalExchangePart>(protocol,
+                                                                        std::move(signalRegistry),
+                                                                        std::move(signalStates),
+                                                                        std::move(changedSignalsQueue));
         return CreateOk();
     }
 
@@ -109,7 +113,10 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
             currentLength = length;
         } else {
             if (length != metaData->info.length) {
-                LogError("Length of fixed sized IO signal '{}' must be {} but was {}.", metaData->info.name, metaData->info.length, length);
+                LogError("Length of fixed sized IO signal '{}' must be {} but was {}.",
+                         metaData->info.name,
+                         metaData->info.length,
+                         length);
                 return CreateError();
             }
         }
@@ -161,7 +168,8 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
     // and payload bytes. No shared memory is involved on this path.
     [[nodiscard]] Result Serialize(ChannelWriter& writer) override
     {
-        CheckResultWithMessage(_protocol.WriteSize(writer, _changedSignalsQueue.Size()), "Could not write count of changed signals.");
+        CheckResultWithMessage(_protocol.WriteSize(writer, _changedSignalsQueue.Size()),
+                               "Could not write count of changed signals.");
 
         SignalMetaDataPtr metaData{};
         while (_changedSignalsQueue.TryPopFront(metaData)) {
@@ -174,7 +182,8 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
             }
 
             size_t totalSize = metaData->dataTypeSize * currentLength;
-            CheckResultWithMessage(_protocol.WriteData(writer, buffer.data(), totalSize), "Could not write signal data.");
+            CheckResultWithMessage(_protocol.WriteData(writer, buffer.data(), totalSize),
+                                   "Could not write signal data.");
             isChanged = false;
 
             if (IsProtocolTracingEnabled()) {
@@ -185,10 +194,13 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
         return CreateOk();
     }
 
-    [[nodiscard]] Result Deserialize(ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) override
+    [[nodiscard]] Result Deserialize(ChannelReader& reader,
+                                     SimulationTime simulationTime,
+                                     const Callbacks& callbacks) override
     {
         size_t ioSignalChangedCount = 0;
-        CheckResultWithMessage(_protocol.ReadSize(reader, ioSignalChangedCount), "Could not read count of changed signals.");
+        CheckResultWithMessage(_protocol.ReadSize(reader, ioSignalChangedCount),
+                               "Could not read count of changed signals.");
 
         for (size_t i = 0; i < ioSignalChangedCount; i++) {
             IoSignalId signalId{};
@@ -210,14 +222,18 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
             }
 
             size_t totalSize = metaData->dataTypeSize * signalState.currentLength;
-            CheckResultWithMessage(_protocol.ReadData(reader, signalState.buffer.data(), totalSize), "Could not read signal data.");
+            CheckResultWithMessage(_protocol.ReadData(reader, signalState.buffer.data(), totalSize),
+                                   "Could not read signal data.");
 
             if (IsProtocolTracingEnabled()) {
                 LogProtData(IoDataToString(metaData->info, signalState.currentLength, signalState.buffer.data()));
             }
 
             if (callbacks.incomingSignalChangedCallback) {
-                callbacks.incomingSignalChangedCallback(simulationTime, metaData->info, signalState.currentLength, signalState.buffer.data());
+                callbacks.incomingSignalChangedCallback(simulationTime,
+                                                        metaData->info,
+                                                        signalState.currentLength,
+                                                        signalState.buffer.data());
             }
         }
 

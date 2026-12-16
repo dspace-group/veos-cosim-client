@@ -19,9 +19,11 @@ Contains the possible flags of a LIN message.
 >    - `DsVeosCoSim_LinMessageFlags_WakeEvent`
 >    - `DsVeosCoSim_LinMessageFlags_SleepEvent`
 >
-> - If `DsVeosCoSim_LinMessageFlags_Header` and `DsVeosCoSim_LinMessageFlags_Response` are set simultaneously, the message contains both header and response.
+> - If `DsVeosCoSim_LinMessageFlags_Header` and `DsVeosCoSim_LinMessageFlags_Response` are set simultaneously,
+>   the message contains both header and response.
 >
-> - `DsVeosCoSim_LinMessageFlags_WakeEvent` and `DsVeosCoSim_LinMessageFlags_SleepEvent` cannot be combined with each other or with `DsVeosCoSim_LinMessageFlags_Header` and `DsVeosCoSim_LinMessageFlags_Response`
+> - `DsVeosCoSim_LinMessageFlags_WakeEvent` and `DsVeosCoSim_LinMessageFlags_SleepEvent` cannot be combined with each
+>   other or with `DsVeosCoSim_LinMessageFlags_Header` and `DsVeosCoSim_LinMessageFlags_Response`
 
 ## Syntax
 
@@ -52,7 +54,8 @@ For transmit and receive messages. Indicates that the LIN message is transmitted
 
 > DsVeosCoSim_LinMessageFlags_Error
 
-Only for receive messages. Indicates that the LIN message transmission failed due to an error from the VEOS CoSim server.
+Only for receive messages.
+Indicates that the LIN message transmission failed due to an error from the VEOS CoSim server.
 
 > DsVeosCoSim_LinMessageFlags_Drop
 
@@ -80,15 +83,19 @@ For transmit and receive messages. Indicates that the LIN message uses the enhan
 
 > DsVeosCoSim_LinMessageFlags_TransferOnce
 
-Only for transmit messages. This flag only makes sense if the DsVeosCoSim_LinMessageFlags_Response flag is set. Indicates a single ad-hoc transmission of a LIN response message. If the message is not in the allowed response space it will be omitted silently.
+Only for transmit messages. This flag only makes sense if the DsVeosCoSim_LinMessageFlags_Response flag is set.
+Indicates a single ad-hoc transmission of a LIN response message.
+If the message is not in the allowed response space it will be omitted silently.
 
 > DsVeosCoSim_LinMessageFlags_ParityFailure
 
-Only for receive messages. Indicates that the LIN header could not be transmitted, because another LIN header was sent at the same time.
+Only for receive messages. Indicates that the LIN header could not be transmitted,
+because another LIN header was sent at the same time.
 
 > DsVeosCoSim_LinMessageFlags_Collision
 
-Only for receive messages. Indicates that the LIN response could not be transmitted, because another LIN response was sent at the same time.
+Only for receive messages. Indicates that the LIN response could not be transmitted,
+because another LIN response was sent at the same time.
 
 > DsVeosCoSim_LinMessageFlags_NoResponse
 

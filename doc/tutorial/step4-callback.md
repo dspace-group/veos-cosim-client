@@ -193,7 +193,8 @@ cmake --build ./build
 
 Open the VEOS Player on Windows and copy the VEOS demos to your Documents folder via **File** - **Copy Demo Files**.
 
-Copy the file `Controller.vecu` from `<My Documents>\dSPACE\VEOS\<VEOS Version>\2Ecu_CanBusSimulation` to the directory `DsVeosCoSimDemo`.
+Copy the file `Controller.vecu` from `<My Documents>\dSPACE\VEOS\<VEOS Version>\2Ecu_CanBusSimulation` to the directory
+`DsVeosCoSimDemo`.
 
 #### 3.3.2 Build V-ECU
 

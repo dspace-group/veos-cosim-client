@@ -259,7 +259,8 @@ void StopPerformanceMeasurement()
 
     PerformanceMeasurementActive = false;
 
-    double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - PerformanceMeasurementStart).count();
+    double seconds =
+        std::chrono::duration<double>(std::chrono::steady_clock::now() - PerformanceMeasurementStart).count();
     if (seconds > 0.0) {
         LogInfo("Performance: {:.1f} steps per second average ({} steps in {:.3f} s).",
                 static_cast<double>(PerformanceStepCount) / seconds,
@@ -284,7 +285,10 @@ void PrintCurrentStepsPerSecond()
 
     double seconds = std::chrono::duration<double>(now - PerformanceMeasurementStart).count();
     if (seconds > 0.0) {
-        LogInfo("Steps per second: {:.1f} ({} steps in {:.1f} s).", static_cast<double>(PerformanceStepCount) / seconds, PerformanceStepCount, seconds);
+        LogInfo("Steps per second: {:.1f} ({} steps in {:.1f} s).",
+                static_cast<double>(PerformanceStepCount) / seconds,
+                PerformanceStepCount,
+                seconds);
     }
 }
 
@@ -579,7 +583,7 @@ void OnSimulationPaused()
     std::scoped_lock lock(LockState);
 
     SimulationState state = State;
-    switch (state) {  // NOLINT(clang-diagnostic-switch-enum)
+    switch (state) {  // NOLINT(clang-diagnostic-switch-enum, readability-trivial-switch)
     case SimulationState::Running:
         if (!IsOk(Server->Pause(CurrentTime))) {
             LogError("Could not pause.");
@@ -667,13 +671,17 @@ void OnSimulationContinuedCallback([[maybe_unused]] SimulationTime simulationTim
     std::thread(OnSimulationStarted).detach();
 }
 
-void OnSimulationTerminatedCallback([[maybe_unused]] SimulationTime simulationTime, [[maybe_unused]] TerminateReason terminateReason)
+void OnSimulationTerminatedCallback([[maybe_unused]] SimulationTime simulationTime,
+                                    [[maybe_unused]] TerminateReason terminateReason)
 {
     LogInfo("Received simulation terminated event.");
     std::thread(OnSimulationTerminated).detach();
 }
 
-void OnIncomingSignalChanged([[maybe_unused]] SimulationTime simulationTime, const IoSignal& signal, uint32_t length, const void* value)
+void OnIncomingSignalChanged([[maybe_unused]] SimulationTime simulationTime,
+                             const IoSignal& signal,
+                             uint32_t length,
+                             const void* value)
 {
     LogIoData(IoDataToString(signal, length, value));
 }
@@ -767,7 +775,7 @@ void UnloadSimulation()
 
     while (true) {
         switch (GetChar()) {
-        case CTRL('c'):
+        case CTRL('c'):  // NOLINT(bugprone-signed-bitwise)
             return CreateOk();
         case 'l':
             CheckResult(LoadSimulation(isClientOptional, name));
@@ -784,7 +792,7 @@ void UnloadSimulation()
         case 't':
             CheckResult(StopSimulation());
             break;
-        case CTRL('t'):
+        case CTRL('t'):  // NOLINT(bugprone-signed-bitwise)
             CheckResult(TerminateSimulation());
             break;
         case '1':

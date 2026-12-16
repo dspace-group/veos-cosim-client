@@ -30,7 +30,8 @@ template <typename T, size_t TSize>
 }
 
 template <typename TContainer>
-[[nodiscard]] auto ConvertContainers(const std::vector<TContainer>& containers) -> std::vector<decltype(std::declval<const TContainer&>().Convert())>
+[[nodiscard]] auto ConvertContainers(const std::vector<TContainer>& containers)
+    -> std::vector<decltype(std::declval<const TContainer&>().Convert())>
 {
     using TOut = decltype(std::declval<const TContainer&>().Convert());
     std::vector<TOut> result;
@@ -83,9 +84,18 @@ void DataTypeValueToString(std::string& string, DataType dataType, uint32_t inde
     string.append("<Invalid DataType>");
 }
 
-[[nodiscard]] std::string IoSignalToString(IoSignalId signalId, uint32_t length, DataType dataType, SizeKind sizeKind, std::string_view name)
+[[nodiscard]] std::string IoSignalToString(IoSignalId signalId,
+                                           uint32_t length,
+                                           DataType dataType,
+                                           SizeKind sizeKind,
+                                           std::string_view name)
 {
-    return fmt::format(R"(IO Signal {{ Id: {}, Length: {}, DataType: {}, SizeKind: {}, Name: "{}" }})", signalId, length, dataType, sizeKind, name);
+    return fmt::format(R"(IO Signal {{ Id: {}, Length: {}, DataType: {}, SizeKind: {}, Name: "{}" }})",
+                       signalId,
+                       length,
+                       dataType,
+                       sizeKind,
+                       name);
 }
 
 [[nodiscard]] std::string CanControllerToString(BusControllerId controllerId,
@@ -164,14 +174,15 @@ void DataTypeValueToString(std::string& string, DataType dataType, uint32_t inde
                                                 const std::string& channelName,
                                                 const std::string& clusterName)
 {
-    return fmt::format(R"(LIN Controller {{ Id: {}, QueueSize: {}, BitsPerSecond: {}, Type: {}, Name: "{}", ChannelName: "{}", ClusterName: "{}" }})",
-                       controllerId,
-                       queueSize,
-                       bitsPerSecond,
-                       type,
-                       name,
-                       channelName,
-                       clusterName);
+    return fmt::format(
+        R"(LIN Controller {{ Id: {}, QueueSize: {}, BitsPerSecond: {}, Type: {}, Name: "{}", ChannelName: "{}", ClusterName: "{}" }})",
+        controllerId,
+        queueSize,
+        bitsPerSecond,
+        type,
+        name,
+        channelName,
+        clusterName);
 }
 
 [[nodiscard]] std::string LinMessageToString(SimulationTime timestamp,
@@ -197,13 +208,14 @@ void DataTypeValueToString(std::string& string, DataType dataType, uint32_t inde
                                                const std::string& channelName,
                                                const std::string& clusterName)
 {
-    return fmt::format(R"(FlexRay Controller {{ Id: {}, QueueSize: {}, BitsPerSecond: {}, Name: "{}", ChannelName: "{}", ClusterName: "{}" }})",
-                       controllerId,
-                       queueSize,
-                       bitsPerSecond,
-                       name,
-                       channelName,
-                       clusterName);
+    return fmt::format(
+        R"(FlexRay Controller {{ Id: {}, QueueSize: {}, BitsPerSecond: {}, Name: "{}", ChannelName: "{}", ClusterName: "{}" }})",
+        controllerId,
+        queueSize,
+        bitsPerSecond,
+        name,
+        channelName,
+        clusterName);
 }
 
 [[nodiscard]] std::string FrMessageToString(SimulationTime timestamp,
@@ -420,12 +432,22 @@ void FrMessageContainer::WriteTo(FrMessage& frMessage) const
 
 [[nodiscard]] std::string format_as(const CanMessage& canMessage)
 {
-    return CanMessageToString(canMessage.timestamp, canMessage.controllerId, canMessage.id, canMessage.length, canMessage.data, canMessage.flags);
+    return CanMessageToString(canMessage.timestamp,
+                              canMessage.controllerId,
+                              canMessage.id,
+                              canMessage.length,
+                              canMessage.data,
+                              canMessage.flags);
 }
 
 [[nodiscard]] std::string format_as(const CanMessageContainer& canMessage)
 {
-    return CanMessageToString(canMessage.timestamp, canMessage.controllerId, canMessage.id, canMessage.length, canMessage.data.data(), canMessage.flags);
+    return CanMessageToString(canMessage.timestamp,
+                              canMessage.controllerId,
+                              canMessage.id,
+                              canMessage.length,
+                              canMessage.data.data(),
+                              canMessage.flags);
 }
 
 [[nodiscard]] std::string format_as(const EthController& ethController)
@@ -452,12 +474,20 @@ void FrMessageContainer::WriteTo(FrMessage& frMessage) const
 
 [[nodiscard]] std::string format_as(const EthMessage& ethMessage)
 {
-    return EthMessageToString(ethMessage.timestamp, ethMessage.controllerId, ethMessage.length, ethMessage.data, ethMessage.flags);
+    return EthMessageToString(ethMessage.timestamp,
+                              ethMessage.controllerId,
+                              ethMessage.length,
+                              ethMessage.data,
+                              ethMessage.flags);
 }
 
 [[nodiscard]] std::string format_as(const EthMessageContainer& ethMessage)
 {
-    return EthMessageToString(ethMessage.timestamp, ethMessage.controllerId, ethMessage.length, ethMessage.data.data(), ethMessage.flags);
+    return EthMessageToString(ethMessage.timestamp,
+                              ethMessage.controllerId,
+                              ethMessage.length,
+                              ethMessage.data.data(),
+                              ethMessage.flags);
 }
 
 [[nodiscard]] std::string format_as(const LinController& linController)
@@ -484,12 +514,22 @@ void FrMessageContainer::WriteTo(FrMessage& frMessage) const
 
 [[nodiscard]] std::string format_as(const LinMessage& linMessage)
 {
-    return LinMessageToString(linMessage.timestamp, linMessage.controllerId, linMessage.id, linMessage.length, linMessage.data, linMessage.flags);
+    return LinMessageToString(linMessage.timestamp,
+                              linMessage.controllerId,
+                              linMessage.id,
+                              linMessage.length,
+                              linMessage.data,
+                              linMessage.flags);
 }
 
 [[nodiscard]] std::string format_as(const LinMessageContainer& linMessage)
 {
-    return LinMessageToString(linMessage.timestamp, linMessage.controllerId, linMessage.id, linMessage.length, linMessage.data.data(), linMessage.flags);
+    return LinMessageToString(linMessage.timestamp,
+                              linMessage.controllerId,
+                              linMessage.id,
+                              linMessage.length,
+                              linMessage.data.data(),
+                              linMessage.flags);
 }
 
 [[nodiscard]] std::string format_as(const FrController& frController)
@@ -514,12 +554,22 @@ void FrMessageContainer::WriteTo(FrMessage& frMessage) const
 
 [[nodiscard]] std::string format_as(const FrMessage& frMessage)
 {
-    return FrMessageToString(frMessage.timestamp, frMessage.controllerId, frMessage.id, frMessage.length, frMessage.data, frMessage.flags);
+    return FrMessageToString(frMessage.timestamp,
+                             frMessage.controllerId,
+                             frMessage.id,
+                             frMessage.length,
+                             frMessage.data,
+                             frMessage.flags);
 }
 
 [[nodiscard]] std::string format_as(const FrMessageContainer& frMessage)
 {
-    return FrMessageToString(frMessage.timestamp, frMessage.controllerId, frMessage.id, frMessage.length, frMessage.data.data(), frMessage.flags);
+    return FrMessageToString(frMessage.timestamp,
+                             frMessage.controllerId,
+                             frMessage.id,
+                             frMessage.length,
+                             frMessage.data.data(),
+                             frMessage.flags);
 }
 
 [[nodiscard]] std::string format_as(IoSignalId ioSignalId)
@@ -1332,7 +1382,10 @@ void FrMessageContainer::WriteTo(FrMessage& frMessage) const
 
 [[nodiscard]] std::string IoDataToString(const IoSignal& ioSignal, uint32_t length, const void* value)
 {
-    return fmt::format("IO Data {{ Id: {}, Length: {}, Data: {} }}", ioSignal.id, length, ValueToString(ioSignal.dataType, length, value));
+    return fmt::format("IO Data {{ Id: {}, Length: {}, Data: {} }}",
+                       ioSignal.id,
+                       length,
+                       ValueToString(ioSignal.dataType, length, value));
 }
 
 [[nodiscard]] std::string DataToString(const uint8_t* data, size_t dataLength, char separator)

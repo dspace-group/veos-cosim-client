@@ -112,11 +112,16 @@ int32_t DoUnlink(const std::string& path)
 #endif
 }
 
-[[nodiscard]] Result ConvertToInternetAddress(const std::string& ipAddress, uint16_t port, UniqueAddressInfo& addressInfo)
+[[nodiscard]] Result ConvertToInternetAddress(const std::string& ipAddress,
+                                              uint16_t port,
+                                              UniqueAddressInfo& addressInfo)
 {
     // 5 characters for up to 65536 ports + terminating null
     char portString[6]{};
-    (void)std::snprintf(portString, sizeof(portString), "%u", static_cast<unsigned>(port));  // NOLINT(cppcoreguidelines-pro-type-vararg)
+    (void)std::snprintf(portString,  // NOLINT(cppcoreguidelines-pro-type-vararg)
+                        sizeof(portString),
+                        "%u",
+                        static_cast<unsigned>(port));
 
     addrinfo hints{};
     hints.ai_family = AF_UNSPEC;
@@ -180,7 +185,8 @@ int32_t DoUnlink(const std::string& path)
         return CreateError();
     }
 
-    int32_t result = fcntl(socketHandle.Get(), F_SETFL, flags | O_NONBLOCK);  // NOLINT(cppcoreguidelines-pro-type-vararg)
+    int32_t result =
+        fcntl(socketHandle.Get(), F_SETFL, flags | O_NONBLOCK);  // NOLINT(cppcoreguidelines-pro-type-vararg)
     if (result < 0) {
         LogError(GetLastNetworkError(), "Could not switch to non-blocking mode.");
         return CreateError();
@@ -206,7 +212,8 @@ int32_t DoUnlink(const std::string& path)
         return CreateError();
     }
 
-    int32_t result = fcntl(socketHandle.Get(), F_SETFL, flags & ~O_NONBLOCK);  // NOLINT(cppcoreguidelines-pro-type-vararg)
+    int32_t result =
+        fcntl(socketHandle.Get(), F_SETFL, flags & ~O_NONBLOCK);  // NOLINT(cppcoreguidelines-pro-type-vararg)
     if (result < 0) {
         LogError(GetLastNetworkError(), "Could not switch to blocking mode.");
         return CreateError();
@@ -220,7 +227,8 @@ int32_t DoUnlink(const std::string& path)
 {
     int32_t error = 0;
     auto len = static_cast<SocketLength>(sizeof(error));
-    int32_t getSocketOptionResult = getsockopt(socketHandle.Get(), SOL_SOCKET, SO_ERROR, reinterpret_cast<char*>(&error), &len);
+    int32_t getSocketOptionResult =
+        getsockopt(socketHandle.Get(), SOL_SOCKET, SO_ERROR, reinterpret_cast<char*>(&error), &len);
     if (getSocketOptionResult != 0) {
         int32_t errorCode = GetLastNetworkError();
         if (errorCode == ErrorCodeInterrupted) {
@@ -304,7 +312,11 @@ int32_t DoUnlink(const std::string& path)
 {
     // Always set explicitly to disable dual mode, independent of the platform default
     int32_t flags = 1;
-    int32_t result = setsockopt(socketHandle.Get(), IPPROTO_IPV6, IPV6_V6ONLY, reinterpret_cast<char*>(&flags), static_cast<SocketLength>(sizeof(flags)));
+    int32_t result = setsockopt(socketHandle.Get(),
+                                IPPROTO_IPV6,
+                                IPV6_V6ONLY,
+                                reinterpret_cast<char*>(&flags),
+                                static_cast<SocketLength>(sizeof(flags)));
     if (result != 0) {
         LogError(GetLastNetworkError(), "Could not enable IPv6 only.");
         return CreateError();
@@ -313,11 +325,16 @@ int32_t DoUnlink(const std::string& path)
     return CreateOk();
 }
 
-[[nodiscard]] Result ConvertToNumericAddress(const std::string& ipAddress, uint16_t port, UniqueAddressInfo& addressInfo)
+[[nodiscard]] Result ConvertToNumericAddress(const std::string& ipAddress,
+                                             uint16_t port,
+                                             UniqueAddressInfo& addressInfo)
 {
     // 5 characters for up to 65536 ports + terminating null
     char portString[6]{};
-    (void)std::snprintf(portString, sizeof(portString), "%u", static_cast<unsigned>(port));  // NOLINT(cppcoreguidelines-pro-type-vararg)
+    (void)std::snprintf(portString,  // NOLINT(cppcoreguidelines-pro-type-vararg)
+                        sizeof(portString),
+                        "%u",
+                        static_cast<unsigned>(port));
 
     addrinfo hints{};
     hints.ai_family = AF_UNSPEC;
@@ -339,7 +356,11 @@ int32_t DoUnlink(const std::string& path)
 [[nodiscard]] Result EnableReuseAddress(const SocketHandle& socketHandle)
 {
     int32_t flags = 1;
-    int32_t result = setsockopt(socketHandle.Get(), SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<char*>(&flags), static_cast<SocketLength>(sizeof(flags)));
+    int32_t result = setsockopt(socketHandle.Get(),
+                                SOL_SOCKET,
+                                SO_REUSEADDR,
+                                reinterpret_cast<char*>(&flags),
+                                static_cast<SocketLength>(sizeof(flags)));
     if (result != 0) {
         LogError(GetLastNetworkError(), "Could not enable socket option reuse address.");
         return CreateError();
@@ -350,12 +371,18 @@ int32_t DoUnlink(const std::string& path)
 
 [[nodiscard]] Result EnableExclusiveListenAddress(const SocketHandle& socketHandle)
 {
-    // Overlapping binds (same address twice or wildcard plus specific address on the same port) must fail on all platforms.
-    // On Linux, SO_REUSEADDR still rejects them for listening sockets and only allows rebinding while connections are in TIME_WAIT.
+    // Overlapping binds (same address twice or wildcard plus specific address on the same port) must fail on
+    // all platforms.
+    // On Linux, SO_REUSEADDR still rejects them for listening sockets and only allows rebinding while connections are
+    // in TIME_WAIT.
     // On Windows, SO_REUSEADDR would allow them, so SO_EXCLUSIVEADDRUSE is used instead.
 #ifdef _WIN32
     int32_t flags = 1;
-    int32_t result = setsockopt(socketHandle.Get(), SOL_SOCKET, SO_EXCLUSIVEADDRUSE, reinterpret_cast<char*>(&flags), static_cast<SocketLength>(sizeof(flags)));
+    int32_t result = setsockopt(socketHandle.Get(),
+                                SOL_SOCKET,
+                                SO_EXCLUSIVEADDRUSE,
+                                reinterpret_cast<char*>(&flags),
+                                static_cast<SocketLength>(sizeof(flags)));
     if (result != 0) {
         LogError(GetLastNetworkError(), "Could not enable socket option exclusive address use.");
         return CreateError();
@@ -490,7 +517,11 @@ int32_t DoUnlink(const std::string& path)
 [[nodiscard]] Result EnableNoDelay(const SocketHandle& socketHandle)
 {
     int32_t flags = 1;
-    int32_t result = setsockopt(socketHandle.Get(), IPPROTO_TCP, TCP_NODELAY, reinterpret_cast<char*>(&flags), static_cast<SocketLength>(sizeof(flags)));
+    int32_t result = setsockopt(socketHandle.Get(),
+                                IPPROTO_TCP,
+                                TCP_NODELAY,
+                                reinterpret_cast<char*>(&flags),
+                                static_cast<SocketLength>(sizeof(flags)));
     if (result != 0) {
         LogError(GetLastNetworkError(), "Could not enable TCP option no delay.");
         return CreateError();
@@ -518,7 +549,10 @@ int32_t DoUnlink(const std::string& path)
     return CheckSocketError(socketHandle);
 }
 
-[[nodiscard]] Result ConnectInternal(const addrinfo& addressInfo, uint16_t localPort, uint32_t timeoutInMilliseconds, SocketHandle& socketHandle)
+[[nodiscard]] Result ConnectInternal(const addrinfo& addressInfo,
+                                     uint16_t localPort,
+                                     uint32_t timeoutInMilliseconds,
+                                     SocketHandle& socketHandle)
 {
     int32_t addressFamily = addressInfo.ai_family;
 
@@ -530,12 +564,16 @@ int32_t DoUnlink(const std::string& path)
     if (localPort != 0) {
         CheckResult(EnableReuseAddress(socketHandle));
 
-        // Bind to the wildcard address, so that the operating system can choose the interface for reaching the remote endpoint
+        // Bind to the wildcard address, so that the operating system can choose the interface
+        // for reaching the remote endpoint
         const char* anyAddress = (addressFamily == AF_INET) ? "0.0.0.0" : "::";
         CheckResult(Bind(socketHandle, anyAddress, localPort));
     }
 
-    return ConnectWithTimeout(socketHandle, addressInfo.ai_addr, static_cast<SocketLength>(addressInfo.ai_addrlen), timeoutInMilliseconds);
+    return ConnectWithTimeout(socketHandle,
+                              addressInfo.ai_addr,
+                              static_cast<SocketLength>(addressInfo.ai_addrlen),
+                              timeoutInMilliseconds);
 }
 
 void Shutdown(const SocketHandle& socketHandle)

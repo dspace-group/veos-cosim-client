@@ -73,7 +73,9 @@ class TestProtocol : public testing::TestWithParam<ConnectionKind> {
 INSTANTIATE_TEST_SUITE_P(,
                          TestProtocol,
                          testing::Values(ConnectionKind::Local, ConnectionKind::Remote),
-                         [](const testing::TestParamInfo<ConnectionKind>& info) { return fmt::format("{}", info.param); });
+                         [](const testing::TestParamInfo<ConnectionKind>& info) {
+                             return fmt::format("{}", info.param);
+                         });
 
 TEST_P(TestProtocol, SendAndReceiveSize)
 {
@@ -257,7 +259,8 @@ TEST_P(TestProtocol, SendAndReceiveConnect)
     std::string sendClientName = GenerateString("Client名前");
 
     // Act
-    AssertOk(_protocol->SendConnect(_senderChannel->GetWriter(), sendVersion, sendMode, sendServerName, sendClientName));
+    AssertOk(
+        _protocol->SendConnect(_senderChannel->GetWriter(), sendVersion, sendMode, sendServerName, sendClientName));
 
     // Assert
     AssertFrame(FrameKind::Connect);
@@ -266,7 +269,11 @@ TEST_P(TestProtocol, SendAndReceiveConnect)
     Mode receiveMode{};
     std::string receiveServerName;
     std::string receiveClientName;
-    AssertOk(_protocol->ReadConnect(_receiverChannel->GetReader(), receiveVersion, receiveMode, receiveServerName, receiveClientName));
+    AssertOk(_protocol->ReadConnect(_receiverChannel->GetReader(),
+                                    receiveVersion,
+                                    receiveMode,
+                                    receiveServerName,
+                                    receiveClientName));
     EXPECT_CHECKED_EQ(sendVersion, receiveVersion);
     EXPECT_CHECKED_EQ(sendMode, receiveMode);
     EXPECT_CHECKED_EQ(sendServerName, receiveServerName);
@@ -430,13 +437,18 @@ TEST_P(TestProtocol, SendAndReceiveStep)
                                                   [[maybe_unused]] const Callbacks& callbacks) { return CreateOk(); };
 
     // Act
-    AssertOk(_protocol->SendStep(_senderChannel->GetWriter(), sendSimulationTime, serializeFunction, serializeFunction));
+    AssertOk(
+        _protocol->SendStep(_senderChannel->GetWriter(), sendSimulationTime, serializeFunction, serializeFunction));
 
     // Assert
     AssertFrame(FrameKind::Step);
 
     SimulationTime receiveSimulationTime{};
-    AssertOk(_protocol->ReadStep(_receiverChannel->GetReader(), receiveSimulationTime, deserializeFunction, deserializeFunction, {}));
+    AssertOk(_protocol->ReadStep(_receiverChannel->GetReader(),
+                                 receiveSimulationTime,
+                                 deserializeFunction,
+                                 deserializeFunction,
+                                 {}));
     ASSERT_CHECKED_EQ(sendSimulationTime, receiveSimulationTime);
 }
 
@@ -454,14 +466,23 @@ TEST_P(TestProtocol, SendAndReceiveStepOk)
                                                   [[maybe_unused]] const Callbacks& callbacks) { return CreateOk(); };
 
     // Act
-    AssertOk(_protocol->SendStepOk(_senderChannel->GetWriter(), sendSimulationTime, sendCommand, serializeFunction, serializeFunction));
+    AssertOk(_protocol->SendStepOk(_senderChannel->GetWriter(),
+                                   sendSimulationTime,
+                                   sendCommand,
+                                   serializeFunction,
+                                   serializeFunction));
 
     // Assert
     AssertFrame(FrameKind::StepOk);
 
     SimulationTime receiveSimulationTime{};
     Command receiveCommand{};
-    AssertOk(_protocol->ReadStepOk(_receiverChannel->GetReader(), receiveSimulationTime, receiveCommand, deserializeFunction, deserializeFunction, {}));
+    AssertOk(_protocol->ReadStepOk(_receiverChannel->GetReader(),
+                                   receiveSimulationTime,
+                                   receiveCommand,
+                                   deserializeFunction,
+                                   deserializeFunction,
+                                   {}));
     ASSERT_CHECKED_EQ(sendSimulationTime, receiveSimulationTime);
 }
 
@@ -541,7 +562,8 @@ TEST_P(TestProtocol, SendAndReceiveConnectWithEmptyNames)
     std::string sendClientName;
 
     // Act
-    AssertOk(_protocol->SendConnect(_senderChannel->GetWriter(), sendVersion, sendMode, sendServerName, sendClientName));
+    AssertOk(
+        _protocol->SendConnect(_senderChannel->GetWriter(), sendVersion, sendMode, sendServerName, sendClientName));
 
     // Assert
     AssertFrame(FrameKind::Connect);
@@ -550,7 +572,11 @@ TEST_P(TestProtocol, SendAndReceiveConnectWithEmptyNames)
     Mode receiveMode{};
     std::string receiveServerName;
     std::string receiveClientName;
-    AssertOk(_protocol->ReadConnect(_receiverChannel->GetReader(), receiveVersion, receiveMode, receiveServerName, receiveClientName));
+    AssertOk(_protocol->ReadConnect(_receiverChannel->GetReader(),
+                                    receiveVersion,
+                                    receiveMode,
+                                    receiveServerName,
+                                    receiveClientName));
     EXPECT_CHECKED_EQ(sendVersion, receiveVersion);
     EXPECT_CHECKED_EQ(sendMode, receiveMode);
     EXPECT_CHECKED_EQ(sendServerName, receiveServerName);
@@ -582,7 +608,17 @@ TEST_P(TestProtocol, SendAndReceiveConnectOkWithEmptyLists)
     constexpr SimulationState sendSimulationState{};
 
     // Act
-    AssertOk(_protocol->SendConnectOk(_senderChannel->GetWriter(), sendProtocolVersion, sendMode, sendStepSize, sendSimulationState, {}, {}, {}, {}, {}, {}));
+    AssertOk(_protocol->SendConnectOk(_senderChannel->GetWriter(),
+                                      sendProtocolVersion,
+                                      sendMode,
+                                      sendStepSize,
+                                      sendSimulationState,
+                                      {},
+                                      {},
+                                      {},
+                                      {},
+                                      {},
+                                      {}));
 
     // Assert
     AssertFrame(FrameKind::ConnectOk);

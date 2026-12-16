@@ -25,12 +25,17 @@ constexpr size_t MaxStringSize = 65536;
 constexpr size_t IoSignalInfoSize = sizeof(IoSignalId) + sizeof(uint32_t) + sizeof(DataType) + sizeof(SizeKind);
 constexpr size_t CanControllerSize = sizeof(BusControllerId) + sizeof(uint32_t) + sizeof(uint64_t) + sizeof(uint64_t);
 constexpr size_t EthControllerSize = sizeof(BusControllerId) + sizeof(uint32_t) + sizeof(uint64_t) + EthAddressLength;
-constexpr size_t LinControllerSize = sizeof(BusControllerId) + sizeof(uint32_t) + sizeof(uint64_t) + sizeof(LinControllerType);
+constexpr size_t LinControllerSize =
+    sizeof(BusControllerId) + sizeof(uint32_t) + sizeof(uint64_t) + sizeof(LinControllerType);
 constexpr size_t FrControllerSize = sizeof(BusControllerId) + sizeof(uint32_t) + sizeof(uint64_t);
-constexpr size_t CanMessageSize = sizeof(SimulationTime) + sizeof(BusControllerId) + sizeof(BusMessageId) + sizeof(CanMessageFlags) + sizeof(uint32_t);
-constexpr size_t EthMessageSize = sizeof(SimulationTime) + sizeof(BusControllerId) + sizeof(EthMessageFlags) + sizeof(uint32_t);
-constexpr size_t LinMessageSize = sizeof(SimulationTime) + sizeof(BusControllerId) + sizeof(BusMessageId) + sizeof(LinMessageFlags) + sizeof(uint32_t);
-constexpr size_t FrMessageSize = sizeof(SimulationTime) + sizeof(BusControllerId) + sizeof(BusMessageId) + sizeof(FrMessageFlags) + sizeof(uint32_t);
+constexpr size_t CanMessageSize = sizeof(SimulationTime) + sizeof(BusControllerId) + sizeof(BusMessageId) +
+                                  sizeof(CanMessageFlags) + sizeof(uint32_t);
+constexpr size_t EthMessageSize =
+    sizeof(SimulationTime) + sizeof(BusControllerId) + sizeof(EthMessageFlags) + sizeof(uint32_t);
+constexpr size_t LinMessageSize = sizeof(SimulationTime) + sizeof(BusControllerId) + sizeof(BusMessageId) +
+                                  sizeof(LinMessageFlags) + sizeof(uint32_t);
+constexpr size_t FrMessageSize =
+    sizeof(SimulationTime) + sizeof(BusControllerId) + sizeof(BusMessageId) + sizeof(FrMessageFlags) + sizeof(uint32_t);
 
 class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
   public:
@@ -93,7 +98,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
     [[nodiscard]] Result ReadMessage(ChannelReader& reader, CanMessageContainer& messageContainer) override
     {
         BlockReader blockReader;
-        CheckResultWithMessage(reader.ReadBlock(CanMessageSize, blockReader), "Could not read block for CanMessageContainer.");
+        CheckResultWithMessage(reader.ReadBlock(CanMessageSize, blockReader),
+                               "Could not read block for CanMessageContainer.");
 
         ReadSimulationTime(blockReader, messageContainer.timestamp);
         blockReader.Read(messageContainer.controllerId);
@@ -107,14 +113,16 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
             return CreateError();
         }
 
-        CheckResultWithMessage(reader.Read(messageContainer.data.data(), messageContainer.length), "Could not read data.");
+        CheckResultWithMessage(reader.Read(messageContainer.data.data(), messageContainer.length),
+                               "Could not read data.");
         return CreateOk();
     }
 
     [[nodiscard]] Result WriteMessage(ChannelWriter& writer, const CanMessageContainer& messageContainer) override
     {
         BlockWriter blockWriter;
-        CheckResultWithMessage(writer.Reserve(CanMessageSize + messageContainer.length, blockWriter), "Could not reserve memory for CanMessageContainer.");
+        CheckResultWithMessage(writer.Reserve(CanMessageSize + messageContainer.length, blockWriter),
+                               "Could not reserve memory for CanMessageContainer.");
 
         WriteSimulationTime(blockWriter, messageContainer.timestamp);
         blockWriter.Write(messageContainer.controllerId);
@@ -129,7 +137,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
     [[nodiscard]] Result ReadMessage(ChannelReader& reader, EthMessageContainer& messageContainer) override
     {
         BlockReader blockReader;
-        CheckResultWithMessage(reader.ReadBlock(EthMessageSize, blockReader), "Could not read block for EthMessageContainer.");
+        CheckResultWithMessage(reader.ReadBlock(EthMessageSize, blockReader),
+                               "Could not read block for EthMessageContainer.");
 
         ReadSimulationTime(blockReader, messageContainer.timestamp);
         blockReader.Read(messageContainer.controllerId);
@@ -142,14 +151,16 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
             return CreateError();
         }
 
-        CheckResultWithMessage(reader.Read(messageContainer.data.data(), messageContainer.length), "Could not read data.");
+        CheckResultWithMessage(reader.Read(messageContainer.data.data(), messageContainer.length),
+                               "Could not read data.");
         return CreateOk();
     }
 
     [[nodiscard]] Result WriteMessage(ChannelWriter& writer, const EthMessageContainer& messageContainer) override
     {
         BlockWriter blockWriter;
-        CheckResultWithMessage(writer.Reserve(EthMessageSize + messageContainer.length, blockWriter), "Could not reserve memory for EthMessageContainer.");
+        CheckResultWithMessage(writer.Reserve(EthMessageSize + messageContainer.length, blockWriter),
+                               "Could not reserve memory for EthMessageContainer.");
 
         WriteSimulationTime(blockWriter, messageContainer.timestamp);
         blockWriter.Write(messageContainer.controllerId);
@@ -163,7 +174,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
     [[nodiscard]] Result ReadMessage(ChannelReader& reader, LinMessageContainer& messageContainer) override
     {
         BlockReader blockReader;
-        CheckResultWithMessage(reader.ReadBlock(LinMessageSize, blockReader), "Could not read block for LinMessageContainer.");
+        CheckResultWithMessage(reader.ReadBlock(LinMessageSize, blockReader),
+                               "Could not read block for LinMessageContainer.");
 
         ReadSimulationTime(blockReader, messageContainer.timestamp);
         blockReader.Read(messageContainer.controllerId);
@@ -177,14 +189,16 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
             return CreateError();
         }
 
-        CheckResultWithMessage(reader.Read(messageContainer.data.data(), messageContainer.length), "Could not read data.");
+        CheckResultWithMessage(reader.Read(messageContainer.data.data(), messageContainer.length),
+                               "Could not read data.");
         return CreateOk();
     }
 
     [[nodiscard]] Result WriteMessage(ChannelWriter& writer, const LinMessageContainer& messageContainer) override
     {
         BlockWriter blockWriter;
-        CheckResultWithMessage(writer.Reserve(LinMessageSize + messageContainer.length, blockWriter), "Could not reserve memory for LinMessageContainer.");
+        CheckResultWithMessage(writer.Reserve(LinMessageSize + messageContainer.length, blockWriter),
+                               "Could not reserve memory for LinMessageContainer.");
 
         WriteSimulationTime(blockWriter, messageContainer.timestamp);
         blockWriter.Write(messageContainer.controllerId);
@@ -196,13 +210,15 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
         return CreateOk();
     }
 
-    [[nodiscard]] Result ReadMessage([[maybe_unused]] ChannelReader& reader, [[maybe_unused]] FrMessageContainer& messageContainer) override
+    [[nodiscard]] Result ReadMessage([[maybe_unused]] ChannelReader& reader,
+                                     [[maybe_unused]] FrMessageContainer& messageContainer) override
     {
         // V1 does not support FlexRay messages
         return CreateError();
     }
 
-    [[nodiscard]] Result WriteMessage([[maybe_unused]] ChannelWriter& writer, [[maybe_unused]] const FrMessageContainer& messageContainer) override
+    [[nodiscard]] Result WriteMessage([[maybe_unused]] ChannelWriter& writer,
+                                      [[maybe_unused]] const FrMessageContainer& messageContainer) override
     {
         // V1 does not support FlexRay messages
         return CreateError();
@@ -278,7 +294,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
         return CreateOk();
     }
 
-    [[nodiscard]] Result ReadPing([[maybe_unused]] ChannelReader& reader, [[maybe_unused]] SimulationTime& roundTripTime) override
+    [[nodiscard]] Result ReadPing([[maybe_unused]] ChannelReader& reader,
+                                  [[maybe_unused]] SimulationTime& roundTripTime) override
     {
         return CreateOk();
     }
@@ -410,7 +427,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
 
     [[nodiscard]] Result ReadConnectOkVersion(ChannelReader& reader, uint32_t& protocolVersion) override
     {
-        CheckResultWithMessage(reader.Read(protocolVersion), "Could not read protocolVersion block for ConnectOkVersion frame.");
+        CheckResultWithMessage(reader.Read(protocolVersion),
+                               "Could not read protocolVersion block for ConnectOkVersion frame.");
 
         if (IsProtocolTracingEnabled()) {
             LogProtEnd("ReadConnectOk(ProtocolVersion: {})", protocolVersion);
@@ -453,7 +471,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
 
         if (IsProtocolTracingEnabled()) {
             LogProtEnd(
-                "ClientMode: {}, StepSize: {} s, SimulationState: {}, IncomingSignals: {}, OutgoingSignals: {}, CanControllers: {}, EthControllers: {}, "
+                "ClientMode: {}, StepSize: {} s, SimulationState: {}, IncomingSignals: {}, OutgoingSignals: {}, "
+                "CanControllers: {}, EthControllers: {}, "
                 "LinControllers: {})",
                 clientMode,
                 SimulationTimeToString(stepSize),
@@ -468,21 +487,23 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
         return CreateOk();
     }
 
-    [[nodiscard]] Result SendConnectOk(ChannelWriter& writer,
-                                       uint32_t protocolVersion,
-                                       Mode clientMode,
-                                       SimulationTime stepSize,
-                                       SimulationState simulationState,
-                                       const std::vector<IoSignalContainer>& incomingSignals,
-                                       const std::vector<IoSignalContainer>& outgoingSignals,
-                                       const std::vector<CanControllerContainer>& canControllers,
-                                       const std::vector<EthControllerContainer>& ethControllers,
-                                       const std::vector<LinControllerContainer>& linControllers,
-                                       [[maybe_unused]] const std::vector<FrControllerContainer>& frControllers) override
+    [[nodiscard]] Result SendConnectOk(
+        ChannelWriter& writer,
+        uint32_t protocolVersion,
+        Mode clientMode,
+        SimulationTime stepSize,
+        SimulationState simulationState,
+        const std::vector<IoSignalContainer>& incomingSignals,
+        const std::vector<IoSignalContainer>& outgoingSignals,
+        const std::vector<CanControllerContainer>& canControllers,
+        const std::vector<EthControllerContainer>& ethControllers,
+        const std::vector<LinControllerContainer>& linControllers,
+        [[maybe_unused]] const std::vector<FrControllerContainer>& frControllers) override
     {
         if (IsProtocolTracingEnabled()) {
             LogProtBegin(
-                "SendConnectOk(ProtocolVersion: {}, ClientMode: {}, StepSize: {} s, SimulationState: {}, IncomingSignals: {}, OutgoingSignals: {}, "
+                "SendConnectOk(ProtocolVersion: {}, ClientMode: {}, StepSize: {} s, SimulationState: {}, "
+                "IncomingSignals: {}, OutgoingSignals: {}, "
                 "CanControllers: {}, EthControllers: {}, LinControllers: {})",
                 protocolVersion,
                 clientMode,
@@ -494,7 +515,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
                 ethControllers,
                 linControllers);
         }
-        constexpr size_t size = sizeof(FrameKind) + sizeof(protocolVersion) + sizeof(clientMode) + sizeof(stepSize) + sizeof(simulationState);
+        constexpr size_t size = sizeof(FrameKind) + sizeof(protocolVersion) + sizeof(clientMode) + sizeof(stepSize) +
+                                sizeof(simulationState);
 
         BlockWriter blockWriter;
         CheckResultWithMessage(writer.Reserve(size, blockWriter), "Could not reserve memory for ConnectOk frame.");
@@ -600,7 +622,9 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
         return CreateOk();
     }
 
-    [[nodiscard]] Result ReadTerminate(ChannelReader& reader, SimulationTime& simulationTime, TerminateReason& reason) override
+    [[nodiscard]] Result ReadTerminate(ChannelReader& reader,
+                                       SimulationTime& simulationTime,
+                                       TerminateReason& reason) override
     {
         if (IsProtocolTracingEnabled()) {
             LogProtBegin("ReadTerminate()");
@@ -618,16 +642,22 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
         reader.EndRead();
 
         if (IsProtocolTracingEnabled()) {
-            LogProtEnd("ReadTerminate(SimulationTime: {} s, Reason: {})", SimulationTimeToString(simulationTime), reason);
+            LogProtEnd("ReadTerminate(SimulationTime: {} s, Reason: {})",
+                       SimulationTimeToString(simulationTime),
+                       reason);
         }
 
         return CreateOk();
     }
 
-    [[nodiscard]] Result SendTerminate(ChannelWriter& writer, SimulationTime simulationTime, TerminateReason reason) override
+    [[nodiscard]] Result SendTerminate(ChannelWriter& writer,
+                                       SimulationTime simulationTime,
+                                       TerminateReason reason) override
     {
         if (IsProtocolTracingEnabled()) {
-            LogProtBegin("SendTerminate(SimulationTime: {} s, Reason: {})", SimulationTimeToString(simulationTime), reason);
+            LogProtBegin("SendTerminate(SimulationTime: {} s, Reason: {})",
+                         SimulationTimeToString(simulationTime),
+                         reason);
         }
 
         constexpr size_t size = sizeof(FrameKind) + sizeof(simulationTime) + sizeof(reason);
@@ -746,7 +776,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
         }
 
         CheckResultWithMessage(deserializeIoData(reader, simulationTime, callbacks), "Could not read IO buffer data.");
-        CheckResultWithMessage(deserializeBusMessages(reader, simulationTime, callbacks), "Could not read bus buffer data.");
+        CheckResultWithMessage(deserializeBusMessages(reader, simulationTime, callbacks),
+                               "Could not read bus buffer data.");
         reader.EndRead();
 
         if (IsProtocolTracingEnabled()) {
@@ -809,12 +840,16 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
             callbacks.simulationBeginStepCallback(nextSimulationTime);
         }
 
-        CheckResultWithMessage(deserializeIoData(reader, nextSimulationTime, callbacks), "Could not read IO buffer data.");
-        CheckResultWithMessage(deserializeBusMessages(reader, nextSimulationTime, callbacks), "Could not read bus buffer data.");
+        CheckResultWithMessage(deserializeIoData(reader, nextSimulationTime, callbacks),
+                               "Could not read IO buffer data.");
+        CheckResultWithMessage(deserializeBusMessages(reader, nextSimulationTime, callbacks),
+                               "Could not read bus buffer data.");
         reader.EndRead();
 
         if (IsProtocolTracingEnabled()) {
-            LogProtEnd("ReadStepOk(NextSimulationTime: {} s, Command: {})", SimulationTimeToString(nextSimulationTime), command);
+            LogProtEnd("ReadStepOk(NextSimulationTime: {} s, Command: {})",
+                       SimulationTimeToString(nextSimulationTime),
+                       command);
         }
 
         return CreateOk();
@@ -827,7 +862,9 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
                                     const SerializeFunction& serializeBusMessages) override
     {
         if (IsProtocolTracingEnabled()) {
-            LogProtBegin("SendStepOk(NextSimulationTime: {} s, Command: {})", SimulationTimeToString(nextSimulationTime), command);
+            LogProtBegin("SendStepOk(NextSimulationTime: {} s, Command: {})",
+                         SimulationTimeToString(nextSimulationTime),
+                         command);
         }
 
         constexpr size_t size = sizeof(FrameKind) + sizeof(nextSimulationTime) + sizeof(command);
@@ -1059,7 +1096,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
     [[nodiscard]] Result ReadIoSignalInfo(ChannelReader& reader, IoSignalContainer& signal)
     {
         BlockReader blockReader;
-        CheckResultWithMessage(reader.ReadBlock(IoSignalInfoSize, blockReader), "Could not read block for IoSignalContainer.");
+        CheckResultWithMessage(reader.ReadBlock(IoSignalInfoSize, blockReader),
+                               "Could not read block for IoSignalContainer.");
 
         blockReader.Read(signal.id);
         blockReader.Read(signal.length);
@@ -1074,7 +1112,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
     [[nodiscard]] Result WriteIoSignalInfo(ChannelWriter& writer, const IoSignalContainer& signal)
     {
         BlockWriter blockWriter;
-        CheckResultWithMessage(writer.Reserve(IoSignalInfoSize, blockWriter), "Could not reserve memory for IoSignalContainer.");
+        CheckResultWithMessage(writer.Reserve(IoSignalInfoSize, blockWriter),
+                               "Could not reserve memory for IoSignalContainer.");
 
         blockWriter.Write(signal.id);
         blockWriter.Write(signal.length);
@@ -1114,7 +1153,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
     [[nodiscard]] Result ReadControllerInfo(ChannelReader& reader, CanControllerContainer& controller)
     {
         BlockReader blockReader;
-        CheckResultWithMessage(reader.ReadBlock(CanControllerSize, blockReader), "Could not read block for CanControllerContainer.");
+        CheckResultWithMessage(reader.ReadBlock(CanControllerSize, blockReader),
+                               "Could not read block for CanControllerContainer.");
 
         blockReader.Read(controller.id);
         blockReader.Read(controller.queueSize);
@@ -1131,7 +1171,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
     [[nodiscard]] Result WriteControllerInfo(ChannelWriter& writer, const CanControllerContainer& controller)
     {
         BlockWriter blockWriter;
-        CheckResultWithMessage(writer.Reserve(CanControllerSize, blockWriter), "Could not reserve memory for CanControllerContainer.");
+        CheckResultWithMessage(writer.Reserve(CanControllerSize, blockWriter),
+                               "Could not reserve memory for CanControllerContainer.");
 
         blockWriter.Write(controller.id);
         blockWriter.Write(controller.queueSize);
@@ -1159,7 +1200,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
         return CreateOk();
     }
 
-    [[nodiscard]] Result WriteControllerInfos(ChannelWriter& writer, const std::vector<CanControllerContainer>& controllers)
+    [[nodiscard]] Result WriteControllerInfos(ChannelWriter& writer,
+                                              const std::vector<CanControllerContainer>& controllers)
     {
         CheckResultWithMessage(WriteSize(writer, controllers.size()), "Could not write controllers count.");
 
@@ -1173,7 +1215,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
     [[nodiscard]] Result ReadControllerInfo(ChannelReader& reader, EthControllerContainer& controller)
     {
         BlockReader blockReader;
-        CheckResultWithMessage(reader.ReadBlock(EthControllerSize, blockReader), "Could not read block for EthControllerContainer.");
+        CheckResultWithMessage(reader.ReadBlock(EthControllerSize, blockReader),
+                               "Could not read block for EthControllerContainer.");
 
         blockReader.Read(controller.id);
         blockReader.Read(controller.queueSize);
@@ -1190,7 +1233,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
     [[nodiscard]] Result WriteControllerInfo(ChannelWriter& writer, const EthControllerContainer& controller)
     {
         BlockWriter blockWriter;
-        CheckResultWithMessage(writer.Reserve(EthControllerSize, blockWriter), "Could not reserve memory for EthControllerContainer.");
+        CheckResultWithMessage(writer.Reserve(EthControllerSize, blockWriter),
+                               "Could not reserve memory for EthControllerContainer.");
 
         blockWriter.Write(controller.id);
         blockWriter.Write(controller.queueSize);
@@ -1218,7 +1262,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
         return CreateOk();
     }
 
-    [[nodiscard]] Result WriteControllerInfos(ChannelWriter& writer, const std::vector<EthControllerContainer>& controllers)
+    [[nodiscard]] Result WriteControllerInfos(ChannelWriter& writer,
+                                              const std::vector<EthControllerContainer>& controllers)
     {
         CheckResultWithMessage(WriteSize(writer, controllers.size()), "Could not write controllers count.");
 
@@ -1232,7 +1277,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
     [[nodiscard]] Result ReadControllerInfo(ChannelReader& reader, LinControllerContainer& controller)
     {
         BlockReader blockReader;
-        CheckResultWithMessage(reader.ReadBlock(LinControllerSize, blockReader), "Could not read block for LinControllerContainer.");
+        CheckResultWithMessage(reader.ReadBlock(LinControllerSize, blockReader),
+                               "Could not read block for LinControllerContainer.");
 
         blockReader.Read(controller.id);
         blockReader.Read(controller.queueSize);
@@ -1249,7 +1295,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
     [[nodiscard]] Result WriteControllerInfo(ChannelWriter& writer, const LinControllerContainer& controller)
     {
         BlockWriter blockWriter;
-        CheckResultWithMessage(writer.Reserve(LinControllerSize, blockWriter), "Could not reserve memory for LinControllerContainer.");
+        CheckResultWithMessage(writer.Reserve(LinControllerSize, blockWriter),
+                               "Could not reserve memory for LinControllerContainer.");
 
         blockWriter.Write(controller.id);
         blockWriter.Write(controller.queueSize);
@@ -1277,7 +1324,8 @@ class ProtocolV1 : public IProtocol {  // NOLINT(misc-use-internal-linkage)
         return CreateOk();
     }
 
-    [[nodiscard]] Result WriteControllerInfos(ChannelWriter& writer, const std::vector<LinControllerContainer>& controllers)
+    [[nodiscard]] Result WriteControllerInfos(ChannelWriter& writer,
+                                              const std::vector<LinControllerContainer>& controllers)
     {
         CheckResultWithMessage(WriteSize(writer, controllers.size()), "Could not write controllers count.");
 
@@ -1318,15 +1366,19 @@ class ProtocolV2 final : public ProtocolV1 {  // NOLINT(misc-use-internal-linkag
 
         CheckResultWithMessage(ReadIoSignalInfos(reader, incomingSignals), "Could not read incoming signals.");
         CheckResultWithMessage(ReadIoSignalInfos(reader, outgoingSignals), "Could not read outgoing signals.");
-        CheckResultWithMessage(ProtocolV1::ReadControllerInfos(reader, canControllers), "Could not read CAN controllers.");
-        CheckResultWithMessage(ProtocolV1::ReadControllerInfos(reader, ethControllers), "Could not read Ethernet controllers.");
-        CheckResultWithMessage(ProtocolV1::ReadControllerInfos(reader, linControllers), "Could not read LIN controllers.");
+        CheckResultWithMessage(ProtocolV1::ReadControllerInfos(reader, canControllers),
+                               "Could not read CAN controllers.");
+        CheckResultWithMessage(ProtocolV1::ReadControllerInfos(reader, ethControllers),
+                               "Could not read Ethernet controllers.");
+        CheckResultWithMessage(ProtocolV1::ReadControllerInfos(reader, linControllers),
+                               "Could not read LIN controllers.");
         CheckResultWithMessage(ReadControllerInfos(reader, frControllers), "Could not read FlexRay controllers.");
         reader.EndRead();
 
         if (IsProtocolTracingEnabled()) {
             LogProtEnd(
-                "ClientMode: {}, StepSize: {} s, SimulationState: {}, IncomingSignals: {}, OutgoingSignals: {}, CanControllers: {}, EthControllers: {}, "
+                "ClientMode: {}, StepSize: {} s, SimulationState: {}, IncomingSignals: {}, OutgoingSignals: {}, "
+                "CanControllers: {}, EthControllers: {}, "
                 "LinControllers: {}, FrControllers: {})",
                 clientMode,
                 SimulationTimeToString(stepSize),
@@ -1356,7 +1408,8 @@ class ProtocolV2 final : public ProtocolV1 {  // NOLINT(misc-use-internal-linkag
     {
         if (IsProtocolTracingEnabled()) {
             LogProtBegin(
-                "SendConnectOk(ProtocolVersion: {}, ClientMode: {}, StepSize: {} s, SimulationState: {}, IncomingSignals: {}, OutgoingSignals: {}, "
+                "SendConnectOk(ProtocolVersion: {}, ClientMode: {}, StepSize: {} s, SimulationState: {}, "
+                "IncomingSignals: {}, OutgoingSignals: {}, "
                 "CanControllers: {}, EthControllers: {}, LinControllers: {}, FrControllers: {})",
                 protocolVersion,
                 clientMode,
@@ -1370,7 +1423,8 @@ class ProtocolV2 final : public ProtocolV1 {  // NOLINT(misc-use-internal-linkag
                 frControllers);
         }
 
-        constexpr size_t size = sizeof(FrameKind) + sizeof(protocolVersion) + sizeof(clientMode) + sizeof(stepSize) + sizeof(simulationState);
+        constexpr size_t size = sizeof(FrameKind) + sizeof(protocolVersion) + sizeof(clientMode) + sizeof(stepSize) +
+                                sizeof(simulationState);
 
         BlockWriter blockWriter;
         CheckResultWithMessage(writer.Reserve(size, blockWriter), "Could not reserve memory for ConnectOk frame.");
@@ -1384,9 +1438,12 @@ class ProtocolV2 final : public ProtocolV1 {  // NOLINT(misc-use-internal-linkag
 
         CheckResultWithMessage(WriteIoSignalInfos(writer, incomingSignals), "Could not write incoming signals.");
         CheckResultWithMessage(WriteIoSignalInfos(writer, outgoingSignals), "Could not write outgoing signals.");
-        CheckResultWithMessage(ProtocolV1::WriteControllerInfos(writer, canControllers), "Could not write CAN controllers.");
-        CheckResultWithMessage(ProtocolV1::WriteControllerInfos(writer, ethControllers), "Could not write Ethernet controllers.");
-        CheckResultWithMessage(ProtocolV1::WriteControllerInfos(writer, linControllers), "Could not write LIN controllers.");
+        CheckResultWithMessage(ProtocolV1::WriteControllerInfos(writer, canControllers),
+                               "Could not write CAN controllers.");
+        CheckResultWithMessage(ProtocolV1::WriteControllerInfos(writer, ethControllers),
+                               "Could not write Ethernet controllers.");
+        CheckResultWithMessage(ProtocolV1::WriteControllerInfos(writer, linControllers),
+                               "Could not write LIN controllers.");
         CheckResultWithMessage(WriteControllerInfos(writer, frControllers), "Could not write FlexRay controllers.");
         CheckResultWithMessage(writer.EndWrite(), "Could not finish frame.");
 
@@ -1449,7 +1506,8 @@ class ProtocolV2 final : public ProtocolV1 {  // NOLINT(misc-use-internal-linkag
     [[nodiscard]] Result ReadControllerInfo(ChannelReader& reader, FrControllerContainer& controller)
     {
         BlockReader blockReader;
-        CheckResultWithMessage(reader.ReadBlock(FrControllerSize, blockReader), "Could not read block for FrControllerContainer.");
+        CheckResultWithMessage(reader.ReadBlock(FrControllerSize, blockReader),
+                               "Could not read block for FrControllerContainer.");
 
         blockReader.Read(controller.id);
         blockReader.Read(controller.queueSize);
@@ -1465,7 +1523,8 @@ class ProtocolV2 final : public ProtocolV1 {  // NOLINT(misc-use-internal-linkag
     [[nodiscard]] Result WriteControllerInfo(ChannelWriter& writer, const FrControllerContainer& controller)
     {
         BlockWriter blockWriter;
-        CheckResultWithMessage(writer.Reserve(FrControllerSize, blockWriter), "Could not reserve memory for FrControllerContainer.");
+        CheckResultWithMessage(writer.Reserve(FrControllerSize, blockWriter),
+                               "Could not reserve memory for FrControllerContainer.");
 
         blockWriter.Write(controller.id);
         blockWriter.Write(controller.queueSize);
@@ -1492,7 +1551,8 @@ class ProtocolV2 final : public ProtocolV1 {  // NOLINT(misc-use-internal-linkag
         return CreateOk();
     }
 
-    [[nodiscard]] Result WriteControllerInfos(ChannelWriter& writer, const std::vector<FrControllerContainer>& controllers)
+    [[nodiscard]] Result WriteControllerInfos(ChannelWriter& writer,
+                                              const std::vector<FrControllerContainer>& controllers)
     {
         CheckResultWithMessage(WriteSize(writer, controllers.size()), "Could not write controllers count.");
 
@@ -1506,7 +1566,8 @@ class ProtocolV2 final : public ProtocolV1 {  // NOLINT(misc-use-internal-linkag
     [[nodiscard]] Result ReadMessage(ChannelReader& reader, FrMessageContainer& messageContainer) override
     {
         BlockReader blockReader;
-        CheckResultWithMessage(reader.ReadBlock(FrMessageSize, blockReader), "Could not read block for FrMessageContainer.");
+        CheckResultWithMessage(reader.ReadBlock(FrMessageSize, blockReader),
+                               "Could not read block for FrMessageContainer.");
 
         ReadSimulationTime(blockReader, messageContainer.timestamp);
         blockReader.Read(messageContainer.controllerId);
@@ -1520,14 +1581,16 @@ class ProtocolV2 final : public ProtocolV1 {  // NOLINT(misc-use-internal-linkag
             return CreateError();
         }
 
-        CheckResultWithMessage(reader.Read(messageContainer.data.data(), messageContainer.length), "Could not read data.");
+        CheckResultWithMessage(reader.Read(messageContainer.data.data(), messageContainer.length),
+                               "Could not read data.");
         return CreateOk();
     }
 
     [[nodiscard]] Result WriteMessage(ChannelWriter& writer, const FrMessageContainer& messageContainer) override
     {
         BlockWriter blockWriter;
-        CheckResultWithMessage(writer.Reserve(FrMessageSize + messageContainer.length, blockWriter), "Could not reserve memory for FrMessageContainer.");
+        CheckResultWithMessage(writer.Reserve(FrMessageSize + messageContainer.length, blockWriter),
+                               "Could not reserve memory for FrMessageContainer.");
 
         WriteSimulationTime(blockWriter, messageContainer.timestamp);
         blockWriter.Write(messageContainer.controllerId);

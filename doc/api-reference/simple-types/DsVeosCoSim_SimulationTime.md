@@ -11,7 +11,9 @@
 
 Represents the simulation time in nanoseconds.
 
-Divide by [DSVEOSCOSIM_SIMULATION_TIME_RESOLUTION_PER_SECOND](../macros/DSVEOSCOSIM_SIMULATION_TIME_RESOLUTION_PER_SECOND.md) to get the simulation time in seconds.
+Divide by
+[DSVEOSCOSIM_SIMULATION_TIME_RESOLUTION_PER_SECOND](../macros/DSVEOSCOSIM_SIMULATION_TIME_RESOLUTION_PER_SECOND.md) to
+get the simulation time in seconds.
 
 ## Syntax
 

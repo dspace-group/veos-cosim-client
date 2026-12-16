@@ -10,7 +10,8 @@
 
 ## Introduction
 
-The VEOS CoSim tutorial provides instructions for setting up a simple example CoSim server and implementing several kinds of CoSim clients to illustrate the basic co-simulation functionalities.
+The VEOS CoSim tutorial provides instructions for setting up a simple example CoSim server and implementing several
+kinds of CoSim clients to illustrate the basic co-simulation functionalities.
 
 ## Workflow
 

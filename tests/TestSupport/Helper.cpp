@@ -194,7 +194,8 @@ void FillWithRandomData(uint8_t* data, size_t length)
 
 [[nodiscard]] int64_t GenerateI64()
 {
-    return (static_cast<int64_t>(GenerateU32()) << sizeof(int32_t)) + static_cast<int64_t>(GenerateU32());
+    return (static_cast<int64_t>(GenerateU32()) << sizeof(int32_t)) +  // NOLINT(bugprone-signed-bitwise)
+           static_cast<int64_t>(GenerateU32());
 }
 
 [[nodiscard]] size_t GenerateSizeT()

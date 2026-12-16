@@ -53,10 +53,12 @@ struct FrBus {
 };
 
 template <typename TBus>
-using BusMessageCallback = std::function<void(SimulationTime, const typename TBus::Controller&, const typename TBus::Message&)>;
+using BusMessageCallback =
+    std::function<void(SimulationTime, const typename TBus::Controller&, const typename TBus::Message&)>;
 
 template <typename TBus>
-using BusMessageContainerCallback = std::function<void(SimulationTime, const typename TBus::Controller&, const typename TBus::MessageContainer&)>;
+using BusMessageContainerCallback =
+    std::function<void(SimulationTime, const typename TBus::Controller&, const typename TBus::MessageContainer&)>;
 
 template <typename TBus>
 struct ControllerState {
@@ -91,7 +93,8 @@ class ControllerRegistry final {
     ControllerRegistry(ControllerRegistry&&) noexcept = default;
     ControllerRegistry& operator=(ControllerRegistry&&) noexcept = default;
 
-    [[nodiscard]] static Result Create(const std::vector<TController>& controllers, ControllerRegistry& controllerRegistry)
+    [[nodiscard]] static Result Create(const std::vector<TController>& controllers,
+                                       ControllerRegistry& controllerRegistry)
     {
         size_t combinedQueueCapacity = 0;
         std::unordered_map<BusControllerId, ControllerState<TBus>> controllerStatesById;
@@ -146,7 +149,8 @@ class ControllerRegistry final {
     }
 
   private:
-    ControllerRegistry(size_t combinedQueueCapacity, std::unordered_map<BusControllerId, ControllerState<TBus>> controllerStatesById)
+    ControllerRegistry(size_t combinedQueueCapacity,
+                       std::unordered_map<BusControllerId, ControllerState<TBus>> controllerStatesById)
         : _combinedQueueCapacity(combinedQueueCapacity)
         , _controllerStatesById(std::move(controllerStatesById))
     {

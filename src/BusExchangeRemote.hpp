@@ -186,9 +186,11 @@ class RemoteBusExchangePart final : public IBusExchangePart<TBus> {
                 continue;
             }
 
-            if (_queuedMessageCountByController[controllerState->controllerSlot] == controllerState->controller.queueSize) {
+            if (_queuedMessageCountByController[controllerState->controllerSlot] ==
+                controllerState->controller.queueSize) {
                 if (!controllerState->receiveWarningSent) {
-                    LogWarning("Receive buffer for controller '{}' is full. Messages are dropped.", controllerState->controller.name);
+                    LogWarning("Receive buffer for controller '{}' is full. Messages are dropped.",
+                               controllerState->controller.name);
                     controllerState->receiveWarningSent = true;
                 }
 
@@ -210,7 +212,8 @@ class RemoteBusExchangePart final : public IBusExchangePart<TBus> {
     {
         if (_queuedMessageCountByController[controllerState.controllerSlot] == controllerState.controller.queueSize) {
             if (!controllerState.transmitWarningSent) {
-                LogWarning("Transmit buffer for controller '{}' is full. Messages are dropped.", controllerState.controller.name);
+                LogWarning("Transmit buffer for controller '{}' is full. Messages are dropped.",
+                           controllerState.controller.name);
                 controllerState.transmitWarningSent = true;
             }
 

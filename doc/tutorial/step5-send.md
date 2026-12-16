@@ -21,7 +21,8 @@
 
 ## 1 Introduction
 
-The CoSim client can send data to other co-simulation participants via the CoSim server. This example demonstrates how to send a simple CAN message.
+The CoSim client can send data to other co-simulation participants via the CoSim server. This example demonstrates how
+to send a simple CAN message.
 
 ## 2 Preconditions
 
@@ -199,7 +200,9 @@ When the `OnEndStep` function is called, it specifies a CAN message with the fol
 
 - Payload `42`
 
-The function then calls the [DsVeosCoSim_TransmitCanMessage](../api-reference/functions/DsVeosCoSim_TransmitCanMessage.md) function, which transmits the message to the `Controller` VPU via the CoSim server.
+The function then calls the
+[DsVeosCoSim_TransmitCanMessage](../api-reference/functions/DsVeosCoSim_TransmitCanMessage.md) function, which
+transmits the message to the `Controller` VPU via the CoSim server.
 
 ## 5 Running the Co-Simulation
 

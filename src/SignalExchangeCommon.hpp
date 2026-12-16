@@ -118,7 +118,9 @@ class ISignalExchangePart {
     [[nodiscard]] virtual Result Read(IoSignalId signalId, uint32_t& length, void* value) = 0;
     [[nodiscard]] virtual Result Read(IoSignalId signalId, uint32_t& length, const void** value) = 0;
     [[nodiscard]] virtual Result Serialize(ChannelWriter& writer) = 0;
-    [[nodiscard]] virtual Result Deserialize(ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) = 0;
+    [[nodiscard]] virtual Result Deserialize(ChannelReader& reader,
+                                             SimulationTime simulationTime,
+                                             const Callbacks& callbacks) = 0;
 };
 
 }  // namespace DsVeosCoSim::SignalExchangeDetail

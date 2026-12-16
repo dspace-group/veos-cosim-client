@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "Channel.hpp"
+#include "Logger.hpp"
 #include "Result.hpp"
 #include "Socket.hpp"
 
@@ -139,9 +140,10 @@ class SocketChannel final : public Channel {  // NOLINT(misc-use-internal-linkag
 
 class TcpChannelServer final : public ChannelServer {  // NOLINT(misc-use-internal-linkage)
   public:
-    TcpChannelServer(std::vector<SocketListener> listeners, uint16_t port)
+    TcpChannelServer(std::vector<SocketListener> listeners, uint16_t port, TcpConnectionCheck checkConnection)
         : _listeners(std::move(listeners))
         , _port(port)
+        , _checkConnection(std::move(checkConnection))
     {
     }
 
@@ -168,6 +170,16 @@ class TcpChannelServer final : public ChannelServer {  // NOLINT(misc-use-intern
             SocketClient client{};
             Result result = listener.TryAccept(client);
             if (IsOk(result)) {
+                if (_checkConnection) {
+                    std::string remoteAddress;
+                    CheckResult(client.GetRemoteAddress(remoteAddress));
+                    const auto ipAddress = remoteAddress.substr(0, remoteAddress.rfind(':'));
+                    if (!_checkConnection(ipAddress)) {
+                        LogWarning("Rejected TCP connection from {}.", remoteAddress);
+                        continue;
+                    }
+                }
+
                 channel = std::make_unique<SocketChannel>(std::move(client));
                 return CreateOk();
             }
@@ -183,6 +195,7 @@ class TcpChannelServer final : public ChannelServer {  // NOLINT(misc-use-intern
   private:
     std::vector<SocketListener> _listeners;
     uint16_t _port{};
+    TcpConnectionCheck _checkConnection;
 };
 
 #ifndef _WIN32
@@ -235,7 +248,10 @@ class LocalChannelServer final : public ChannelServer {
     return CreateOk();
 }
 
-[[nodiscard]] Result CreateTcpChannelServer(uint16_t port, const std::vector<std::string>& listenAddresses, std::unique_ptr<ChannelServer>& server)
+[[nodiscard]] Result CreateTcpChannelServer(uint16_t port,
+                                            const std::vector<std::string>& listenAddresses,
+                                            std::unique_ptr<ChannelServer>& server,
+                                            TcpConnectionCheck checkConnection)
 {
     CheckResult(StartupNetwork());
 
@@ -252,7 +268,7 @@ class LocalChannelServer final : public ChannelServer {
         port = 0;
     }
 
-    server = std::make_unique<TcpChannelServer>(std::move(listeners), port);
+    server = std::make_unique<TcpChannelServer>(std::move(listeners), port, std::move(checkConnection));
     return CreateOk();
 }
 

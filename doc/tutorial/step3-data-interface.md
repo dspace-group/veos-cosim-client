@@ -18,11 +18,13 @@
 
 ## 1 Introduction
 
-This example shows how to access the VEOS CoSim data interface to get information on available bus controllers and I/O signals.
+This example shows how to access the VEOS CoSim data interface to get information on available bus controllers and I/O
+signals.
 
 ## 2 Preconditions
 
-You must have created the basic CoSim client described in [Step 2: Implementing Simulation State Change Callbacks](step2-state-change.md).
+You must have created the basic CoSim client described in
+[Step 2: Implementing Simulation State Change Callbacks](step2-state-change.md).
 
 ## 3 How to set up the Co-Simulation
 
@@ -152,7 +154,8 @@ cmake --build ./build
 
 ## 4 What it does
 
-- First, the client collects information on the available CAN controllers via the [DsVeosCoSim_GetCanControllers](../api-reference/functions/DsVeosCoSim_GetCanControllers.md) function.
+- First, the client collects information on the available CAN controllers via the
+- [DsVeosCoSim_GetCanControllers](../api-reference/functions/DsVeosCoSim_GetCanControllers.md) function.
 
 - It then prints the name of each CAN controller.
 

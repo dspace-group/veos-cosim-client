@@ -3,7 +3,6 @@
 #pragma once
 
 #include <cstdint>
-#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
@@ -44,9 +43,10 @@ struct CoSimServerConfig {
     std::vector<EthControllerContainer> ethControllers;
     std::vector<LinControllerContainer> linControllers;
     std::vector<FrControllerContainer> frControllers;
-    // Optional. Return false to reject a TCP connection before the CoSim handshake.
-    // The callback receives the numeric peer IP address without a port. Local channels and loopback bypass this check.
-    std::function<bool(const std::string& ipAddress)> isRemoteClientValid;
+    // Optional. Return false to reject a TCP peer before the server or its port mapper uses the connection.
+    // The callback receives the numeric peer IP address without a port, including for loopback.
+    // Local IPC does not use this check.
+    TcpConnectionCheck isRemoteClientValid;
 };
 
 class CoSimServer final {
@@ -94,7 +94,9 @@ class CoSimServer final {
     [[nodiscard]] Result TerminateInternal(SimulationTime simulationTime, TerminateReason reason);
     [[nodiscard]] Result PauseInternal(SimulationTime simulationTime);
     [[nodiscard]] Result ContinueInternal(SimulationTime simulationTime);
-    [[nodiscard]] Result StepInternal(SimulationTime simulationTime, SimulationTime& nextSimulationTime, Command& command);
+    [[nodiscard]] Result StepInternal(SimulationTime simulationTime,
+                                      SimulationTime& nextSimulationTime,
+                                      Command& command);
     [[nodiscard]] Result CloseConnection();
     [[nodiscard]] Result Ping(Command& command);
     [[nodiscard]] Result StartAccepting();
@@ -119,7 +121,7 @@ class CoSimServer final {
     ConnectionKind _connectionKind = ConnectionKind::Remote;
     std::string _serverName;
     Callbacks _callbacks{};
-    std::function<bool(const std::string&)> _isRemoteClientValid;
+    TcpConnectionCheck _isRemoteClientValid;
     bool _isClientOptional{};
     SimulationTime _stepSize{};
     SimulationState _simulationState{};

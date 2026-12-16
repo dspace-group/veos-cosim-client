@@ -6,6 +6,7 @@
 #include <array>
 #include <cstdint>
 #include <cstring>
+#include <functional>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -158,7 +159,9 @@ class ChannelWriter {
             }
 
             int32_t sizeOfChunkToCopy = std::min(sizeToCopy, BufferSize - _writeIndex);
-            memcpy(&_writeBuffer[static_cast<size_t>(_writeIndex)], bufferPointer, static_cast<size_t>(sizeOfChunkToCopy));
+            memcpy(&_writeBuffer[static_cast<size_t>(_writeIndex)],
+                   bufferPointer,
+                   static_cast<size_t>(sizeOfChunkToCopy));
             _writeIndex += sizeOfChunkToCopy;
             bufferPointer += sizeOfChunkToCopy;
             sizeToCopy -= sizeOfChunkToCopy;
@@ -297,7 +300,9 @@ class ChannelReader {
             }
 
             int32_t sizeOfChunkToCopy = std::min(sizeToCopy, _endFrameIndex - _readIndex);
-            memcpy(bufferPointer, &_readBuffer[static_cast<size_t>(_readIndex)], static_cast<size_t>(sizeOfChunkToCopy));
+            memcpy(bufferPointer,
+                   &_readBuffer[static_cast<size_t>(_readIndex)],
+                   static_cast<size_t>(sizeOfChunkToCopy));
             _readIndex += sizeOfChunkToCopy;
             bufferPointer += sizeOfChunkToCopy;
             sizeToCopy -= sizeOfChunkToCopy;
@@ -364,7 +369,8 @@ class ChannelReader {
 
         while (sizeToRead > 0) {
             size_t receivedSize{};
-            CheckResult(Receive(&buffer[static_cast<size_t>(_writeIndex)], static_cast<size_t>(sizeToRead), receivedSize));
+            CheckResult(
+                Receive(&buffer[static_cast<size_t>(_writeIndex)], static_cast<size_t>(sizeToRead), receivedSize));
             if ((receivedSize == 0) || (receivedSize > static_cast<size_t>(sizeToRead))) {
                 LogError("Protocol error. The received data size is invalid.");
                 return CreateError();
@@ -454,8 +460,14 @@ class ChannelServer {
                                             uint32_t timeoutInMilliseconds,
                                             std::unique_ptr<Channel>& channel);
 
-// Listens only on the given numeric IPv4/IPv6 addresses (wildcards '0.0.0.0' and '::' allowed). An empty list creates no listener.
-[[nodiscard]] Result CreateTcpChannelServer(uint16_t port, const std::vector<std::string>& listenAddresses, std::unique_ptr<ChannelServer>& server);
+using TcpConnectionCheck = std::function<bool(const std::string& ipAddress)>;
+
+// Listens only on the given numeric IPv4/IPv6 addresses (wildcards '0.0.0.0' and '::' allowed).
+// An empty list creates no listener.
+[[nodiscard]] Result CreateTcpChannelServer(uint16_t port,
+                                            const std::vector<std::string>& listenAddresses,
+                                            std::unique_ptr<ChannelServer>& server,
+                                            TcpConnectionCheck checkConnection = {});
 
 [[nodiscard]] Result TryConnectToLocalChannel(const std::string& name, std::unique_ptr<Channel>& channel);
 [[nodiscard]] Result CreateLocalChannelServer(const std::string& name, std::unique_ptr<ChannelServer>& server);

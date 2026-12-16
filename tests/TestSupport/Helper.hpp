@@ -56,7 +56,8 @@ template <typename T>
 
 [[nodiscard]] DsVeosCoSim::IoSignalContainer CreateSignal();
 [[nodiscard]] DsVeosCoSim::IoSignalContainer CreateSignal(DsVeosCoSim::DataType dataType);
-[[nodiscard]] DsVeosCoSim::IoSignalContainer CreateSignal(DsVeosCoSim::DataType dataType, DsVeosCoSim::SizeKind sizeKind);
+[[nodiscard]] DsVeosCoSim::IoSignalContainer CreateSignal(DsVeosCoSim::DataType dataType,
+                                                          DsVeosCoSim::SizeKind sizeKind);
 
 [[nodiscard]] std::vector<uint8_t> GenerateIoData(const DsVeosCoSim::IoSignalContainer& signal);
 [[nodiscard]] std::vector<uint8_t> CreateZeroedIoData(const DsVeosCoSim::IoSignalContainer& signal);

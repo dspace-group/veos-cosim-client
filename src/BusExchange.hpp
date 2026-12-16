@@ -68,7 +68,9 @@ class BusExchange final {
     [[nodiscard]] Result Receive(FrMessageContainer& messageContainer) const;
 
     [[nodiscard]] Result Serialize(ChannelWriter& writer) const;
-    [[nodiscard]] Result Deserialize(ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) const;
+    [[nodiscard]] Result Deserialize(ChannelReader& reader,
+                                     SimulationTime simulationTime,
+                                     const Callbacks& callbacks) const;
 
   private:
     std::unique_ptr<CanBusExchange> _canBusExchange;

@@ -103,4 +103,5 @@ if (result == DsVeosCoSim_Result_Ok) {
 
 ```
 
-If you register a CAN receive callback for the same connection, do not use this pull-based receive pattern for CAN data on that connection.
+If you register a CAN receive callback for the same connection, do not use this pull-based receive pattern for CAN data
+on that connection.

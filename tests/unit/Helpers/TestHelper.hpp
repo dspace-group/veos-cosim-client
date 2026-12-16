@@ -201,18 +201,26 @@ void TestWriteUInt32ToChannel(std::unique_ptr<DsVeosCoSim::Channel>& writeChanne
 void TestWriteUInt64ToChannel(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel);
 void TestWriteBufferToChannel(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel);
 
-void TestReadUInt16FromChannel(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel, std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
-void TestReadUInt32FromChannel(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel, std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
-void TestReadUInt64FromChannel(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel, std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
-void TestReadBufferFromChannel(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel, std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
+void TestReadUInt16FromChannel(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel,
+                               std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
+void TestReadUInt32FromChannel(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel,
+                               std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
+void TestReadUInt64FromChannel(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel,
+                               std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
+void TestReadBufferFromChannel(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel,
+                               std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
 
-void TestPingPong(std::unique_ptr<DsVeosCoSim::Channel>& firstChannel, std::unique_ptr<DsVeosCoSim::Channel>& secondChannel);
+void TestPingPong(std::unique_ptr<DsVeosCoSim::Channel>& firstChannel,
+                  std::unique_ptr<DsVeosCoSim::Channel>& secondChannel);
 
-void TestSendTwoFramesAtOnce(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel, std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
+void TestSendTwoFramesAtOnce(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel,
+                             std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
 
-void TestStream(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel, std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
+void TestStream(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel,
+                std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
 
-void TestBigElement(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel, std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
+void TestBigElement(std::unique_ptr<DsVeosCoSim::Channel>& writeChannel,
+                    std::unique_ptr<DsVeosCoSim::Channel>& readChannel);
 
 namespace DsVeosCoSim {
 

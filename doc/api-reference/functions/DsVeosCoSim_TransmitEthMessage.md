@@ -12,11 +12,13 @@
 
 Transmits an Ethernet message to the VEOS CoSim server.
 
-The `DsVeosCoSim_TransmitEthMessage` function can be called in any callback handler. The timestamp property of transmission messages will be ignored.
+The `DsVeosCoSim_TransmitEthMessage` function can be called in any callback handler.
+The timestamp property of transmission messages will be ignored.
 
 > [!NOTE]
 > Currently, the DsVeosCoSim client cannot buffer more than 512 bus messages for each bus controller.
-> If the buffer is full, the `DsVeosCoSim_TransmitEthMessage` function returns [DsVeosCoSim_Result_Full](../enumerations/DsVeosCoSim_Result.md).
+> If the buffer is full, the `DsVeosCoSim_TransmitEthMessage` function returns
+> [DsVeosCoSim_Result_Full](../enumerations/DsVeosCoSim_Result.md).
 
 ## Syntax
 

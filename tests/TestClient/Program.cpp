@@ -190,7 +190,8 @@ void StopPerformanceMeasurement()
 
     PerformanceMeasurementActive = false;
 
-    double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - PerformanceMeasurementStart).count();
+    double seconds =
+        std::chrono::duration<double>(std::chrono::steady_clock::now() - PerformanceMeasurementStart).count();
     if (seconds > 0.0) {
         LogInfo("Performance: {:.1f} steps per second average ({} steps in {:.3f} s).",
                 static_cast<double>(PerformanceStepCount) / seconds,
@@ -215,7 +216,10 @@ void PrintCurrentStepsPerSecond()
 
     double seconds = std::chrono::duration<double>(now - PerformanceMeasurementStart).count();
     if (seconds > 0.0) {
-        LogInfo("Steps per second: {:.1f} ({} steps in {:.1f} s).", static_cast<double>(PerformanceStepCount) / seconds, PerformanceStepCount, seconds);
+        LogInfo("Steps per second: {:.1f} ({} steps in {:.1f} s).",
+                static_cast<double>(PerformanceStepCount) / seconds,
+                PerformanceStepCount,
+                seconds);
     }
 }
 
@@ -415,7 +419,8 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
     const DsVeosCoSim_CanController* tmpCanControllers{};
     CheckDsVeosCoSimResult(DsVeosCoSim_GetCanControllers(Client, &tmpCanControllersCount, &tmpCanControllers));
     if (tmpCanControllersCount > 0) {
-        CanControllers = std::vector<DsVeosCoSim_CanController>(tmpCanControllers, tmpCanControllers + tmpCanControllersCount);
+        CanControllers =
+            std::vector<DsVeosCoSim_CanController>(tmpCanControllers, tmpCanControllers + tmpCanControllersCount);
         LogTrace("Found the following CAN controllers:");
         for (const DsVeosCoSim_CanController& controller : CanControllers) {
             LogTrace("  {}", ToStr(DsVeosCoSim_CanControllerToString, &controller));
@@ -428,7 +433,8 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
     const DsVeosCoSim_EthController* tmpEthControllers{};
     CheckDsVeosCoSimResult(DsVeosCoSim_GetEthControllers(Client, &tmpEthControllersCount, &tmpEthControllers));
     if (tmpEthControllersCount > 0) {
-        EthControllers = std::vector<DsVeosCoSim_EthController>(tmpEthControllers, tmpEthControllers + tmpEthControllersCount);
+        EthControllers =
+            std::vector<DsVeosCoSim_EthController>(tmpEthControllers, tmpEthControllers + tmpEthControllersCount);
         LogTrace("Found the following Ethernet controllers:");
         for (const DsVeosCoSim_EthController& controller : EthControllers) {
             LogTrace("  {}", ToStr(DsVeosCoSim_EthControllerToString, &controller));
@@ -441,7 +447,8 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
     const DsVeosCoSim_LinController* tmpLinControllers{};
     CheckDsVeosCoSimResult(DsVeosCoSim_GetLinControllers(Client, &tmpLinControllersCount, &tmpLinControllers));
     if (tmpLinControllersCount > 0) {
-        LinControllers = std::vector<DsVeosCoSim_LinController>(tmpLinControllers, tmpLinControllers + tmpLinControllersCount);
+        LinControllers =
+            std::vector<DsVeosCoSim_LinController>(tmpLinControllers, tmpLinControllers + tmpLinControllersCount);
         LogTrace("Found the following LIN controllers:");
         for (const DsVeosCoSim_LinController& controller : LinControllers) {
             LogTrace("  {}", ToStr(DsVeosCoSim_LinControllerToString, &controller));
@@ -454,7 +461,8 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
     const DsVeosCoSim_FrController* tmpFrControllers{};
     CheckDsVeosCoSimResult(DsVeosCoSim_GetFrControllers(Client, &tmpFrControllersCount, &tmpFrControllers));
     if (tmpFrControllersCount > 0) {
-        FrControllers = std::vector<DsVeosCoSim_FrController>(tmpFrControllers, tmpFrControllers + tmpFrControllersCount);
+        FrControllers =
+            std::vector<DsVeosCoSim_FrController>(tmpFrControllers, tmpFrControllers + tmpFrControllersCount);
         LogTrace("Found the following FlexRay controllers:");
         for (const DsVeosCoSim_FrController& controller : FrControllers) {
             LogTrace("  {}", ToStr(DsVeosCoSim_FrControllerToString, &controller));
@@ -480,7 +488,8 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
     const DsVeosCoSim_IoSignal* tmpOutgoingSignals{};
     CheckDsVeosCoSimResult(DsVeosCoSim_GetOutgoingSignals(Client, &tmpOutgoingSignalsCount, &tmpOutgoingSignals));
     if (tmpOutgoingSignalsCount > 0) {
-        OutgoingSignals = std::vector<DsVeosCoSim_IoSignal>(tmpOutgoingSignals, tmpOutgoingSignals + tmpOutgoingSignalsCount);
+        OutgoingSignals =
+            std::vector<DsVeosCoSim_IoSignal>(tmpOutgoingSignals, tmpOutgoingSignals + tmpOutgoingSignalsCount);
         LogTrace("Found the following outgoing signals:");
         for (const DsVeosCoSim_IoSignal& signal : OutgoingSignals) {
             LogTrace("  {}", ToStr(DsVeosCoSim_IoSignalToString, &signal));
@@ -642,7 +651,7 @@ DsVeosCoSim_Result HandleUserInput()
 {
     while (true) {
         switch (GetChar()) {
-        case CTRL('c'):
+        case CTRL('c'):  // NOLINT(bugprone-signed-bitwise)
             return Disconnect();
         case '1':
             SwitchSendingIoSignals();
@@ -674,7 +683,7 @@ DsVeosCoSim_Result HandleUserInput()
         case 't':
             CheckDsVeosCoSimResult(Stop());
             break;
-        case CTRL('t'):
+        case CTRL('t'):  // NOLINT(bugprone-signed-bitwise)
             CheckDsVeosCoSimResult(Terminate());
             break;
         default:

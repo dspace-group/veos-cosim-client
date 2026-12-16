@@ -79,15 +79,18 @@ TEST(TestDsVeosCoSimLifecycle, AllHandleFunctionsRejectNullHandle)
 
     // Co-simulation control
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_RunCallbackBasedCoSimulation(nullptr, callbacks));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_StartPollingBasedCoSimulation(nullptr, callbacks));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_StartPollingBasedCoSimulation(nullptr, callbacks));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_PollCommand(nullptr, &simulationTime, &command));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_PollCommand2(nullptr, &simulationTime, &command, 0));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_PollCommand2(nullptr, &simulationTime, &command, 0));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_FinishCommand(nullptr));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_SetNextSimulationTime(nullptr, 0));
 
     // Simulation state/info
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetStepSize(nullptr, &simulationTime));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetCurrentSimulationTime(nullptr, &simulationTime));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_GetCurrentSimulationTime(nullptr, &simulationTime));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetSimulationState(nullptr, &simulationState));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetRoundTripTime(nullptr, &roundTripTime));
 
@@ -96,7 +99,8 @@ TEST(TestDsVeosCoSimLifecycle, AllHandleFunctionsRejectNullHandle)
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_StopSimulation(nullptr));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_PauseSimulation(nullptr));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_ContinueSimulation(nullptr));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_TerminateSimulation(nullptr, DsVeosCoSim_TerminateReason_Finished));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_TerminateSimulation(nullptr, DsVeosCoSim_TerminateReason_Finished));
 
     // IO signals
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetIncomingSignals(nullptr, &count, &signals));
@@ -105,32 +109,44 @@ TEST(TestDsVeosCoSimLifecycle, AllHandleFunctionsRejectNullHandle)
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteOutgoingSignal(nullptr, {}, 0, nullptr));
 
     // CAN
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetCanControllers(nullptr, &count, &canControllers));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_GetCanControllers(nullptr, &count, &canControllers));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_ReceiveCanMessage(nullptr, &canMsg));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_ReceiveCanMessageContainer(nullptr, &canMsgContainer));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_ReceiveCanMessageContainer(nullptr, &canMsgContainer));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_TransmitCanMessage(nullptr, &canMsg));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_TransmitCanMessageContainer(nullptr, &canMsgContainer));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_TransmitCanMessageContainer(nullptr, &canMsgContainer));
 
     // Ethernet
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetEthControllers(nullptr, &count, &ethControllers));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_GetEthControllers(nullptr, &count, &ethControllers));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_ReceiveEthMessage(nullptr, &ethMsg));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_ReceiveEthMessageContainer(nullptr, &ethMsgContainer));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_ReceiveEthMessageContainer(nullptr, &ethMsgContainer));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_TransmitEthMessage(nullptr, &ethMsg));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_TransmitEthMessageContainer(nullptr, &ethMsgContainer));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_TransmitEthMessageContainer(nullptr, &ethMsgContainer));
 
     // LIN
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetLinControllers(nullptr, &count, &linControllers));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_GetLinControllers(nullptr, &count, &linControllers));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_ReceiveLinMessage(nullptr, &linMsg));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_ReceiveLinMessageContainer(nullptr, &linMsgContainer));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_ReceiveLinMessageContainer(nullptr, &linMsgContainer));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_TransmitLinMessage(nullptr, &linMsg));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_TransmitLinMessageContainer(nullptr, &linMsgContainer));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_TransmitLinMessageContainer(nullptr, &linMsgContainer));
 
     // FlexRay
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetFrControllers(nullptr, &count, &frControllers));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_GetFrControllers(nullptr, &count, &frControllers));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_ReceiveFrMessage(nullptr, &frMsg));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_ReceiveFrMessageContainer(nullptr, &frMsgContainer));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_ReceiveFrMessageContainer(nullptr, &frMsgContainer));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_TransmitFrMessage(nullptr, &frMsg));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_TransmitFrMessageContainer(nullptr, &frMsgContainer));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_TransmitFrMessageContainer(nullptr, &frMsgContainer));
 }
 
 // --- Null Output Pointer Validation (with valid handle) ---
@@ -175,7 +191,8 @@ TEST_F(TestDsVeosCoSim, PollCommand2NullOutputPointers)
     DsVeosCoSim_Command command{};
 
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_PollCommand2(_handle, nullptr, &command, 0));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_PollCommand2(_handle, &simulationTime, nullptr, 0));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_PollCommand2(_handle, &simulationTime, nullptr, 0));
 }
 
 TEST_F(TestDsVeosCoSim, GetIncomingSignalsNullOutputPointers)
@@ -202,7 +219,8 @@ TEST_F(TestDsVeosCoSim, ReadIncomingSignalNullOutputPointers)
     uint8_t value{};
 
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_ReadIncomingSignal(_handle, {}, nullptr, &value));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_ReadIncomingSignal(_handle, {}, &length, nullptr));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_ReadIncomingSignal(_handle, {}, &length, nullptr));
 }
 
 TEST_F(TestDsVeosCoSim, GetCanControllersNullOutputPointers)
@@ -210,7 +228,8 @@ TEST_F(TestDsVeosCoSim, GetCanControllersNullOutputPointers)
     uint32_t count{};
     const DsVeosCoSim_CanController* controllers{};
 
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetCanControllers(_handle, nullptr, &controllers));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_GetCanControllers(_handle, nullptr, &controllers));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetCanControllers(_handle, &count, nullptr));
 }
 
@@ -219,7 +238,8 @@ TEST_F(TestDsVeosCoSim, GetEthControllersNullOutputPointers)
     uint32_t count{};
     const DsVeosCoSim_EthController* controllers{};
 
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetEthControllers(_handle, nullptr, &controllers));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_GetEthControllers(_handle, nullptr, &controllers));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetEthControllers(_handle, &count, nullptr));
 }
 
@@ -228,7 +248,8 @@ TEST_F(TestDsVeosCoSim, GetLinControllersNullOutputPointers)
     uint32_t count{};
     const DsVeosCoSim_LinController* controllers{};
 
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetLinControllers(_handle, nullptr, &controllers));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_GetLinControllers(_handle, nullptr, &controllers));
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_GetLinControllers(_handle, &count, nullptr));
 }
 
@@ -468,10 +489,14 @@ TEST(TestDsVeosCoSimConversion, CanMessageConversionNullArgs)
     DsVeosCoSim_CanMessageContainer container{};
     DsVeosCoSim_CanMessage message{};
 
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteCanMessageContainerToMessage(nullptr, &message));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteCanMessageContainerToMessage(&container, nullptr));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteCanMessageToMessageContainer(nullptr, &container));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteCanMessageToMessageContainer(&message, nullptr));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteCanMessageContainerToMessage(nullptr, &message));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteCanMessageContainerToMessage(&container, nullptr));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteCanMessageToMessageContainer(nullptr, &container));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteCanMessageToMessageContainer(&message, nullptr));
 }
 
 TEST(TestDsVeosCoSimConversion, EthMessageContainerToMessageRoundTrip)
@@ -507,10 +532,14 @@ TEST(TestDsVeosCoSimConversion, EthMessageConversionNullArgs)
     DsVeosCoSim_EthMessageContainer container{};
     DsVeosCoSim_EthMessage message{};
 
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteEthMessageContainerToMessage(nullptr, &message));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteEthMessageContainerToMessage(&container, nullptr));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteEthMessageToMessageContainer(nullptr, &container));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteEthMessageToMessageContainer(&message, nullptr));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteEthMessageContainerToMessage(nullptr, &message));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteEthMessageContainerToMessage(&container, nullptr));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteEthMessageToMessageContainer(nullptr, &container));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteEthMessageToMessageContainer(&message, nullptr));
 }
 
 TEST(TestDsVeosCoSimConversion, LinMessageContainerToMessageRoundTrip)
@@ -549,10 +578,14 @@ TEST(TestDsVeosCoSimConversion, LinMessageConversionNullArgs)
     DsVeosCoSim_LinMessageContainer container{};
     DsVeosCoSim_LinMessage message{};
 
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteLinMessageContainerToMessage(nullptr, &message));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteLinMessageContainerToMessage(&container, nullptr));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteLinMessageToMessageContainer(nullptr, &container));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteLinMessageToMessageContainer(&message, nullptr));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteLinMessageContainerToMessage(nullptr, &message));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteLinMessageContainerToMessage(&container, nullptr));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteLinMessageToMessageContainer(nullptr, &container));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteLinMessageToMessageContainer(&message, nullptr));
 }
 
 TEST(TestDsVeosCoSimConversion, FrMessageContainerToMessageRoundTrip)
@@ -561,7 +594,8 @@ TEST(TestDsVeosCoSimConversion, FrMessageContainerToMessageRoundTrip)
     container.timestamp = 111222333;
     container.controllerId = 1;
     container.id = 200;
-    container.flags = DsVeosCoSim_FrMessageFlags_Startup | DsVeosCoSim_FrMessageFlags_ChannelA;
+    container.flags =
+        DsVeosCoSim_FrMessageFlags_Startup | DsVeosCoSim_FrMessageFlags_ChannelA;  // NOLINT(bugprone-signed-bitwise)
     container.length = 8;
     FillWithRandomData(container.data, container.length);
 
@@ -591,10 +625,14 @@ TEST(TestDsVeosCoSimConversion, FrMessageConversionNullArgs)
     DsVeosCoSim_FrMessageContainer container{};
     DsVeosCoSim_FrMessage message{};
 
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteFrMessageContainerToMessage(nullptr, &message));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteFrMessageContainerToMessage(&container, nullptr));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteFrMessageToMessageContainer(nullptr, &container));
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_WriteFrMessageToMessageContainer(&message, nullptr));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteFrMessageContainerToMessage(nullptr, &message));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteFrMessageContainerToMessage(&container, nullptr));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteFrMessageToMessageContainer(nullptr, &container));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_WriteFrMessageToMessageContainer(&message, nullptr));
 }
 
 // --- Buffer-based ToString Functions ---
@@ -631,7 +669,9 @@ void CheckToStringBuffer(const Fn& fn)
 
 TEST(TestDsVeosCoSimToStringBuffer, SimulationTimeToString)
 {
-    CheckToStringBuffer([](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_SimulationTimeToString(1000000000, buffer, bufferSize); });
+    CheckToStringBuffer([](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_SimulationTimeToString(1000000000, buffer, bufferSize);
+    });
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, IoSignalToString)
@@ -643,7 +683,8 @@ TEST(TestDsVeosCoSimToStringBuffer, IoSignalToString)
     signal.sizeKind = DsVeosCoSim_SizeKind_Fixed;
     signal.name = "Signal";
 
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_IoSignalToString(&signal, buffer, bufferSize); });
+    CheckToStringBuffer(
+        [&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_IoSignalToString(&signal, buffer, bufferSize); });
 
     uint32_t bufferSize = 0;
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_IoSignalToString(nullptr, nullptr, &bufferSize));
@@ -660,10 +701,13 @@ TEST(TestDsVeosCoSimToStringBuffer, CanControllerToString)
     controller.channelName = "Channel";
     controller.clusterName = "Cluster";
 
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_CanControllerToString(&controller, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_CanControllerToString(&controller, buffer, bufferSize);
+    });
 
     uint32_t bufferSize = 0;
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_CanControllerToString(nullptr, nullptr, &bufferSize));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_CanControllerToString(nullptr, nullptr, &bufferSize));
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, EthControllerToString)
@@ -676,10 +720,13 @@ TEST(TestDsVeosCoSimToStringBuffer, EthControllerToString)
     controller.channelName = "Channel";
     controller.clusterName = "Cluster";
 
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_EthControllerToString(&controller, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_EthControllerToString(&controller, buffer, bufferSize);
+    });
 
     uint32_t bufferSize = 0;
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_EthControllerToString(nullptr, nullptr, &bufferSize));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_EthControllerToString(nullptr, nullptr, &bufferSize));
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, LinControllerToString)
@@ -693,10 +740,13 @@ TEST(TestDsVeosCoSimToStringBuffer, LinControllerToString)
     controller.channelName = "Channel";
     controller.clusterName = "Cluster";
 
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_LinControllerToString(&controller, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_LinControllerToString(&controller, buffer, bufferSize);
+    });
 
     uint32_t bufferSize = 0;
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_LinControllerToString(nullptr, nullptr, &bufferSize));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_LinControllerToString(nullptr, nullptr, &bufferSize));
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, FrControllerToString)
@@ -709,23 +759,29 @@ TEST(TestDsVeosCoSimToStringBuffer, FrControllerToString)
     controller.channelName = "Channel";
     controller.clusterName = "Cluster";
 
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_FrControllerToString(&controller, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_FrControllerToString(&controller, buffer, bufferSize);
+    });
 
     uint32_t bufferSize = 0;
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_FrControllerToString(nullptr, nullptr, &bufferSize));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_FrControllerToString(nullptr, nullptr, &bufferSize));
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, ValueToString)
 {
     int32_t value = 42;
-    CheckToStringBuffer(
-        [&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_ValueToString(DsVeosCoSim_DataType_Int32, 1, &value, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_ValueToString(DsVeosCoSim_DataType_Int32, 1, &value, buffer, bufferSize);
+    });
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, DataToString)
 {
     uint8_t data[4] = {0x01, 0x02, 0x03, 0x04};
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_DataToString(data, sizeof(data), ' ', buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_DataToString(data, sizeof(data), ' ', buffer, bufferSize);
+    });
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, IoDataToString)
@@ -738,10 +794,13 @@ TEST(TestDsVeosCoSimToStringBuffer, IoDataToString)
     signal.name = "Signal";
 
     int32_t value = 7;
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_IoDataToString(&signal, 1, &value, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_IoDataToString(&signal, 1, &value, buffer, bufferSize);
+    });
 
     uint32_t bufferSize = 0;
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_IoDataToString(nullptr, 1, &value, nullptr, &bufferSize));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_IoDataToString(nullptr, 1, &value, nullptr, &bufferSize));
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, CanMessageToString)
@@ -755,10 +814,13 @@ TEST(TestDsVeosCoSimToStringBuffer, CanMessageToString)
     message.length = sizeof(data);
     message.data = data;
 
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_CanMessageToString(&message, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_CanMessageToString(&message, buffer, bufferSize);
+    });
 
     uint32_t bufferSize = 0;
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_CanMessageToString(nullptr, nullptr, &bufferSize));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_CanMessageToString(nullptr, nullptr, &bufferSize));
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, EthMessageToString)
@@ -771,10 +833,13 @@ TEST(TestDsVeosCoSimToStringBuffer, EthMessageToString)
     message.length = sizeof(data);
     message.data = data;
 
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_EthMessageToString(&message, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_EthMessageToString(&message, buffer, bufferSize);
+    });
 
     uint32_t bufferSize = 0;
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_EthMessageToString(nullptr, nullptr, &bufferSize));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_EthMessageToString(nullptr, nullptr, &bufferSize));
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, LinMessageToString)
@@ -788,10 +853,13 @@ TEST(TestDsVeosCoSimToStringBuffer, LinMessageToString)
     message.length = sizeof(data);
     message.data = data;
 
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_LinMessageToString(&message, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_LinMessageToString(&message, buffer, bufferSize);
+    });
 
     uint32_t bufferSize = 0;
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_LinMessageToString(nullptr, nullptr, &bufferSize));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_LinMessageToString(nullptr, nullptr, &bufferSize));
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, FrMessageToString)
@@ -805,7 +873,9 @@ TEST(TestDsVeosCoSimToStringBuffer, FrMessageToString)
     message.length = sizeof(data);
     message.data = data;
 
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_FrMessageToString(&message, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_FrMessageToString(&message, buffer, bufferSize);
+    });
 
     uint32_t bufferSize = 0;
     EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_FrMessageToString(nullptr, nullptr, &bufferSize));
@@ -821,10 +891,13 @@ TEST(TestDsVeosCoSimToStringBuffer, CanMessageContainerToString)
     container.length = 8;
     FillWithRandomData(container.data, container.length);
 
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_CanMessageContainerToString(&container, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_CanMessageContainerToString(&container, buffer, bufferSize);
+    });
 
     uint32_t bufferSize = 0;
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_CanMessageContainerToString(nullptr, nullptr, &bufferSize));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_CanMessageContainerToString(nullptr, nullptr, &bufferSize));
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, EthMessageContainerToString)
@@ -836,10 +909,13 @@ TEST(TestDsVeosCoSimToStringBuffer, EthMessageContainerToString)
     container.length = 6;
     FillWithRandomData(container.data, container.length);
 
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_EthMessageContainerToString(&container, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_EthMessageContainerToString(&container, buffer, bufferSize);
+    });
 
     uint32_t bufferSize = 0;
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_EthMessageContainerToString(nullptr, nullptr, &bufferSize));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_EthMessageContainerToString(nullptr, nullptr, &bufferSize));
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, LinMessageContainerToString)
@@ -852,10 +928,13 @@ TEST(TestDsVeosCoSimToStringBuffer, LinMessageContainerToString)
     container.length = 4;
     FillWithRandomData(container.data, container.length);
 
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_LinMessageContainerToString(&container, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_LinMessageContainerToString(&container, buffer, bufferSize);
+    });
 
     uint32_t bufferSize = 0;
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_LinMessageContainerToString(nullptr, nullptr, &bufferSize));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_LinMessageContainerToString(nullptr, nullptr, &bufferSize));
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, FrMessageContainerToString)
@@ -864,38 +943,46 @@ TEST(TestDsVeosCoSimToStringBuffer, FrMessageContainerToString)
     container.timestamp = 123;
     container.controllerId = 1;
     container.id = 200;
-    container.flags = DsVeosCoSim_FrMessageFlags_Startup | DsVeosCoSim_FrMessageFlags_ChannelA;
+    container.flags =
+        DsVeosCoSim_FrMessageFlags_Startup | DsVeosCoSim_FrMessageFlags_ChannelA;  // NOLINT(bugprone-signed-bitwise)
     container.length = 8;
     FillWithRandomData(container.data, container.length);
 
-    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_FrMessageContainerToString(&container, buffer, bufferSize); });
+    CheckToStringBuffer([&](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_FrMessageContainerToString(&container, buffer, bufferSize);
+    });
 
     uint32_t bufferSize = 0;
-    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument, DsVeosCoSim_FrMessageContainerToString(nullptr, nullptr, &bufferSize));
+    EXPECT_CHECKED_EQ(DsVeosCoSim_Result_InvalidArgument,
+                      DsVeosCoSim_FrMessageContainerToString(nullptr, nullptr, &bufferSize));
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, CanMessageFlagsToString)
 {
-    CheckToStringBuffer(
-        [](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_CanMessageFlagsToString(DsVeosCoSim_CanMessageFlags_ExtendedId, buffer, bufferSize); });
+    CheckToStringBuffer([](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_CanMessageFlagsToString(DsVeosCoSim_CanMessageFlags_ExtendedId, buffer, bufferSize);
+    });
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, EthMessageFlagsToString)
 {
-    CheckToStringBuffer(
-        [](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_EthMessageFlagsToString(DsVeosCoSim_EthMessageFlags_Loopback, buffer, bufferSize); });
+    CheckToStringBuffer([](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_EthMessageFlagsToString(DsVeosCoSim_EthMessageFlags_Loopback, buffer, bufferSize);
+    });
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, LinMessageFlagsToString)
 {
-    CheckToStringBuffer(
-        [](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_LinMessageFlagsToString(DsVeosCoSim_LinMessageFlags_Header, buffer, bufferSize); });
+    CheckToStringBuffer([](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_LinMessageFlagsToString(DsVeosCoSim_LinMessageFlags_Header, buffer, bufferSize);
+    });
 }
 
 TEST(TestDsVeosCoSimToStringBuffer, FrMessageFlagsToString)
 {
-    CheckToStringBuffer(
-        [](char* buffer, uint32_t* bufferSize) { return DsVeosCoSim_FrMessageFlagsToString(DsVeosCoSim_FrMessageFlags_Startup, buffer, bufferSize); });
+    CheckToStringBuffer([](char* buffer, uint32_t* bufferSize) {
+        return DsVeosCoSim_FrMessageFlagsToString(DsVeosCoSim_FrMessageFlags_Startup, buffer, bufferSize);
+    });
 }
 
 }  // namespace

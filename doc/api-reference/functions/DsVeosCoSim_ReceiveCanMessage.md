@@ -13,8 +13,10 @@
 Receives a CAN message from the VEOS CoSim server.
 
 > [!NOTE]
-> If the [DsVeosCoSim_CanMessageReceivedCallback](../function-pointers/DsVeosCoSim_CanMessageReceivedCallback.md) callback
-> or the [DsVeosCoSim_CanMessageContainerReceivedCallback](../function-pointers/DsVeosCoSim_CanMessageContainerReceivedCallback.md) callback is registered,
+> If the [DsVeosCoSim_CanMessageReceivedCallback](../function-pointers/DsVeosCoSim_CanMessageReceivedCallback.md)
+> callback or the
+> [DsVeosCoSim_CanMessageContainerReceivedCallback](../function-pointers/DsVeosCoSim_CanMessageContainerReceivedCallback.md)
+> callback is registered,
 > CAN messages cannot be collected using the `DsVeosCoSim_ReceiveCanMessage` function.
 
 ## Syntax

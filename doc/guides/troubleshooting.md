@@ -33,7 +33,8 @@ Problem: The client does not return from callback-based mode.
 
 Expected behavior:
 
-- [DsVeosCoSim_RunCallbackBasedCoSimulation](../api-reference/functions/DsVeosCoSim_RunCallbackBasedCoSimulation.md) blocks until the client disconnects or the server unloads the session.
+- [DsVeosCoSim_RunCallbackBasedCoSimulation](../api-reference/functions/DsVeosCoSim_RunCallbackBasedCoSimulation.md)
+  blocks until the client disconnects or the server unloads the session.
 
 Problem: The wrong mode was started.
 
@@ -47,7 +48,8 @@ Problem: `PollCommand` fails after a previous successful poll.
 
 Likely cause:
 
-- The previous command was not finished with [DsVeosCoSim_FinishCommand](../api-reference/functions/DsVeosCoSim_FinishCommand.md).
+- The previous command was not finished with
+  [DsVeosCoSim_FinishCommand](../api-reference/functions/DsVeosCoSim_FinishCommand.md).
 
 Problem: `FinishCommand` fails.
 
@@ -84,8 +86,12 @@ Likely cause:
 Common result codes:
 
 - [DsVeosCoSim_Result_Ok](../api-reference/enumerations/DsVeosCoSim_Result.md): The operation succeeded.
-- [DsVeosCoSim_Result_Disconnected](../api-reference/enumerations/DsVeosCoSim_Result.md): Normal termination for callback-based co-simulation or a disconnected session.
-- [DsVeosCoSim_Result_Error](../api-reference/enumerations/DsVeosCoSim_Result.md): A protocol, sequencing, or connection problem occurred.
-- [DsVeosCoSim_Result_InvalidArgument](../api-reference/enumerations/DsVeosCoSim_Result.md): A required pointer or argument was invalid.
-- [DsVeosCoSim_Result_Empty](../api-reference/enumerations/DsVeosCoSim_Result.md): No buffered data is currently available.
+- [DsVeosCoSim_Result_Disconnected](../api-reference/enumerations/DsVeosCoSim_Result.md): Normal termination for
+  callback-based co-simulation or a disconnected session.
+- [DsVeosCoSim_Result_Error](../api-reference/enumerations/DsVeosCoSim_Result.md): A protocol, sequencing, or
+  connection problem occurred.
+- [DsVeosCoSim_Result_InvalidArgument](../api-reference/enumerations/DsVeosCoSim_Result.md): A required pointer or
+  argument was invalid.
+- [DsVeosCoSim_Result_Empty](../api-reference/enumerations/DsVeosCoSim_Result.md): No buffered data is currently
+  available.
 - [DsVeosCoSim_Result_Full](../api-reference/enumerations/DsVeosCoSim_Result.md): A transmit buffer is full.

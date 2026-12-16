@@ -21,9 +21,11 @@
 
 ## 1 Introduction
 
-You can configure the CoSim client to operate in polling mode. In this case, the client continually polls for commands from VEOS and performs the actions that are specified for each command.
+You can configure the CoSim client to operate in polling mode. In this case, the client continually polls for commands 
+from VEOS and performs the actions that are specified for each command.
 
-A polling-based co-simulation can be useful in cases where the CoSim server has to communicate with another API that is callback-based. This way, you do not have to take care of synchronizing all the callbacks.
+A polling-based co-simulation can be useful in cases where the CoSim server has to communicate with another API that is 
+callback-based. This way, you do not have to take care of synchronizing all the callbacks.
 
 ## 2 Preconditions
 
@@ -200,11 +202,18 @@ cmake --build ./build
 
 ## 4 What it does
 
-First, a callback function for CAN messages is defined. This is passed to the [DsVeosCoSim_StartPollingBasedCoSimulation](../api-reference/functions/DsVeosCoSim_StartPollingBasedCoSimulation.md) function that starts the polling-based co-simulation.
+First, a callback function for CAN messages is defined. This is passed to the
+[DsVeosCoSim_StartPollingBasedCoSimulation](../api-reference/functions/DsVeosCoSim_StartPollingBasedCoSimulation.md) 
+function that starts the polling-based co-simulation.
 
-The simulation then proceeds according to the command that is passed via the [DsVeosCoSim_PollCommand](../api-reference/functions/DsVeosCoSim_PollCommand.md) function and continues polling for commands and executing them until the simulation is unloaded or the [DsVeosCoSim_Disconnect](../api-reference/functions/DsVeosCoSim_Disconnect.md) function is called.
+The simulation then proceeds according to the command that is passed via the
+[DsVeosCoSim_PollCommand](../api-reference/functions/DsVeosCoSim_PollCommand.md) function and continues polling for 
+commands and executing them until the simulation is unloaded or the
+[DsVeosCoSim_Disconnect](../api-reference/functions/DsVeosCoSim_Disconnect.md) function is called.
 
-Each time the Step command is received, a CAN message is sent as specified in the [DsVeosCoSim_Command_Step](../api-reference/enumerations/DsVeosCoSim_Command.md) case. This is identical to the CAN message specified in [Step 5: Sending Data](step5-send.md).
+Each time the Step command is received, a CAN message is sent as specified in the
+[DsVeosCoSim_Command_Step](../api-reference/enumerations/DsVeosCoSim_Command.md) case. This is identical to the CAN
+message specified in [Step 5: Sending Data](step5-send.md).
 
 ## 5 Running the Co-Simulation
 
@@ -256,7 +265,8 @@ veos-sim show-log Controller.BusTransfer.pcapng > BusLog.pcapng
 
 ## 6 Client output and Bus Log Files
 
-The client produces the same output as in [Step 4: Using Data Callback Functions to Get Information on CAN Bus Messages](step4-callback.md).
+The client produces the same output as in
+[Step 4: Using Data Callback Functions to Get Information on CAN Bus Messages](step4-callback.md).
 
 The bus log files correspond to the bus log files produced by [Step 5: Sending Data](step5-send.md).
 

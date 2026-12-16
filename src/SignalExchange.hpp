@@ -23,7 +23,8 @@ namespace DsVeosCoSim {
 
 class SignalExchange final {
   public:
-    SignalExchange(std::unique_ptr<SignalExchangeDetail::ISignalExchangePart> writePart, std::unique_ptr<SignalExchangeDetail::ISignalExchangePart> readPart);
+    SignalExchange(std::unique_ptr<SignalExchangeDetail::ISignalExchangePart> writePart,
+                   std::unique_ptr<SignalExchangeDetail::ISignalExchangePart> readPart);
     ~SignalExchange() noexcept;
 
     SignalExchange(const SignalExchange&) = delete;
@@ -39,7 +40,9 @@ class SignalExchange final {
     [[nodiscard]] Result Read(IoSignalId signalId, uint32_t& length, const void** value) const;
 
     [[nodiscard]] Result Serialize(ChannelWriter& writer) const;
-    [[nodiscard]] Result Deserialize(ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) const;
+    [[nodiscard]] Result Deserialize(ChannelReader& reader,
+                                     SimulationTime simulationTime,
+                                     const Callbacks& callbacks) const;
 
   private:
     std::unique_ptr<SignalExchangeDetail::ISignalExchangePart> _writePart;

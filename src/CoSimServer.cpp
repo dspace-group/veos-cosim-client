@@ -77,7 +77,7 @@ Result CoSimServer::Load(const CoSimServerConfig& config)
     CheckResult(CreateProtocol(ProtocolVersion1, _protocol));
 
     if (config.startPortMapper) {
-        CheckResult(CreatePortMapperServer(_listenAddresses, _portMapperServer));
+        CheckResult(CreatePortMapperServer(_listenAddresses, _portMapperServer, _isRemoteClientValid));
     }
 
     CheckResult(StartAccepting());
@@ -363,7 +363,8 @@ Result CoSimServer::StopInternal(SimulationTime simulationTime)
 
 Result CoSimServer::TerminateInternal(SimulationTime simulationTime, TerminateReason reason)
 {
-    CheckResultWithMessage(_protocol->SendTerminate(_channel->GetWriter(), simulationTime, reason), "Could not send terminate frame.");
+    CheckResultWithMessage(_protocol->SendTerminate(_channel->GetWriter(), simulationTime, reason),
+                           "Could not send terminate frame.");
     CheckResultWithMessage(WaitForOkFrame(), "Could not receive ok frame.");
     return CreateOk();
 }
@@ -377,7 +378,8 @@ Result CoSimServer::PauseInternal(SimulationTime simulationTime)
 
 Result CoSimServer::ContinueInternal(SimulationTime simulationTime)
 {
-    CheckResultWithMessage(_protocol->SendContinue(_channel->GetWriter(), simulationTime), "Could not send continue frame.");
+    CheckResultWithMessage(_protocol->SendContinue(_channel->GetWriter(), simulationTime),
+                           "Could not send continue frame.");
     CheckResultWithMessage(WaitForOkFrame(), "Could not receive ok frame.");
     return CreateOk();
 }
@@ -389,7 +391,9 @@ Result CoSimServer::StepInternal(SimulationTime simulationTime, SimulationTime& 
         _firstStep = false;
     }
 
-    CheckResultWithMessage(_protocol->SendStep(_channel->GetWriter(), simulationTime, _serializeIoData, _serializeBusMessages), "Could not send step frame.");
+    CheckResultWithMessage(
+        _protocol->SendStep(_channel->GetWriter(), simulationTime, _serializeIoData, _serializeBusMessages),
+        "Could not send step frame.");
     CheckResultWithMessage(WaitForStepOkFrame(nextSimulationTime, command), "Could not receive step ok frame");
     return CreateOk();
 }
@@ -421,7 +425,7 @@ Result CoSimServer::StartAccepting()
 {
     uint16_t port{};
     if (!_tcpChannelServer) {
-        CheckResult(CreateTcpChannelServer(_localPort, _listenAddresses, _tcpChannelServer));
+        CheckResult(CreateTcpChannelServer(_localPort, _listenAddresses, _tcpChannelServer, _isRemoteClientValid));
         port = _tcpChannelServer->GetLocalPort();
     }
 
@@ -436,7 +440,10 @@ Result CoSimServer::StartAccepting()
             }
         }
 
-        LogInfo("dSPACE VEOS CoSim server '{}' is listening on port {} ({}).", _serverName, port, fmt::join(_listenAddresses, ", "));
+        LogInfo("dSPACE VEOS CoSim server '{}' is listening on port {} ({}).",
+                _serverName,
+                port,
+                fmt::join(_listenAddresses, ", "));
     }
 
     return CreateOk();
@@ -479,15 +486,6 @@ Result CoSimServer::AcceptChannel()
     if (_tcpChannelServer) {
         std::unique_ptr<Channel> channel;
         CheckResult(_tcpChannelServer->TryAccept(channel));
-        if (_isRemoteClientValid) {
-            std::string remoteAddress;
-            CheckResult(channel->GetRemoteAddress(remoteAddress));
-            const std::string ipAddress = remoteAddress.substr(0, remoteAddress.rfind(':'));
-            if (ipAddress != "::1" && ipAddress.compare(0, 4, "127.") != 0 && !_isRemoteClientValid(ipAddress)) {
-                LogWarning("Rejected dSPACE VEOS CoSim client at {}.", remoteAddress);
-                return CreateNotConnected();
-            }
-        }
 
         _channel = std::move(channel);
         _connectionKind = ConnectionKind::Remote;
@@ -531,8 +529,13 @@ Result CoSimServer::OnHandleConnect()
 
     std::vector<IoSignal> incomingSignalsExtern = Convert(_incomingSignals);
     std::vector<IoSignal> outgoingSignalsExtern = Convert(_outgoingSignals);
-    CheckResult(
-        CreateSignalExchange(CoSimType::Server, _connectionKind, _serverName, incomingSignalsExtern, outgoingSignalsExtern, *_protocol, _signalExchange));
+    CheckResult(CreateSignalExchange(CoSimType::Server,
+                                     _connectionKind,
+                                     _serverName,
+                                     incomingSignalsExtern,
+                                     outgoingSignalsExtern,
+                                     *_protocol,
+                                     _signalExchange));
 
     std::vector<CanController> canControllersExtern = Convert(_canControllers);
     std::vector<EthController> ethControllersExtern = Convert(_ethControllers);
@@ -606,7 +609,8 @@ Result CoSimServer::WaitForConnectFrame(uint32_t& version, std::string& clientNa
     if (frameKind == FrameKind::Connect) {
         Mode mode{};
         std::string serverName;
-        CheckResultWithMessage(_protocol->ReadConnect(_channel->GetReader(), version, mode, serverName, clientName), "Could not read connect frame.");
+        CheckResultWithMessage(_protocol->ReadConnect(_channel->GetReader(), version, mode, serverName, clientName),
+                               "Could not read connect frame.");
         return CreateOk();
     }
 
@@ -620,7 +624,12 @@ Result CoSimServer::WaitForStepOkFrame(SimulationTime& simulationTime, Command& 
 
     switch (frameKind) {  // NOLINT(clang-diagnostic-switch-enum)
     case FrameKind::StepOk:
-        CheckResultWithMessage(_protocol->ReadStepOk(_channel->GetReader(), simulationTime, command, _deserializeIoData, _deserializeBusMessages, _callbacks),
+        CheckResultWithMessage(_protocol->ReadStepOk(_channel->GetReader(),
+                                                     simulationTime,
+                                                     command,
+                                                     _deserializeIoData,
+                                                     _deserializeBusMessages,
+                                                     _callbacks),
                                "Could not receive step ok frame.");
         return CreateOk();
     case FrameKind::Error:

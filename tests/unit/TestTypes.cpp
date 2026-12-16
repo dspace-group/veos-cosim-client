@@ -234,7 +234,8 @@ TEST_F(TestTypes, IoSignalToString)
     std::string string = format_as(signal);
 
     // Assert
-    ASSERT_CHECKED_EQ("IO Signal { Id: 42, Length: 43, DataType: UInt16, SizeKind: Variable, Name: \"MySignal\" }", string);
+    ASSERT_CHECKED_EQ("IO Signal { Id: 42, Length: 43, DataType: UInt16, SizeKind: Variable, Name: \"MySignal\" }",
+                      string);
 }
 
 TEST_F(TestTypes, IoSignalContainerToString)
@@ -251,7 +252,8 @@ TEST_F(TestTypes, IoSignalContainerToString)
     std::string string = format_as(signalContainer);
 
     // Assert
-    ASSERT_CHECKED_EQ("IO Signal { Id: 42, Length: 43, DataType: UInt16, SizeKind: Variable, Name: \"MySignal\" }", string);
+    ASSERT_CHECKED_EQ("IO Signal { Id: 42, Length: 43, DataType: UInt16, SizeKind: Variable, Name: \"MySignal\" }",
+                      string);
 }
 
 TEST_F(TestTypes, IoSignalContainerConvert)
@@ -324,7 +326,8 @@ TEST_F(TestTypes, SignalContainersToString)
 
     // Assert
     ASSERT_CHECKED_EQ(
-        "[IO Signal { Id: 42, Length: 43, DataType: UInt16, SizeKind: Variable, Name: \"MySignal1\" }, IO Signal { Id: 44, Length: 45, DataType: Bool, "
+        "[IO Signal { Id: 42, Length: 43, DataType: UInt16, SizeKind: Variable, Name: \"MySignal1\" }, IO Signal { Id: "
+        "44, Length: 45, DataType: Bool, "
         "SizeKind: Fixed, Name: \"MySignal2\" }]",
         string);
 }
@@ -428,7 +431,8 @@ TEST_F(TestTypes, CanControllerToString)
 
     // Assert
     ASSERT_CHECKED_EQ(
-        "CAN Controller { Id: 12, QueueSize: 14, BitsPerSecond: 16, FlexibleDataRateBitsPerSecond: 18, Name: \"name\", ChannelName: \"channelName\", "
+        "CAN Controller { Id: 12, QueueSize: 14, BitsPerSecond: 16, FlexibleDataRateBitsPerSecond: 18, Name: \"name\", "
+        "ChannelName: \"channelName\", "
         "ClusterName: \"clusterName\" }",
         string);
 }
@@ -450,7 +454,8 @@ TEST_F(TestTypes, CanControllerContainerToString)
 
     // Assert
     ASSERT_CHECKED_EQ(
-        "CAN Controller { Id: 12, QueueSize: 14, BitsPerSecond: 16, FlexibleDataRateBitsPerSecond: 18, Name: \"name\", ChannelName: "
+        "CAN Controller { Id: 12, QueueSize: 14, BitsPerSecond: 16, FlexibleDataRateBitsPerSecond: 18, Name: \"name\", "
+        "ChannelName: "
         "\"channelName\", ClusterName: \"clusterName\" }",
         string);
 }
@@ -503,7 +508,8 @@ TEST_F(TestTypes, EthControllerToString)
 
     // Assert
     ASSERT_CHECKED_EQ(
-        "Ethernet Controller { Id: 12, QueueSize: 14, BitsPerSecond: 16, MacAddress: [00:00:00:00:00:00], Name: \"name\", ChannelName: \"channelName\", "
+        "Ethernet Controller { Id: 12, QueueSize: 14, BitsPerSecond: 16, MacAddress: [00:00:00:00:00:00], Name: "
+        "\"name\", ChannelName: \"channelName\", "
         "ClusterName: \"clusterName\" }",
         string);
 }
@@ -524,7 +530,8 @@ TEST_F(TestTypes, EthControllerContainerToString)
 
     // Assert
     ASSERT_CHECKED_EQ(
-        "Ethernet Controller { Id: 12, QueueSize: 14, BitsPerSecond: 16, MacAddress: [00:00:00:00:00:00], Name: \"name\", ChannelName: "
+        "Ethernet Controller { Id: 12, QueueSize: 14, BitsPerSecond: 16, MacAddress: [00:00:00:00:00:00], Name: "
+        "\"name\", ChannelName: "
         "\"channelName\", ClusterName: \"clusterName\" }",
         string);
 }
@@ -575,7 +582,8 @@ TEST_F(TestTypes, LinControllerToString)
 
     // Assert
     ASSERT_CHECKED_EQ(
-        "LIN Controller { Id: 12, QueueSize: 14, BitsPerSecond: 16, Type: <Invalid LinControllerType>, Name: \"name\", ChannelName: \"channelName\", "
+        "LIN Controller { Id: 12, QueueSize: 14, BitsPerSecond: 16, Type: <Invalid LinControllerType>, Name: \"name\", "
+        "ChannelName: \"channelName\", "
         "ClusterName: \"clusterName\" }",
         string);
 }
@@ -596,7 +604,8 @@ TEST_F(TestTypes, LinControllerContainerToString)
 
     // Assert
     ASSERT_CHECKED_EQ(
-        "LIN Controller { Id: 12, QueueSize: 14, BitsPerSecond: 16, Type: <Invalid LinControllerType>, Name: \"name\", ChannelName: "
+        "LIN Controller { Id: 12, QueueSize: 14, BitsPerSecond: 16, Type: <Invalid LinControllerType>, Name: \"name\", "
+        "ChannelName: "
         "\"channelName\", ClusterName: \"clusterName\" }",
         string);
 }
@@ -763,7 +772,9 @@ TEST_F(TestTypes, CanMessageToString)
     std::string string = format_as(message);
 
     // Assert
-    ASSERT_CHECKED_EQ("CAN Message { Timestamp: 0.000000042, ControllerId: 5, Id: 10, Length: 2, Data: ab-cd, Flags:  }", string);
+    ASSERT_CHECKED_EQ(
+        "CAN Message { Timestamp: 0.000000042, ControllerId: 5, Id: 10, Length: 2, Data: ab-cd, Flags:  }",
+        string);
 }
 
 TEST_F(TestTypes, CanMessageContainerToString)
@@ -781,7 +792,9 @@ TEST_F(TestTypes, CanMessageContainerToString)
     std::string string = format_as(message);
 
     // Assert
-    ASSERT_CHECKED_EQ("CAN Message { Timestamp: 0.000000042, ControllerId: 5, Id: 10, Length: 2, Data: ab-cd, Flags:  }", string);
+    ASSERT_CHECKED_EQ(
+        "CAN Message { Timestamp: 0.000000042, ControllerId: 5, Id: 10, Length: 2, Data: ab-cd, Flags:  }",
+        string);
 }
 
 TEST_F(TestTypes, EthMessageToString)
@@ -799,7 +812,8 @@ TEST_F(TestTypes, EthMessageToString)
     std::string string = format_as(message);
 
     // Assert
-    ASSERT_CHECKED_EQ("Ethernet Message { Timestamp: 0.000000042, ControllerId: 5, Length: 2, Data: ab-cd, Flags:  }", string);
+    ASSERT_CHECKED_EQ("Ethernet Message { Timestamp: 0.000000042, ControllerId: 5, Length: 2, Data: ab-cd, Flags:  }",
+                      string);
 }
 
 TEST_F(TestTypes, EthMessageContainerToString)
@@ -816,7 +830,8 @@ TEST_F(TestTypes, EthMessageContainerToString)
     std::string string = format_as(message);
 
     // Assert
-    ASSERT_CHECKED_EQ("Ethernet Message { Timestamp: 0.000000042, ControllerId: 5, Length: 2, Data: ab-cd, Flags:  }", string);
+    ASSERT_CHECKED_EQ("Ethernet Message { Timestamp: 0.000000042, ControllerId: 5, Length: 2, Data: ab-cd, Flags:  }",
+                      string);
 }
 
 TEST_F(TestTypes, LinMessageToString)
@@ -835,7 +850,9 @@ TEST_F(TestTypes, LinMessageToString)
     std::string string = format_as(message);
 
     // Assert
-    ASSERT_CHECKED_EQ("LIN Message { Timestamp: 0.000000042, ControllerId: 5, Id: 10, Length: 2, Data: ab-cd, Flags:  }", string);
+    ASSERT_CHECKED_EQ(
+        "LIN Message { Timestamp: 0.000000042, ControllerId: 5, Id: 10, Length: 2, Data: ab-cd, Flags:  }",
+        string);
 }
 
 TEST_F(TestTypes, LinMessageContainerToString)
@@ -853,7 +870,9 @@ TEST_F(TestTypes, LinMessageContainerToString)
     std::string string = format_as(message);
 
     // Assert
-    ASSERT_CHECKED_EQ("LIN Message { Timestamp: 0.000000042, ControllerId: 5, Id: 10, Length: 2, Data: ab-cd, Flags:  }", string);
+    ASSERT_CHECKED_EQ(
+        "LIN Message { Timestamp: 0.000000042, ControllerId: 5, Id: 10, Length: 2, Data: ab-cd, Flags:  }",
+        string);
 }
 
 TEST_F(TestTypes, FrMessageToString)
@@ -872,7 +891,9 @@ TEST_F(TestTypes, FrMessageToString)
     std::string string = format_as(message);
 
     // Assert
-    ASSERT_CHECKED_EQ("FlexRay Message { Timestamp: 0.000000042, ControllerId: 5, Id: 10, Length: 2, Data: ab-cd, Flags:  }", string);
+    ASSERT_CHECKED_EQ(
+        "FlexRay Message { Timestamp: 0.000000042, ControllerId: 5, Id: 10, Length: 2, Data: ab-cd, Flags:  }",
+        string);
 }
 
 TEST_F(TestTypes, FrMessageContainerToString)
@@ -890,7 +911,9 @@ TEST_F(TestTypes, FrMessageContainerToString)
     std::string string = format_as(message);
 
     // Assert
-    ASSERT_CHECKED_EQ("FlexRay Message { Timestamp: 0.000000042, ControllerId: 5, Id: 10, Length: 2, Data: ab-cd, Flags:  }", string);
+    ASSERT_CHECKED_EQ(
+        "FlexRay Message { Timestamp: 0.000000042, ControllerId: 5, Id: 10, Length: 2, Data: ab-cd, Flags:  }",
+        string);
 }
 
 TEST_F(TestTypes, ResultOkToString)

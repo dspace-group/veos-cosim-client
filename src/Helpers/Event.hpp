@@ -21,7 +21,9 @@ class Event {
     [[nodiscard]] bool Wait(uint32_t timeoutInMilliseconds)
     {
         std::unique_lock lock(_mutex);
-        bool result = _conditionVariable.wait_for(lock, std::chrono::milliseconds(timeoutInMilliseconds), [this] { return _signaled; });
+        bool result = _conditionVariable.wait_for(lock, std::chrono::milliseconds(timeoutInMilliseconds), [this] {
+            return _signaled;
+        });
         _signaled = false;
         return result;
     }

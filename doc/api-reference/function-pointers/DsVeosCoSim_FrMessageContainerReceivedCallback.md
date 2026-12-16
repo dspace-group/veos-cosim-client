@@ -13,17 +13,23 @@
 
 Called when a new FlexRay message container is received from the VEOS CoSim server.
 
-The `DsVeosCoSim_FrMessageContainerReceivedCallback` callback can be registered with the [DsVeosCoSim_RunCallbackBasedCoSimulation](../functions/DsVeosCoSim_RunCallbackBasedCoSimulation.md) function or the [DsVeosCoSim_StartPollingBasedCoSimulation](../functions/DsVeosCoSim_StartPollingBasedCoSimulation.md) function.
+The `DsVeosCoSim_FrMessageContainerReceivedCallback` callback can be registered with the
+[DsVeosCoSim_RunCallbackBasedCoSimulation](../functions/DsVeosCoSim_RunCallbackBasedCoSimulation.md) function or the
+[DsVeosCoSim_StartPollingBasedCoSimulation](../functions/DsVeosCoSim_StartPollingBasedCoSimulation.md) function.
 
 > [!NOTE]
-> If the `DsVeosCoSim_FrMessageContainerReceivedCallback` callback is registered, you cannot collect FlexRay messages using the
+> If the `DsVeosCoSim_FrMessageContainerReceivedCallback` callback is registered,
+> you cannot collect FlexRay messages using the
 > [DsVeosCoSim_ReceiveFrMessage](../functions/DsVeosCoSim_ReceiveFrMessage.md) function or the
 > [DsVeosCoSim_ReceiveFrMessageContainer](../functions/DsVeosCoSim_ReceiveFrMessageContainer.md).
 
 > [!NOTE]
-> If both the `DsVeosCoSim_FrMessageContainerReceivedCallback` callback and the [DsVeosCoSim_FrMessageReceivedCallback](DsVeosCoSim_FrMessageReceivedCallback.md) callback are registered, only the `DsVeosCoSim_FrMessageContainerReceivedCallback` callback is called.
+> If both the `DsVeosCoSim_FrMessageContainerReceivedCallback` callback and the
+> [DsVeosCoSim_FrMessageReceivedCallback](DsVeosCoSim_FrMessageReceivedCallback.md) callback are registered, only the
+> `DsVeosCoSim_FrMessageContainerReceivedCallback` callback is called.
 
-However, if the callback is not registered, each received message is buffered. Currently, the buffer size is `512` messages.
+However, if the callback is not registered, each received message is buffered. Currently, the buffer size is `512`
+messages.
 If the buffer is full, new messages are discarded.
 
 ## Syntax
@@ -53,7 +59,8 @@ A pointer to the received FlexRay message container.
 
 > void* userData
 
-The user data passed to the co-simulation function via the [DsVeosCoSim_Callbacks](../structures/DsVeosCoSim_Callbacks.md) structure. Can be `NULL`.
+The user data passed to the co-simulation function via the
+[DsVeosCoSim_Callbacks](../structures/DsVeosCoSim_Callbacks.md) structure. Can be `NULL`.
 
 ## Return values
 

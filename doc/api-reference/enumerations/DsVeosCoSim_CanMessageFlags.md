@@ -35,7 +35,8 @@ For transmit and receive messages. Indicates that the CAN message is transmitted
 
 > DsVeosCoSim_CanMessageFlags_Error
 
-Only for receive messages. Indicates that the CAN message transmission failed due to an error from the VEOS CoSim server.
+Only for receive messages.
+Indicates that the CAN message transmission failed due to an error from the VEOS CoSim server.
 
 > DsVeosCoSim_CanMessageFlags_Drop
 

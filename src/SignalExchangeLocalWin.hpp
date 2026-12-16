@@ -98,8 +98,10 @@ class LocalSignalExchangePart final : public ISignalExchangePart {
 
         for (auto& [signalId, metaData] : metaDataLookup) {
             SignalState& signalState = signalStates[metaData.signalIndex];
-            auto activePart = reinterpret_cast<SharedDataPtr>(sharedMemory.GetData() + signalState.offsetOfActivePartInShm);
-            auto stagingPart = reinterpret_cast<SharedDataPtr>(sharedMemory.GetData() + signalState.offsetOfStagingPartInShm);
+            auto activePart =
+                reinterpret_cast<SharedDataPtr>(sharedMemory.GetData() + signalState.offsetOfActivePartInShm);
+            auto stagingPart =
+                reinterpret_cast<SharedDataPtr>(sharedMemory.GetData() + signalState.offsetOfStagingPartInShm);
             if (metaData.info.sizeKind == SizeKind::Fixed) {
                 activePart->currentLength = metaData.info.length;
                 stagingPart->currentLength = metaData.info.length;
@@ -162,7 +164,10 @@ class LocalSignalExchangePart final : public ISignalExchangePart {
             currentLengthChanged = activePart->currentLength != length;
         } else {
             if (length != metaData->info.length) {
-                LogError("Length of fixed sized IO signal '{}' must be {} but was {}.", metaData->info.name, metaData->info.length, length);
+                LogError("Length of fixed sized IO signal '{}' must be {} but was {}.",
+                         metaData->info.name,
+                         metaData->info.length,
+                         length);
                 return CreateError();
             }
         }
@@ -225,7 +230,8 @@ class LocalSignalExchangePart final : public ISignalExchangePart {
     // channel only publishes which signal ids changed since the last transfer.
     [[nodiscard]] Result Serialize(ChannelWriter& writer) override
     {
-        CheckResultWithMessage(_protocol.WriteSize(writer, _changedSignalsQueue.Size()), "Could not write count of changed signals.");
+        CheckResultWithMessage(_protocol.WriteSize(writer, _changedSignalsQueue.Size()),
+                               "Could not write count of changed signals.");
 
         SignalMetaDataPtr metaData{};
         while (_changedSignalsQueue.TryPopFront(metaData)) {
@@ -244,10 +250,13 @@ class LocalSignalExchangePart final : public ISignalExchangePart {
         return CreateOk();
     }
 
-    [[nodiscard]] Result Deserialize(ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) override
+    [[nodiscard]] Result Deserialize(ChannelReader& reader,
+                                     SimulationTime simulationTime,
+                                     const Callbacks& callbacks) override
     {
         size_t ioSignalChangedCount = 0;
-        CheckResultWithMessage(_protocol.ReadSize(reader, ioSignalChangedCount), "Could not read count of changed signals.");
+        CheckResultWithMessage(_protocol.ReadSize(reader, ioSignalChangedCount),
+                               "Could not read count of changed signals.");
 
         for (size_t i = 0; i < ioSignalChangedCount; i++) {
             IoSignalId signalId{};
@@ -266,7 +275,10 @@ class LocalSignalExchangePart final : public ISignalExchangePart {
             }
 
             if (callbacks.incomingSignalChangedCallback) {
-                callbacks.incomingSignalChangedCallback(simulationTime, metaData->info, activePart->currentLength, activePart->data);
+                callbacks.incomingSignalChangedCallback(simulationTime,
+                                                        metaData->info,
+                                                        activePart->currentLength,
+                                                        activePart->data);
             }
         }
 

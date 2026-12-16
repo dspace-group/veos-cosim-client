@@ -82,10 +82,11 @@ TEST(TestLocalSignalExchange, SharedMemoryLayoutFollowsSignalListOrder)
     std::unique_ptr<IProtocol> protocol;
     AssertOk(CreateProtocol(ProtocolVersionLatest, protocol));
     std::unique_ptr<SignalExchangeDetail::ISignalExchangePart> signalExchange;
-    AssertOk(SignalExchangeDetail::LocalSignalExchangePart::Create(*protocol,
-                                                                   {firstSignal.Convert(), secondSignal.Convert(), thirdSignal.Convert()},
-                                                                   name,
-                                                                   signalExchange));
+    AssertOk(SignalExchangeDetail::LocalSignalExchangePart::Create(
+        *protocol,
+        {firstSignal.Convert(), secondSignal.Convert(), thirdSignal.Convert()},
+        name,
+        signalExchange));
 
     uint32_t length{};
     const void* firstData{};
@@ -97,8 +98,10 @@ TEST(TestLocalSignalExchange, SharedMemoryLayoutFollowsSignalListOrder)
 
     // Each signal occupies two buffers, each containing a length and its payload.
     constexpr std::ptrdiff_t SignalStorageSize = 2 * (sizeof(uint32_t) + sizeof(uint32_t));
-    EXPECT_CHECKED_EQ(static_cast<const uint8_t*>(secondData) - static_cast<const uint8_t*>(firstData), SignalStorageSize);
-    EXPECT_CHECKED_EQ(static_cast<const uint8_t*>(thirdData) - static_cast<const uint8_t*>(secondData), SignalStorageSize);
+    EXPECT_CHECKED_EQ(static_cast<const uint8_t*>(secondData) - static_cast<const uint8_t*>(firstData),
+                      SignalStorageSize);
+    EXPECT_CHECKED_EQ(static_cast<const uint8_t*>(thirdData) - static_cast<const uint8_t*>(secondData),
+                      SignalStorageSize);
 }
 
 #endif
@@ -122,7 +125,8 @@ class TestSignalExchangeWithCoSimType : public TestWithParam<std::tuple<CoSimTyp
 
 INSTANTIATE_TEST_SUITE_P(Test,
                          TestSignalExchangeWithCoSimType,
-                         testing::Combine(testing::ValuesIn(CoSimTypes), testing::ValuesIn(SignalExchangeConnectionKinds)),
+                         testing::Combine(testing::ValuesIn(CoSimTypes),
+                                          testing::ValuesIn(SignalExchangeConnectionKinds)),
                          [](const testing::TestParamInfo<std::tuple<CoSimType, ConnectionKind>>& info) {
                              return fmt::format("{}_{}", std::get<0>(info.param), std::get<1>(info.param));
                          });
@@ -184,7 +188,9 @@ class TestSignalExchange : public TestWithParam<std::tuple<CoSimType, Connection
         AssertOk(readerSignalExchange.Deserialize(reader, GenerateSimulationTime(), {}));
     }
 
-    static void TransferWithEvents(SignalExchange& writerSignalExchange, SignalExchange& readerSignalExchange, std::deque<EventData> expectedCallbacks)
+    static void TransferWithEvents(SignalExchange& writerSignalExchange,
+                                   SignalExchange& readerSignalExchange,
+                                   std::deque<EventData> expectedCallbacks)
     {
         ChannelReader& reader = _receiverChannel->GetReader();
         ChannelWriter& writer = _senderChannel->GetWriter();
@@ -192,18 +198,19 @@ class TestSignalExchange : public TestWithParam<std::tuple<CoSimType, Connection
         SimulationTime simulationTime = GenerateSimulationTime();
 
         Callbacks callbacks{};
-        callbacks.incomingSignalChangedCallback = [&](SimulationTime simTime, const IoSignal& changedIoSignal, uint32_t length, const void* value) {
-            ASSERT_CHECKED_EQ(simTime, simulationTime);
-            ASSERT_FALSE(expectedCallbacks.empty());
-            auto [signal, data] = expectedCallbacks.front();
-            ASSERT_CHECKED_EQ(signal.id, changedIoSignal.id);
-            ASSERT_CHECKED_EQ(signal.length, length);
-            std::vector<uint8_t> receivedData;
-            receivedData.resize(length * GetDataTypeSize(changedIoSignal.dataType));
-            memcpy(receivedData.data(), value, receivedData.size());
-            ASSERT_THAT(receivedData, ContainerEq(data));
-            expectedCallbacks.pop_front();
-        };
+        callbacks.incomingSignalChangedCallback =
+            [&](SimulationTime simTime, const IoSignal& changedIoSignal, uint32_t length, const void* value) {
+                ASSERT_CHECKED_EQ(simTime, simulationTime);
+                ASSERT_FALSE(expectedCallbacks.empty());
+                auto [signal, data] = expectedCallbacks.front();
+                ASSERT_CHECKED_EQ(signal.id, changedIoSignal.id);
+                ASSERT_CHECKED_EQ(signal.length, length);
+                std::vector<uint8_t> receivedData;
+                receivedData.resize(length * GetDataTypeSize(changedIoSignal.dataType));
+                memcpy(receivedData.data(), value, receivedData.size());
+                ASSERT_THAT(receivedData, ContainerEq(data));
+                expectedCallbacks.pop_front();
+            };
 
         AssertOk(writerSignalExchange.Serialize(writer));
         AssertOk(writer.EndWrite());
@@ -219,9 +226,14 @@ std::unique_ptr<Channel> TestSignalExchange::_receiverChannel;
 
 INSTANTIATE_TEST_SUITE_P(,
                          TestSignalExchange,
-                         testing::Combine(testing::ValuesIn(CoSimTypes), testing::ValuesIn(SignalExchangeConnectionKinds), testing::ValuesIn(DataTypes)),
+                         testing::Combine(testing::ValuesIn(CoSimTypes),
+                                          testing::ValuesIn(SignalExchangeConnectionKinds),
+                                          testing::ValuesIn(DataTypes)),
                          [](const testing::TestParamInfo<std::tuple<CoSimType, ConnectionKind, DataType>>& info) {
-                             return fmt::format("{}_{}_{}", std::get<0>(info.param), std::get<1>(info.param), std::get<2>(info.param));
+                             return fmt::format("{}_{}_{}",
+                                                std::get<0>(info.param),
+                                                std::get<1>(info.param),
+                                                std::get<2>(info.param));
                          });
 
 TEST_P(TestSignalExchange, InitialDataOfFixedSizedSignal)
@@ -238,7 +250,13 @@ TEST_P(TestSignalExchange, InitialDataOfFixedSizedSignal)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> signalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, signalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  signalExchange));
 
     std::vector<uint8_t> initialValue = CreateZeroedIoData(signal);
 
@@ -268,7 +286,13 @@ TEST_P(TestSignalExchange, InitialDataOfVariableSizedSignal)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> signalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, signalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  signalExchange));
 
     uint32_t readLength{};
     std::vector<uint8_t> readValue = CreateZeroedIoData(signal);
@@ -295,7 +319,13 @@ TEST_P(TestSignalExchange, WriteFixedSizedDataAndRead)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> writerSignalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, writerSignalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  writerSignalExchange));
 
     std::unique_ptr<SignalExchange> readerSignalExchange;
     AssertOk(CreateSignalExchange(GetCounterPart(coSimType),
@@ -336,7 +366,13 @@ TEST_P(TestSignalExchange, WriteFixedSizedDataTwiceAndReadLatestValue)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> writerSignalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, writerSignalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  writerSignalExchange));
 
     std::unique_ptr<SignalExchange> readerSignalExchange;
     AssertOk(CreateSignalExchange(GetCounterPart(coSimType),
@@ -381,7 +417,13 @@ TEST_P(TestSignalExchange, WriteFixedSizedDataAndReceiveEvent)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> writerSignalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, writerSignalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  writerSignalExchange));
 
     std::unique_ptr<SignalExchange> readerSignalExchange;
     AssertOk(CreateSignalExchange(GetCounterPart(coSimType),
@@ -413,7 +455,13 @@ TEST_P(TestSignalExchange, WriteFixedSizedDataTwiceAndReceiveOneEvent)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> writerSignalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, writerSignalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  writerSignalExchange));
 
     std::unique_ptr<SignalExchange> readerSignalExchange;
     AssertOk(CreateSignalExchange(GetCounterPart(coSimType),
@@ -453,7 +501,13 @@ TEST_P(TestSignalExchange, NoNewEventIfFixedSizedDataDoesNotChangeWithSharedMemo
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> writerSignalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, writerSignalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  writerSignalExchange));
 
     std::unique_ptr<SignalExchange> readerSignalExchange;
     AssertOk(CreateSignalExchange(GetCounterPart(coSimType),
@@ -490,7 +544,13 @@ TEST_P(TestSignalExchange, WriteVariableSizedDataAndRead)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> writerSignalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, writerSignalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  writerSignalExchange));
 
     std::unique_ptr<SignalExchange> readerSignalExchange;
     AssertOk(CreateSignalExchange(GetCounterPart(coSimType),
@@ -531,7 +591,13 @@ TEST_P(TestSignalExchange, WriteVariableSizedDataTwiceAndReadLatestValue)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> writerSignalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, writerSignalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  writerSignalExchange));
 
     std::unique_ptr<SignalExchange> readerSignalExchange;
     AssertOk(CreateSignalExchange(GetCounterPart(coSimType),
@@ -576,7 +642,13 @@ TEST_P(TestSignalExchange, WriteVariableSizedDataAndReceiveEvent)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> writerSignalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, writerSignalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  writerSignalExchange));
 
     std::unique_ptr<SignalExchange> readerSignalExchange;
     AssertOk(CreateSignalExchange(GetCounterPart(coSimType),
@@ -609,7 +681,13 @@ TEST_P(TestSignalExchange, WriteVariableSizedDataTwiceAndReceiveOneEvent)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> writerSignalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, writerSignalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  writerSignalExchange));
 
     std::unique_ptr<SignalExchange> readerSignalExchange;
     AssertOk(CreateSignalExchange(GetCounterPart(coSimType),
@@ -648,7 +726,13 @@ TEST_P(TestSignalExchange, WriteVariableSizedDataWhereOnlyOneElementChangedAndRe
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> writerSignalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, writerSignalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  writerSignalExchange));
 
     std::unique_ptr<SignalExchange> readerSignalExchange;
     AssertOk(CreateSignalExchange(GetCounterPart(coSimType),
@@ -687,7 +771,13 @@ TEST_P(TestSignalExchange, WriteVariableSizedDataWithOnlyChangedLengthAndReceive
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> writerSignalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, writerSignalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  writerSignalExchange));
 
     std::unique_ptr<SignalExchange> readerSignalExchange;
     AssertOk(CreateSignalExchange(GetCounterPart(coSimType),
@@ -723,7 +813,13 @@ TEST_P(TestSignalExchange, NoNewEventIfVariableSizedDataDoesNotChangeWithSharedM
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> writerSignalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, writerSignalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  writerSignalExchange));
 
     std::unique_ptr<SignalExchange> readerSignalExchange;
     AssertOk(CreateSignalExchange(GetCounterPart(coSimType),
@@ -762,7 +858,13 @@ TEST_P(TestSignalExchange, WriteMultipleSignalsAndReceiveMultipleEvents)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> writerSignalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, writerSignalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  writerSignalExchange));
 
     std::unique_ptr<SignalExchange> readerSignalExchange;
     AssertOk(CreateSignalExchange(GetCounterPart(coSimType),
@@ -782,7 +884,9 @@ TEST_P(TestSignalExchange, WriteMultipleSignalsAndReceiveMultipleEvents)
     AssertOk(writerSignalExchange->Write(signal2.id, signal2.length, value2.data()));
     AssertOk(writerSignalExchange->Write(signal3.id, signal3.length, value3.data()));
 
-    TransferWithEvents(*writerSignalExchange, *readerSignalExchange, {{signal1, value1}, {signal2, value2}, {signal3, value3}});
+    TransferWithEvents(*writerSignalExchange,
+                       *readerSignalExchange,
+                       {{signal1, value1}, {signal2, value2}, {signal3, value3}});
 }
 
 TEST_P(TestSignalExchange, WriteToInvalidSignalIdShouldFail)
@@ -799,7 +903,13 @@ TEST_P(TestSignalExchange, WriteToInvalidSignalIdShouldFail)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> signalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, signalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  signalExchange));
 
     std::vector<uint8_t> writeValue = GenerateIoData(signal);
     IoSignalId invalidId{99999};  // Non-existent ID
@@ -825,7 +935,13 @@ TEST_P(TestSignalExchange, ReadFromInvalidSignalIdShouldFail)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> signalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, signalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  signalExchange));
 
     uint32_t readLength{};
     std::vector<uint8_t> readValue = CreateZeroedIoData(signal);
@@ -852,7 +968,13 @@ TEST_P(TestSignalExchange, WriteToIncomingSignalShouldFail)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> signalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, signalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  signalExchange));
 
     std::vector<uint8_t> writeValue = GenerateIoData(signal);
 
@@ -877,7 +999,13 @@ TEST_P(TestSignalExchange, ReadFromOutgoingSignalShouldFail)
     SwitchSignals(incomingSignals, outgoingSignals, coSimType);
 
     std::unique_ptr<SignalExchange> signalExchange;
-    AssertOk(CreateSignalExchange(coSimType, connectionKind, name, incomingSignals, outgoingSignals, *_protocol, signalExchange));
+    AssertOk(CreateSignalExchange(coSimType,
+                                  connectionKind,
+                                  name,
+                                  incomingSignals,
+                                  outgoingSignals,
+                                  *_protocol,
+                                  signalExchange));
 
     uint32_t readLength{};
     std::vector<uint8_t> readValue = CreateZeroedIoData(signal);

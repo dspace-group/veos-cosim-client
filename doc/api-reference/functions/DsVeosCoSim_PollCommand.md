@@ -12,9 +12,11 @@
 
 Polls the simulator for a command.
 
-`DsVeosCoSim_PollCommand` is only available if a polling based co-simulation was started with [DsVeosCoSim_StartPollingBasedCoSimulation](DsVeosCoSim_StartPollingBasedCoSimulation.md).
+`DsVeosCoSim_PollCommand` is only available if a polling based co-simulation was started with
+[DsVeosCoSim_StartPollingBasedCoSimulation](DsVeosCoSim_StartPollingBasedCoSimulation.md).
 
-After `DsVeosCoSim_PollCommand` returns with a new command, the command must be finished with [DsVeosCoSim_FinishCommand](DsVeosCoSim_FinishCommand.md).
+After `DsVeosCoSim_PollCommand` returns with a new command, the command must be finished with
+[DsVeosCoSim_FinishCommand](DsVeosCoSim_FinishCommand.md).
 
 ## Syntax
 

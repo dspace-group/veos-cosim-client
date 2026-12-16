@@ -59,7 +59,9 @@ class LockedSignalExchangePart final : public ISignalExchangePart {
         return _proxiedPart->Serialize(writer);
     }
 
-    [[nodiscard]] Result Deserialize(ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) override
+    [[nodiscard]] Result Deserialize(ChannelReader& reader,
+                                     SimulationTime simulationTime,
+                                     const Callbacks& callbacks) override
     {
         std::scoped_lock lock(_mutex);
         return _proxiedPart->Deserialize(reader, simulationTime, callbacks);

@@ -133,9 +133,22 @@ class TestCoSimClient : public testing::TestWithParam<ConnectionKind> {
         return AcceptAndSendConnectOk(channel, protocol, ProtocolVersion1, SimulationTime{}, SimulationState::Stopped);
     }
 
-    [[nodiscard]] static Result AcceptAndSendConnectOk(Channel& channel, IProtocol& protocol, SimulationTime stepSize, SimulationState simulationState)
+    [[nodiscard]] static Result AcceptAndSendConnectOk(Channel& channel,
+                                                       IProtocol& protocol,
+                                                       SimulationTime stepSize,
+                                                       SimulationState simulationState)
     {
-        return AcceptAndSendConnectOk(channel, protocol, ProtocolVersion1, stepSize, simulationState, {}, {}, {}, {}, {}, {});
+        return AcceptAndSendConnectOk(channel,
+                                      protocol,
+                                      ProtocolVersion1,
+                                      stepSize,
+                                      simulationState,
+                                      {},
+                                      {},
+                                      {},
+                                      {},
+                                      {},
+                                      {});
     }
 
     [[nodiscard]] static Result AcceptAndSendConnectOk(Channel& channel,
@@ -204,7 +217,8 @@ class TestCoSimClient : public testing::TestWithParam<ConnectionKind> {
 
     [[nodiscard]] Result WaitForAccept(std::unique_ptr<Channel>& channel) const
     {
-        const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(DefaultTimeoutInMilliseconds);
+        const auto deadline =
+            std::chrono::steady_clock::now() + std::chrono::milliseconds(DefaultTimeoutInMilliseconds);
 
         while (std::chrono::steady_clock::now() < deadline) {
             Result result = _server->TryAccept(channel);
@@ -226,11 +240,13 @@ class TestCoSimClient : public testing::TestWithParam<ConnectionKind> {
 INSTANTIATE_TEST_SUITE_P(,
                          TestCoSimClient,
                          testing::Values(ConnectionKind::Local, ConnectionKind::Remote),
-                         [](const testing::TestParamInfo<ConnectionKind>& info) { return fmt::format("{}", info.param); });
+                         [](const testing::TestParamInfo<ConnectionKind>& info) {
+                             return fmt::format("{}", info.param);
+                         });
 
 // --- Connect ---
 
-TEST(TestCoSimServer, ConnectionFilterBypassesLocalAndLoopback)
+TEST(TestCoSimServer, ConnectionFilterChecksLoopbackButNotLocalIpc)
 {
     for (const std::string ipAddress : {"", "127.0.0.1", "::1"}) {
         if (ipAddress == "::1" && !IsIpv6SocketSupported()) {
@@ -243,9 +259,10 @@ TEST(TestCoSimServer, ConnectionFilterBypassesLocalAndLoopback)
         if (!ipAddress.empty()) {
             config.listenAddresses = {ipAddress};
         }
-        config.isRemoteClientValid = [](const std::string&) {
-            ADD_FAILURE() << "Local and loopback connections must bypass the callback.";
-            return false;
+        std::vector<std::string> checkedAddresses;
+        config.isRemoteClientValid = [&](const std::string& peerAddress) {
+            checkedAddresses.push_back(peerAddress);
+            return true;
         };
 
         CoSimServer server;
@@ -268,6 +285,8 @@ TEST(TestCoSimServer, ConnectionFilterBypassesLocalAndLoopback)
         FrameKind frameKind{};
         AssertOk(protocol->ReceiveHeader(channel->GetReader(), frameKind));
         ASSERT_CHECKED_EQ(frameKind, FrameKind::ConnectOk);
+        EXPECT_EQ(checkedAddresses,
+                  ipAddress.empty() ? std::vector<std::string>{} : std::vector<std::string>{ipAddress});
     }
 }
 
@@ -350,7 +369,8 @@ TEST_P(TestCoSimClient, Connect)
 {
     // Arrange
     CustomSetUp(GetParam());
-    auto serverTask = RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
+    auto serverTask =
+        RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
 
     // Act
     Result result = _client->Connect(MakeConfig(GetParam()));
@@ -395,7 +415,8 @@ TEST_P(TestCoSimClient, ConnectFallsBackToRemoteWhenLocalSocketsAreUnavailable)
             }
 
             CustomSetUp(ConnectionKind::Remote);
-            auto serverTask = RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
+            auto serverTask = RunServer(
+                [](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
             if (!IsOk(_client->Connect(MakeConfig(ConnectionKind::Remote))) || !IsOk(serverTask.get())) {
                 _exit(4);
             }
@@ -404,11 +425,12 @@ TEST_P(TestCoSimClient, ConnectFallsBackToRemoteWhenLocalSocketsAreUnavailable)
 
             // The channel of the previous remote connection must not be reused as local channel
             std::atomic<bool> triedRemoteFallback{};
-            Logger::Instance().SetLogCallback([&triedRemoteFallback]([[maybe_unused]] Severity severity, const std::string& message) {
-                if (message.find("Obtaining TCP port") != std::string::npos) {
-                    triedRemoteFallback = true;
-                }
-            });
+            Logger::Instance().SetLogCallback(
+                [&triedRemoteFallback]([[maybe_unused]] Severity severity, const std::string& message) {
+                    if (message.find("Obtaining TCP port") != std::string::npos) {
+                        triedRemoteFallback = true;
+                    }
+                });
             [[maybe_unused]] Result result = _client->Connect(localConfig);
             _exit(triedRemoteFallback ? 0 : 5);
         },
@@ -421,7 +443,8 @@ TEST_P(TestCoSimClient, ConnectAlreadyConnectedShouldReturnOk)
 {
     // Arrange
     CustomSetUp(GetParam());
-    auto serverTask = RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
+    auto serverTask =
+        RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
     AssertOk(_client->Connect(MakeConfig(GetParam())));
     AssertOk(serverTask.get());
 
@@ -436,7 +459,9 @@ TEST_P(TestCoSimClient, ConnectServerSendsErrorShouldFail)
 {
     // Arrange
     CustomSetUp(GetParam());
-    auto serverTask = RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendError(channel, protocol, "Connection rejected."); });
+    auto serverTask = RunServer([](Channel& channel, IProtocol& protocol) {
+        return AcceptAndSendError(channel, protocol, "Connection rejected.");
+    });
 
     // Act
     Result result = _client->Connect(MakeConfig(GetParam()));
@@ -453,7 +478,8 @@ TEST_F(TestCoSimClient, ConnectToNonExistentServerShouldFail)
     // Server accepts TCP connection but drops it without protocol response.
     // This avoids the 1s TCP connect timeout of a truly dead port.
     CustomSetUp(ConnectionKind::Remote);
-    auto serverTask = RunServer([]([[maybe_unused]] Channel& channel, [[maybe_unused]] IProtocol& protocol) { return CreateOk(); });
+    auto serverTask =
+        RunServer([]([[maybe_unused]] Channel& channel, [[maybe_unused]] IProtocol& protocol) { return CreateOk(); });
 
     // Act
     Result result = _client->Connect(MakeConfig(ConnectionKind::Remote));
@@ -469,7 +495,8 @@ TEST_P(TestCoSimClient, DisconnectAfterConnect)
 {
     // Arrange
     CustomSetUp(GetParam());
-    auto serverTask = RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
+    auto serverTask =
+        RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
     AssertOk(_client->Connect(MakeConfig(GetParam())));
     AssertOk(serverTask.get());
 
@@ -496,7 +523,8 @@ TEST_P(TestCoSimClient, DoubleDisconnectShouldNotCrash)
 {
     // Arrange
     CustomSetUp(GetParam());
-    auto serverTask = RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
+    auto serverTask =
+        RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
     AssertOk(_client->Connect(MakeConfig(GetParam())));
     AssertOk(serverTask.get());
     _client->Disconnect();
@@ -527,7 +555,8 @@ TEST_F(TestCoSimClient, GetConnectionStateAfterFailedConnectShouldBeDisconnected
     // Arrange
     // Server accepts TCP connection but drops it without protocol response.
     CustomSetUp(ConnectionKind::Remote);
-    auto serverTask = RunServer([]([[maybe_unused]] Channel& channel, [[maybe_unused]] IProtocol& protocol) { return CreateOk(); });
+    auto serverTask =
+        RunServer([]([[maybe_unused]] Channel& channel, [[maybe_unused]] IProtocol& protocol) { return CreateOk(); });
     AssertNotConnected(_client->Connect(MakeConfig(ConnectionKind::Remote)));
     serverTask.wait();
 
@@ -546,7 +575,8 @@ TEST_P(TestCoSimClient, ReconnectAfterDisconnect)
     CustomSetUp(GetParam());
 
     // First connection
-    auto serverTask1 = RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
+    auto serverTask1 =
+        RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
     AssertOk(_client->Connect(MakeConfig(GetParam())));
     AssertOk(serverTask1.get());
     _client->Disconnect();
@@ -560,7 +590,8 @@ TEST_P(TestCoSimClient, ReconnectAfterDisconnect)
         _serverPort = _server->GetLocalPort();
     }
 
-    auto serverTask2 = RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
+    auto serverTask2 =
+        RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
 
     // Act
     Result result = _client->Connect(MakeConfig(GetParam()));
@@ -625,7 +656,8 @@ TEST_P(TestCoSimClient, GetCurrentSimulationTimeAfterConnect)
 {
     // Arrange
     CustomSetUp(GetParam());
-    auto serverTask = RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
+    auto serverTask =
+        RunServer([](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol); });
     AssertOk(_client->Connect(MakeConfig(GetParam())));
     AssertOk(serverTask.get());
 
@@ -658,8 +690,9 @@ TEST_P(TestCoSimClient, GetSimulationState)
     // Arrange
     CustomSetUp(GetParam());
     SimulationState expectedState = SimulationState::Running;
-    auto serverTask = RunServer(
-        [expectedState](Channel& channel, IProtocol& protocol) { return AcceptAndSendConnectOk(channel, protocol, SimulationTime{}, expectedState); });
+    auto serverTask = RunServer([expectedState](Channel& channel, IProtocol& protocol) {
+        return AcceptAndSendConnectOk(channel, protocol, SimulationTime{}, expectedState);
+    });
     AssertOk(_client->Connect(MakeConfig(GetParam())));
     AssertOk(serverTask.get());
 
@@ -711,7 +744,8 @@ TEST_P(TestCoSimClient, RunCallbackBasedCoSimulationReceivesStartAndTerminate)
         CheckResult(_serverProtocol->ReadOk(_serverChannel->GetReader()));
 
         // Send Terminate — client will disconnect in the callback, so no Ok response expected.
-        CheckResult(_serverProtocol->SendTerminate(_serverChannel->GetWriter(), terminateTime, TerminateReason::Finished));
+        CheckResult(
+            _serverProtocol->SendTerminate(_serverChannel->GetWriter(), terminateTime, TerminateReason::Finished));
         return CreateOk();
     });
 
@@ -775,7 +809,8 @@ TEST_P(TestCoSimClient, StartPollingBasedCoSimulationAfterCallbackModeShouldSucc
 
     auto serverTask = std::async(std::launch::async, [&]() -> Result {
         // Client will disconnect in the callback, so no Ok response expected.
-        CheckResult(_serverProtocol->SendTerminate(_serverChannel->GetWriter(), SimulationTime{}, TerminateReason::Finished));
+        CheckResult(
+            _serverProtocol->SendTerminate(_serverChannel->GetWriter(), SimulationTime{}, TerminateReason::Finished));
         return CreateOk();
     });
     AssertNotConnected(_client->RunCallbackBasedCoSimulation(callbacks));
@@ -898,8 +933,9 @@ TEST_P(TestCoSimClient, PollCommandReceivesTerminateFinished)
     AssertOk(_client->StartPollingBasedCoSimulation({}));
 
     const SimulationTime expectedTime(std::chrono::nanoseconds(7000));
-    auto serverTask =
-        std::async(std::launch::async, [&] { return _serverProtocol->SendTerminate(_serverChannel->GetWriter(), expectedTime, TerminateReason::Finished); });
+    auto serverTask = std::async(std::launch::async, [&] {
+        return _serverProtocol->SendTerminate(_serverChannel->GetWriter(), expectedTime, TerminateReason::Finished);
+    });
 
     SimulationTime simulationTime{};
     Command command{};
@@ -994,7 +1030,8 @@ TEST_P(TestCoSimClient, PollCommandSkipsPingAndReturnsNextCommand)
 
     auto serverTask = std::async(std::launch::async, [&]() -> Result {
         // Send Ping first
-        CheckResult(_serverProtocol->SendPing(_serverChannel->GetWriter(), SimulationTime(std::chrono::nanoseconds(100))));
+        CheckResult(
+            _serverProtocol->SendPing(_serverChannel->GetWriter(), SimulationTime(std::chrono::nanoseconds(100))));
         // Read PingOk
         FrameKind frameKind{};
         CheckResult(_serverProtocol->ReceiveHeader(_serverChannel->GetReader(), frameKind));
@@ -1140,7 +1177,8 @@ TEST_P(TestCoSimClient, PollCommandTimesOutDespitePeriodicPings)
 
     // Act
     Result result = _client->PollCommand(simulationTime, command, timeoutInMilliseconds);
-    const auto elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start);
+    const auto elapsed =
+        std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - start);
 
     // Assert
     AssertTimeout(result);
@@ -1262,7 +1300,9 @@ TEST_P(TestCoSimClient, SetNextSimulationTimeIsSentOnlyInNextStepOk)
     AssertOk(_client->SetNextSimulationTime(expectedNextTime));
 
     SimulationTime receivedNextTime{};
-    auto serverTask = std::async(std::launch::async, [this, &receivedNextTime] { return _coSimServer->Step(SimulationTime{}, receivedNextTime); });
+    auto serverTask = std::async(std::launch::async, [this, &receivedNextTime] {
+        return _coSimServer->Step(SimulationTime{}, receivedNextTime);
+    });
 
     SimulationTime simulationTime{};
     Command command{};
@@ -1273,8 +1313,9 @@ TEST_P(TestCoSimClient, SetNextSimulationTimeIsSentOnlyInNextStepOk)
     AssertOk(serverTask.get());
     ASSERT_CHECKED_EQ(expectedNextTime, receivedNextTime);
 
-    auto nextServerTask =
-        std::async(std::launch::async, [this, expectedNextTime, &receivedNextTime] { return _coSimServer->Step(expectedNextTime, receivedNextTime); });
+    auto nextServerTask = std::async(std::launch::async, [this, expectedNextTime, &receivedNextTime] {
+        return _coSimServer->Step(expectedNextTime, receivedNextTime);
+    });
     AssertOk(_client->PollCommand(simulationTime, command, 5000));
     AssertOk(_client->FinishCommand());
     AssertOk(nextServerTask.get());
@@ -2082,7 +2123,8 @@ TEST_F(TestCoSimClient, TransmitCanMessage)
     CanMessageContainer receivedMsg{};
     CoSimServerConfig config{};
     config.canControllers = controllers;
-    config.canMessageContainerReceivedCallback = [&](SimulationTime, const CanController&, const CanMessageContainer& msg) { receivedMsg = msg; };
+    config.canMessageContainerReceivedCallback =
+        [&](SimulationTime, const CanController&, const CanMessageContainer& msg) { receivedMsg = msg; };
     ConnectAndStartPolling(ConnectionKind::Remote, config);
 
     CanMessageContainer sentMsg{};
@@ -2150,7 +2192,8 @@ TEST_F(TestCoSimClient, TransmitEthMessage)
     EthMessageContainer receivedMsg{};
     CoSimServerConfig config{};
     config.ethControllers = controllers;
-    config.ethMessageContainerReceivedCallback = [&](SimulationTime, const EthController&, const EthMessageContainer& msg) { receivedMsg = msg; };
+    config.ethMessageContainerReceivedCallback =
+        [&](SimulationTime, const EthController&, const EthMessageContainer& msg) { receivedMsg = msg; };
     ConnectAndStartPolling(ConnectionKind::Remote, config);
 
     EthMessageContainer sentMsg{};
@@ -2218,7 +2261,8 @@ TEST_F(TestCoSimClient, TransmitLinMessage)
     LinMessageContainer receivedMsg{};
     CoSimServerConfig config{};
     config.linControllers = controllers;
-    config.linMessageContainerReceivedCallback = [&](SimulationTime, const LinController&, const LinMessageContainer& msg) { receivedMsg = msg; };
+    config.linMessageContainerReceivedCallback =
+        [&](SimulationTime, const LinController&, const LinMessageContainer& msg) { receivedMsg = msg; };
     ConnectAndStartPolling(ConnectionKind::Remote, config);
 
     LinMessageContainer sentMsg{};
@@ -2286,7 +2330,8 @@ TEST_F(TestCoSimClient, TransmitFrMessage)
     FrMessageContainer receivedMsg{};
     CoSimServerConfig config{};
     config.frControllers = controllers;
-    config.frMessageContainerReceivedCallback = [&](SimulationTime, const FrController&, const FrMessageContainer& msg) { receivedMsg = msg; };
+    config.frMessageContainerReceivedCallback =
+        [&](SimulationTime, const FrController&, const FrMessageContainer& msg) { receivedMsg = msg; };
     ConnectAndStartPolling(ConnectionKind::Remote, config);
 
     FrMessageContainer sentMsg{};
