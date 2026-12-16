@@ -27,7 +27,8 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_WriteCanMessageToMessageContaine
 
 The CAN message to convert.
 
-> [DsVeosCoSim_CanMessageContainer](../structures/DsVeosCoSim_CanMessageContainer.md)* messageContainer
+> [DsVeosCoSim_CanMessageContainer](../structures/DsVeosCoSim_CanMessageContainer.md)*
+> messageContainer
 
 The converted CAN message container as an out parameter.
 

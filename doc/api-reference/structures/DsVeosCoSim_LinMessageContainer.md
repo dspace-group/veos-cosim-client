@@ -30,8 +30,8 @@ typedef struct DsVeosCoSim_LinMessageContainer {
 
 > [DsVeosCoSim_SimulationTime](../simple-types/DsVeosCoSim_SimulationTime.md) timestamp
 
-Contains the virtual simulation time at which the LIN message container was received. This member is only meaningful
-for received message containers.
+Contains the virtual simulation time at which the LIN message container was received.
+This member is only meaningful for received message containers.
 
 > [DsVeosCoSim_BusControllerId](../simple-types/DsVeosCoSim_BusControllerId.md) controllerId
 
@@ -53,7 +53,8 @@ The flags of the LIN message.
 
 The length of the LIN message payload in bytes.
 
-> uint8_t data[[DSVEOSCOSIM_LIN_MESSAGE_MAX_LENGTH](../macros/DSVEOSCOSIM_LIN_MESSAGE_MAX_LENGTH.md)]
+> uint8_t
+> data[[DSVEOSCOSIM_LIN_MESSAGE_MAX_LENGTH](../macros/DSVEOSCOSIM_LIN_MESSAGE_MAX_LENGTH.md)]
 
 The LIN message payload.
 

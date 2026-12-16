@@ -35,7 +35,8 @@ enum {
 
 > DsVeosCoSim_FrMessageFlags_Loopback
 
-For transmit and receive messages. Indicates that the FlexRay message is transmitted back to the sender as well.
+For transmit and receive messages.
+Indicates that the FlexRay message is transmitted back to the sender as well.
 
 > DsVeosCoSim_FrMessageFlags_Error
 
@@ -44,7 +45,8 @@ Indicates that the FlexRay message transmission failed due to an error from the 
 
 > DsVeosCoSim_FrMessageFlags_Drop
 
-Only for receive messages. Indicates that the FlexRay message was dropped due to a full buffer at the VEOS CoSim server.
+Only for receive messages.
+Indicates that the FlexRay message was dropped due to a full buffer at the VEOS CoSim server.
 
 > DsVeosCoSim_FrMessageFlags_Startup
 
@@ -64,8 +66,8 @@ For transmit and receive messages. FlexRay message uses the payload preamble.
 
 > DsVeosCoSim_FrMessageFlags_TransferOnce
 
-Only for transmit messages.
-FlexRay message will only be transmitted in one cycle, otherwise message will be retransmitted in every upcoming cycle.
+Only for transmit messages. FlexRay message will only be transmitted in one cycle,
+otherwise message will be retransmitted in every upcoming cycle.
 
 > DsVeosCoSim_FrMessageFlags_ChannelA
 

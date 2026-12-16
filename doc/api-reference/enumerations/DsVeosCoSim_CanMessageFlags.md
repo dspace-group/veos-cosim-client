@@ -31,7 +31,8 @@ enum {
 
 > DsVeosCoSim_CanMessageFlags_Loopback
 
-For transmit and receive messages. Indicates that the CAN message is transmitted back to the sender as well.
+For transmit and receive messages.
+Indicates that the CAN message is transmitted back to the sender as well.
 
 > DsVeosCoSim_CanMessageFlags_Error
 
@@ -40,7 +41,8 @@ Indicates that the CAN message transmission failed due to an error from the VEOS
 
 > DsVeosCoSim_CanMessageFlags_Drop
 
-Only for receive messages. Indicates that the CAN message was dropped due to a full buffer at the VEOS CoSim server.
+Only for receive messages.
+Indicates that the CAN message was dropped due to a full buffer at theVEOS CoSim server.
 
 > DsVeosCoSim_CanMessageFlags_ExtendedId
 

@@ -26,8 +26,9 @@
 
 This example demonstrates how to use data callbacks to get information on received CAN bus messages.
 
-In addition to modifying the basic example client, you have to modify the `DsVeosCoSim.osa` by adding a V-ECU with
-a CAN controller so that there are CAN bus messages for the CoSim server to receive.
+In addition to modifying the basic example client, you have to modify the `DsVeosCoSim.osa` by
+adding a V-ECU with a CAN controller so that there are CAN bus messages for the CoSim server to
+receive.
 
 ## 2 Preconditions
 
@@ -87,27 +88,32 @@ std::string DataToString(const uint8_t* data, uint32_t dataLength, char separato
 
 void OnEndStep(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
     // Disable output for each step to make the output more readable
-    // std::cout << "Step callback received at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    // std::cout << "Step callback received at "
+    //           << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation starts
 void OnStarted(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation started at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation started at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation stops
 void OnStopped(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation stopped at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation stopped at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation pauses
 void OnPaused(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation paused at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation paused at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation continues
 void OnContinued(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation continued at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation continued at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // BEGIN ADDITION
@@ -118,7 +124,8 @@ void OnCanMessage(DsVeosCoSim_SimulationTime simulationTime,
                   void* userData) {
     std::cout << "Received CAN message with ID " << message->id << " with data "
               << DataToString(message->data, message->length, '-') << " from CAN controller "
-              << canController->name << " at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+              << canController->name << " at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 // END ADDITION
 
@@ -138,7 +145,8 @@ int main() {
     }
 
     // Get CAN controllers
-    if (DsVeosCoSim_GetCanControllers(handle, &canControllersCount, &canControllers) != DsVeosCoSim_Result_Ok) {
+    if (DsVeosCoSim_GetCanControllers(handle, &canControllersCount, &canControllers)
+        != DsVeosCoSim_Result_Ok) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
         return 1;
@@ -149,7 +157,8 @@ int main() {
     }
 
     // Get outgoing signals
-    if (DsVeosCoSim_GetOutgoingSignals(handle, &outgoingSignalsCount, &outgoingSignals) != DsVeosCoSim_Result_Ok) {
+    if (DsVeosCoSim_GetOutgoingSignals(handle, &outgoingSignalsCount, &outgoingSignals)
+        != DsVeosCoSim_Result_Ok) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
         return 1;
@@ -169,7 +178,8 @@ int main() {
     callbacks.canMessageReceivedCallback = OnCanMessage;
     // END ADDITION
     callbacks.userData = handle;  // Pass the handle to every callback
-    if (DsVeosCoSim_RunCallbackBasedCoSimulation(handle, callbacks) != DsVeosCoSim_Result_Disconnected) {
+    if (DsVeosCoSim_RunCallbackBasedCoSimulation(handle, callbacks)
+        != DsVeosCoSim_Result_Disconnected) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
     }
@@ -191,9 +201,11 @@ cmake --build ./build
 
 #### 3.3.1 Copy V-ECU
 
-Open the VEOS Player on Windows and copy the VEOS demos to your Documents folder via **File** - **Copy Demo Files**.
+Open the VEOS Player on Windows and copy the VEOS demos to your Documents folder via **File** -
+**Copy Demo Files**.
 
-Copy the file `Controller.vecu` from `<My Documents>\dSPACE\VEOS\<VEOS Version>\2Ecu_CanBusSimulation` to the directory
+Copy the file `Controller.vecu` from
+`<My Documents>\dSPACE\VEOS\<VEOS Version>\2Ecu_CanBusSimulation` to the directory
 `DsVeosCoSimDemo`.
 
 #### 3.3.2 Build V-ECU
@@ -222,8 +234,9 @@ veos-model connect ./DsVeosCoSimWithController.osa --autoconnect-communication-c
 
 ## 4 What it does
 
-Each time the CoSim server receives a CAN bus message, the `OnCanMessage` callback function prints the message ID,
-the name of the CAN controller from which the message was received, and the corresponding simulation time.
+Each time the CoSim server receives a CAN bus message, the `OnCanMessage` callback function prints
+the message ID, the name of the CAN controller from which the message was received,
+and the corresponding simulation time.
 
 ## 5 Running the Co-Simulation
 

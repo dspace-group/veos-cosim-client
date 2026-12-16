@@ -19,8 +19,8 @@ namespace DsVeosCoSim {
 
 struct CoSimServerConfig {
     uint16_t port{};
-    // Numeric IPv4/IPv6 addresses to listen on via TCP (e.g. "127.0.0.1", "::1", "0.0.0.0", "::" or "192.168.0.10").
-    // An empty list disables TCP, so only local access is possible.
+    // Numeric IPv4/IPv6 addresses to listen on via TCP (e.g. "127.0.0.1", "::1", "0.0.0.0", "::" or
+    // "192.168.0.10"). An empty list disables TCP, so only local access is possible.
     std::vector<std::string> listenAddresses;
     std::string serverName;
     bool isClientOptional{};
@@ -43,9 +43,11 @@ struct CoSimServerConfig {
     std::vector<EthControllerContainer> ethControllers;
     std::vector<LinControllerContainer> linControllers;
     std::vector<FrControllerContainer> frControllers;
-    // Optional. Return false to reject a TCP peer before the server or its port mapper uses the connection.
-    // The callback receives the numeric peer IP address without a port, including for loopback.
-    // Local IPC does not use this check.
+    // Optional. Return false to reject a TCP peer before the server or its port mapper uses the
+    // connection. The callback receives the numeric peer IP address without a port, including for
+    // loopback. Local IPC does not use this check. Calls for one server do not overlap, but the
+    // port mapper calls from its own thread. Do not wait for another connection to either listener
+    // from this callback.
     TcpConnectionCheck isRemoteClientValid;
 };
 
@@ -72,7 +74,10 @@ class CoSimServer final {
 
     [[nodiscard]] Result Write(IoSignalId signalId, uint32_t length, const void* value) const;
 
-    [[nodiscard]] Result Read(IoSignalId signalId, uint32_t& length, const void** value, bool& valueRead) const;
+    [[nodiscard]] Result Read(IoSignalId signalId,
+                              uint32_t& length,
+                              const void** value,
+                              bool& valueRead) const;
 
     [[nodiscard]] Result Transmit(const CanMessage& message) const;
     [[nodiscard]] Result Transmit(const EthMessage& message) const;

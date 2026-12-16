@@ -34,7 +34,8 @@
 #define DSVEOSCOSIM_DECL DSVEOSCOSIM_EXTERN DSVEOSCOSIM_API
 
 /**
- * \brief Defines the conversion factor between DsVeosCoSim_SimulationTime and seconds in data type double.
+ * \brief Defines the conversion factor between DsVeosCoSim_SimulationTime and seconds in data type
+ * double.
  */
 #define DSVEOSCOSIM_SIMULATION_TIME_RESOLUTION_PER_SECOND 1e9
 
@@ -130,7 +131,8 @@ typedef enum DsVeosCoSim_Result {
     DsVeosCoSim_Result_InvalidArgument,
 
     /**
-     * \brief Will be returned if the API function detected a connection lost to the dSPACE VEOS CoSim server.
+     * \brief Will be returned if the API function detected a connection lost to the dSPACE VEOS
+     * CoSim server.
      */
     DsVeosCoSim_Result_Disconnected,
 
@@ -451,7 +453,8 @@ enum {
     DsVeosCoSim_EthMessageFlags_Loopback = 1,
 
     /**
-     * \brief Ethernet message could not be transmitted due to an error at the dSPACE VEOS CoSim server.
+     * \brief Ethernet message could not be transmitted due to an error at the dSPACE VEOS CoSim
+     * server.
      *        For received messages only.
      */
     DsVeosCoSim_EthMessageFlags_Error = 2,
@@ -567,7 +570,8 @@ enum {
     DsVeosCoSim_FrMessageFlags_Loopback = 1,
 
     /**
-     * \brief FlexRay message could not be transmitted due to an error at the dSPACE VEOS CoSim server.
+     * \brief FlexRay message could not be transmitted due to an error at the dSPACE VEOS CoSim
+     * server.
      *        For received messages only.
      */
     DsVeosCoSim_FrMessageFlags_Error = 2,
@@ -603,7 +607,8 @@ enum {
     DsVeosCoSim_FrMessageFlags_PayloadPreamble = 64,
 
     /**
-     * \brief FlexRay message will only be transmitted in one cycle, otherwise message will be retransmitted in every
+     * \brief FlexRay message will only be transmitted in one cycle, otherwise message will be
+     * retransmitted in every
      *        upcoming cycle. For transmitted messages only.
      */
     DsVeosCoSim_FrMessageFlags_TransferOnce = 128,
@@ -631,7 +636,8 @@ typedef struct DsVeosCoSim_IoSignal {
     DsVeosCoSim_IoSignalId id;
 
     /**
-     * \brief The exact length of the I/O signal if it is of fixed length or the maximum length if it is of
+     * \brief The exact length of the I/O signal if it is of fixed length or the maximum length if
+     * it is of
      *        variable size.
      */
     uint32_t length;
@@ -697,7 +703,8 @@ typedef struct DsVeosCoSim_CanController {
  */
 typedef struct DsVeosCoSim_CanMessage {
     /**
-     * \brief Contains the virtual simulation time at which the CAN message was received. Only for received messages.
+     * \brief Contains the virtual simulation time at which the CAN message was received. Only for
+     * received messages.
      */
     DsVeosCoSim_SimulationTime timestamp;
 
@@ -732,7 +739,8 @@ typedef struct DsVeosCoSim_CanMessage {
  */
 typedef struct DsVeosCoSim_CanMessageContainer {
     /**
-     * \brief Contains the virtual simulation time at which the CAN message container was received. Only for
+     * \brief Contains the virtual simulation time at which the CAN message container was received.
+     * Only for
      *        received message containers.
      */
     DsVeosCoSim_SimulationTime timestamp;
@@ -813,7 +821,8 @@ typedef struct DsVeosCoSim_EthController {
  */
 typedef struct DsVeosCoSim_EthMessage {
     /**
-     * \brief Contains the virtual simulation time at which the Ethernet message was received. Only for
+     * \brief Contains the virtual simulation time at which the Ethernet message was received. Only
+     * for
      *        received messages.
      */
     DsVeosCoSim_SimulationTime timestamp;
@@ -849,7 +858,8 @@ typedef struct DsVeosCoSim_EthMessage {
  */
 typedef struct DsVeosCoSim_EthMessageContainer {
     /**
-     * \brief Contains the virtual simulation time at which the Ethernet message container was received. Only for
+     * \brief Contains the virtual simulation time at which the Ethernet message container was
+     * received. Only for
      *        received message containers.
      */
     DsVeosCoSim_SimulationTime timestamp;
@@ -925,7 +935,8 @@ typedef struct DsVeosCoSim_LinController {
  */
 typedef struct DsVeosCoSim_LinMessage {
     /**
-     * \brief Contains the virtual simulation time at which the LIN message was received. Only for received messages.
+     * \brief Contains the virtual simulation time at which the LIN message was received. Only for
+     * received messages.
      */
     DsVeosCoSim_SimulationTime timestamp;
 
@@ -960,7 +971,8 @@ typedef struct DsVeosCoSim_LinMessage {
  */
 typedef struct DsVeosCoSim_LinMessageContainer {
     /**
-     * \brief Contains the virtual simulation time at which the LIN message container was received. Only for
+     * \brief Contains the virtual simulation time at which the LIN message container was received.
+     * Only for
      *        received message containers.
      */
     DsVeosCoSim_SimulationTime timestamp;
@@ -1072,7 +1084,8 @@ typedef struct DsVeosCoSim_FrMessage {
  */
 typedef struct DsVeosCoSim_FrMessageContainer {
     /**
-     * \brief Contains the virtual simulation time at which the FlexRay message container was received. Only for
+     * \brief Contains the virtual simulation time at which the FlexRay message container was
+     * received. Only for
      *        received message containers.
      */
     DsVeosCoSim_SimulationTime timestamp;
@@ -1120,7 +1133,8 @@ typedef void (*DsVeosCoSim_LogCallback)(DsVeosCoSim_Severity severity, const cha
  * \param simulationTime    The current simulation time.
  * \param userData          The user data passed via DsVeosCoSim_Callbacks.
  */
-typedef void (*DsVeosCoSim_SimulationCallback)(DsVeosCoSim_SimulationTime simulationTime, void* userData);
+typedef void (*DsVeosCoSim_SimulationCallback)(DsVeosCoSim_SimulationTime simulationTime,
+                                               void* userData);
 
 /**
  * \brief Represents a simulation terminated callback function pointer.
@@ -1140,11 +1154,12 @@ typedef void (*DsVeosCoSim_SimulationTerminatedCallback)(DsVeosCoSim_SimulationT
  * \param value             The changed data.
  * \param userData          The user data passed via DsVeosCoSim_Callbacks.
  */
-typedef void (*DsVeosCoSim_IncomingSignalChangedCallback)(DsVeosCoSim_SimulationTime simulationTime,
-                                                          const DsVeosCoSim_IoSignal* incomingSignal,
-                                                          uint32_t length,
-                                                          const void* value,
-                                                          void* userData);
+typedef void (*DsVeosCoSim_IncomingSignalChangedCallback)(
+    DsVeosCoSim_SimulationTime simulationTime,
+    const DsVeosCoSim_IoSignal* incomingSignal,
+    uint32_t length,
+    const void* value,
+    void* userData);
 
 /**
  * \brief Represents a CAN message received callback function pointer.
@@ -1153,10 +1168,11 @@ typedef void (*DsVeosCoSim_IncomingSignalChangedCallback)(DsVeosCoSim_Simulation
  * \param message           The received message.
  * \param userData          The user data passed via DsVeosCoSim_Callbacks.
  */
-typedef void (*DsVeosCoSim_CanMessageReceivedCallback)(DsVeosCoSim_SimulationTime simulationTime,
-                                                       const DsVeosCoSim_CanController* canController,
-                                                       const DsVeosCoSim_CanMessage* message,
-                                                       void* userData);
+typedef void (*DsVeosCoSim_CanMessageReceivedCallback)(
+    DsVeosCoSim_SimulationTime simulationTime,
+    const DsVeosCoSim_CanController* canController,
+    const DsVeosCoSim_CanMessage* message,
+    void* userData);
 
 /**
  * \brief Represents a CAN message container received callback function pointer.
@@ -1165,10 +1181,11 @@ typedef void (*DsVeosCoSim_CanMessageReceivedCallback)(DsVeosCoSim_SimulationTim
  * \param messageContainer  The received message container.
  * \param userData          The user data passed via DsVeosCoSim_Callbacks.
  */
-typedef void (*DsVeosCoSim_CanMessageContainerReceivedCallback)(DsVeosCoSim_SimulationTime simulationTime,
-                                                                const DsVeosCoSim_CanController* canController,
-                                                                const DsVeosCoSim_CanMessageContainer* messageContainer,
-                                                                void* userData);
+typedef void (*DsVeosCoSim_CanMessageContainerReceivedCallback)(
+    DsVeosCoSim_SimulationTime simulationTime,
+    const DsVeosCoSim_CanController* canController,
+    const DsVeosCoSim_CanMessageContainer* messageContainer,
+    void* userData);
 
 /**
  * \brief Represents an Ethernet message received callback function pointer.
@@ -1177,10 +1194,11 @@ typedef void (*DsVeosCoSim_CanMessageContainerReceivedCallback)(DsVeosCoSim_Simu
  * \param message           The received message.
  * \param userData          The user data passed via DsVeosCoSim_Callbacks.
  */
-typedef void (*DsVeosCoSim_EthMessageReceivedCallback)(DsVeosCoSim_SimulationTime simulationTime,
-                                                       const DsVeosCoSim_EthController* ethController,
-                                                       const DsVeosCoSim_EthMessage* message,
-                                                       void* userData);
+typedef void (*DsVeosCoSim_EthMessageReceivedCallback)(
+    DsVeosCoSim_SimulationTime simulationTime,
+    const DsVeosCoSim_EthController* ethController,
+    const DsVeosCoSim_EthMessage* message,
+    void* userData);
 
 /**
  * \brief Represents an Ethernet message container received callback function pointer.
@@ -1189,10 +1207,11 @@ typedef void (*DsVeosCoSim_EthMessageReceivedCallback)(DsVeosCoSim_SimulationTim
  * \param messageContainer  The received message container.
  * \param userData          The user data passed via DsVeosCoSim_Callbacks.
  */
-typedef void (*DsVeosCoSim_EthMessageContainerReceivedCallback)(DsVeosCoSim_SimulationTime simulationTime,
-                                                                const DsVeosCoSim_EthController* ethController,
-                                                                const DsVeosCoSim_EthMessageContainer* messageContainer,
-                                                                void* userData);
+typedef void (*DsVeosCoSim_EthMessageContainerReceivedCallback)(
+    DsVeosCoSim_SimulationTime simulationTime,
+    const DsVeosCoSim_EthController* ethController,
+    const DsVeosCoSim_EthMessageContainer* messageContainer,
+    void* userData);
 
 /**
  * \brief Represents a LIN message received callback function pointer.
@@ -1201,10 +1220,11 @@ typedef void (*DsVeosCoSim_EthMessageContainerReceivedCallback)(DsVeosCoSim_Simu
  * \param message           The received message.
  * \param userData          The user data passed via DsVeosCoSim_Callbacks.
  */
-typedef void (*DsVeosCoSim_LinMessageReceivedCallback)(DsVeosCoSim_SimulationTime simulationTime,
-                                                       const DsVeosCoSim_LinController* linController,
-                                                       const DsVeosCoSim_LinMessage* message,
-                                                       void* userData);
+typedef void (*DsVeosCoSim_LinMessageReceivedCallback)(
+    DsVeosCoSim_SimulationTime simulationTime,
+    const DsVeosCoSim_LinController* linController,
+    const DsVeosCoSim_LinMessage* message,
+    void* userData);
 
 /**
  * \brief Represents a LIN message container received callback function pointer.
@@ -1213,10 +1233,11 @@ typedef void (*DsVeosCoSim_LinMessageReceivedCallback)(DsVeosCoSim_SimulationTim
  * \param messageContainer  The received message container.
  * \param userData          The user data passed via DsVeosCoSim_Callbacks.
  */
-typedef void (*DsVeosCoSim_LinMessageContainerReceivedCallback)(DsVeosCoSim_SimulationTime simulationTime,
-                                                                const DsVeosCoSim_LinController* linController,
-                                                                const DsVeosCoSim_LinMessageContainer* messageContainer,
-                                                                void* userData);
+typedef void (*DsVeosCoSim_LinMessageContainerReceivedCallback)(
+    DsVeosCoSim_SimulationTime simulationTime,
+    const DsVeosCoSim_LinController* linController,
+    const DsVeosCoSim_LinMessageContainer* messageContainer,
+    void* userData);
 
 /**
  * \brief Represents a FlexRay message received callback function pointer.
@@ -1237,10 +1258,11 @@ typedef void (*DsVeosCoSim_FrMessageReceivedCallback)(DsVeosCoSim_SimulationTime
  * \param messageContainer  The received message container.
  * \param userData          The user data passed via DsVeosCoSim_Callbacks.
  */
-typedef void (*DsVeosCoSim_FrMessageContainerReceivedCallback)(DsVeosCoSim_SimulationTime simulationTime,
-                                                               const DsVeosCoSim_FrController* frController,
-                                                               const DsVeosCoSim_FrMessageContainer* messageContainer,
-                                                               void* userData);
+typedef void (*DsVeosCoSim_FrMessageContainerReceivedCallback)(
+    DsVeosCoSim_SimulationTime simulationTime,
+    const DsVeosCoSim_FrController* frController,
+    const DsVeosCoSim_FrMessageContainer* messageContainer,
+    void* userData);
 
 /**
  * \brief Contains the callbacks that can be called during the co-simulation.
@@ -1357,7 +1379,8 @@ typedef struct DsVeosCoSim_ConnectConfig {
     uint16_t remotePort;
 
     /**
-     * \brief The port of the VEOS CoSim client. Only change this value if tunneled communication is required.
+     * \brief The port of the VEOS CoSim client. Only change this value if tunneled communication is
+     * required.
      */
     uint16_t localPort;
 } DsVeosCoSim_ConnectConfig;
@@ -1394,12 +1417,14 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_Connect(DsVeosCoSim_Handle handl
 DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_Disconnect(DsVeosCoSim_Handle handle);
 
 /**
- * \brief Gets a value indicating whether the given handle is connected to a dSPACE VEOS CoSim server.
+ * \brief Gets a value indicating whether the given handle is connected to a dSPACE VEOS CoSim
+ * server.
  * \param handle            The handle.
  * \param connectionState   The connection state as an out value.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_GetConnectionState(DsVeosCoSim_Handle handle,
-                                                                   DsVeosCoSim_ConnectionState* connectionState);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_GetConnectionState(DsVeosCoSim_Handle handle,
+                               DsVeosCoSim_ConnectionState* connectionState);
 
 /**
  * \brief Runs a callback based co-simulation for the given handle.
@@ -1408,16 +1433,18 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_GetConnectionState(DsVeosCoSim_H
  * \param handle    The handle.
  * \param callbacks The callbacks to register.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_RunCallbackBasedCoSimulation(DsVeosCoSim_Handle handle,
-                                                                             DsVeosCoSim_Callbacks callbacks);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_RunCallbackBasedCoSimulation(DsVeosCoSim_Handle handle,
+                                         DsVeosCoSim_Callbacks callbacks);
 
 /**
  * \brief Starts a polling based co-simulation for the given handle.
  * \param handle    The handle.
  * \param callbacks The callbacks to register.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_StartPollingBasedCoSimulation(DsVeosCoSim_Handle handle,
-                                                                              DsVeosCoSim_Callbacks callbacks);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_StartPollingBasedCoSimulation(DsVeosCoSim_Handle handle,
+                                          DsVeosCoSim_Callbacks callbacks);
 
 /**
  * \brief Polls a command for the co-simulation for the given handle.
@@ -1427,12 +1454,14 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_StartPollingBasedCoSimulation(Ds
  * \param simulationTime    The simulation time as an out value.
  * \param command           The command as an out value.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_PollCommand(DsVeosCoSim_Handle handle,
-                                                            DsVeosCoSim_SimulationTime* simulationTime,
-                                                            DsVeosCoSim_Command* command);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_PollCommand(DsVeosCoSim_Handle handle,
+                        DsVeosCoSim_SimulationTime* simulationTime,
+                        DsVeosCoSim_Command* command);
 
 /**
- * \brief Polls a command for the co-simulation for the given handle, returning after the given timeout if no command
+ * \brief Polls a command for the co-simulation for the given handle, returning after the given
+ * timeout if no command
  *        has arrived.
  *        Termination commands are reported as in DsVeosCoSim_PollCommand.
  * \param handle                The handle.
@@ -1440,10 +1469,11 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_PollCommand(DsVeosCoSim_Handle h
  * \param command               The command as an out value.
  * \param timeoutInMilliseconds The maximum time to wait in milliseconds. Use 0 for non-blocking.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_PollCommand2(DsVeosCoSim_Handle handle,
-                                                             DsVeosCoSim_SimulationTime* simulationTime,
-                                                             DsVeosCoSim_Command* command,
-                                                             uint32_t timeoutInMilliseconds);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_PollCommand2(DsVeosCoSim_Handle handle,
+                         DsVeosCoSim_SimulationTime* simulationTime,
+                         DsVeosCoSim_Command* command,
+                         uint32_t timeoutInMilliseconds);
 
 /**
  * \brief Finishes the last polled command.
@@ -1457,8 +1487,9 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_FinishCommand(DsVeosCoSim_Handle
  * \param handle            The handle.
  * \param simulationTime    The next simulation time.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_SetNextSimulationTime(DsVeosCoSim_Handle handle,
-                                                                      DsVeosCoSim_SimulationTime simulationTime);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_SetNextSimulationTime(DsVeosCoSim_Handle handle,
+                                  DsVeosCoSim_SimulationTime simulationTime);
 
 /**
  * \brief Gets the step size of the dSPACE VEOS CoSim server.
@@ -1474,21 +1505,24 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_GetStepSize(DsVeosCoSim_Handle h
  * \param incomingSignalsCount  The incoming signals count.
  * \param incomingSignals       The incoming signals.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_GetIncomingSignals(DsVeosCoSim_Handle handle,
-                                                                   uint32_t* incomingSignalsCount,
-                                                                   const DsVeosCoSim_IoSignal** incomingSignals);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_GetIncomingSignals(DsVeosCoSim_Handle handle,
+                               uint32_t* incomingSignalsCount,
+                               const DsVeosCoSim_IoSignal** incomingSignals);
 
 /**
- * \brief Reads a value from the incoming signal of the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Reads a value from the incoming signal of the dSPACE VEOS CoSim server identified by the
+ * given handle.
  * \param handle            The handle.
  * \param incomingSignalId  The incoming signal id.
  * \param length            The read length.
  * \param value             The read value.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_ReadIncomingSignal(DsVeosCoSim_Handle handle,
-                                                                   DsVeosCoSim_IoSignalId incomingSignalId,
-                                                                   uint32_t* length,
-                                                                   void* value);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_ReadIncomingSignal(DsVeosCoSim_Handle handle,
+                               DsVeosCoSim_IoSignalId incomingSignalId,
+                               uint32_t* length,
+                               void* value);
 
 /**
  * \brief Gets all available outgoing signals.
@@ -1496,21 +1530,24 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_ReadIncomingSignal(DsVeosCoSim_H
  * \param outgoingSignalsCount  The outgoing signals count.
  * \param outgoingSignals       The outgoing signals.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_GetOutgoingSignals(DsVeosCoSim_Handle handle,
-                                                                   uint32_t* outgoingSignalsCount,
-                                                                   const DsVeosCoSim_IoSignal** outgoingSignals);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_GetOutgoingSignals(DsVeosCoSim_Handle handle,
+                               uint32_t* outgoingSignalsCount,
+                               const DsVeosCoSim_IoSignal** outgoingSignals);
 
 /**
- * \brief Writes the given value to the outgoing signal of the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Writes the given value to the outgoing signal of the dSPACE VEOS CoSim server identified
+ * by the given handle.
  * \param handle            The handle.
  * \param outgoingSignalId  The ID of the outgoing signal.
  * \param length            The length of the value to write.
  * \param value             The value to write.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_WriteOutgoingSignal(DsVeosCoSim_Handle handle,
-                                                                    DsVeosCoSim_IoSignalId outgoingSignalId,
-                                                                    uint32_t length,
-                                                                    const void* value);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_WriteOutgoingSignal(DsVeosCoSim_Handle handle,
+                                DsVeosCoSim_IoSignalId outgoingSignalId,
+                                uint32_t length,
+                                const void* value);
 
 /**
  * \brief Gets all available CAN controllers.
@@ -1518,9 +1555,10 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_WriteOutgoingSignal(DsVeosCoSim_
  * \param canControllersCount   The CAN controllers count.
  * \param canControllers        The CAN controllers.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_GetCanControllers(DsVeosCoSim_Handle handle,
-                                                                  uint32_t* canControllersCount,
-                                                                  const DsVeosCoSim_CanController** canControllers);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_GetCanControllers(DsVeosCoSim_Handle handle,
+                              uint32_t* canControllersCount,
+                              const DsVeosCoSim_CanController** canControllers);
 
 /**
  * \brief Receives a CAN message from the dSPACE VEOS CoSim server identified by the given handle.
@@ -1531,23 +1569,27 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_ReceiveCanMessage(DsVeosCoSim_Ha
                                                                   DsVeosCoSim_CanMessage* message);
 
 /**
- * \brief Receives a CAN message container from the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Receives a CAN message container from the dSPACE VEOS CoSim server identified by the given
+ * handle.
  * \param handle            The handle.
  * \param messageContainer  The received CAN message container.
  */
 DSVEOSCOSIM_DECL DsVeosCoSim_Result
-DsVeosCoSim_ReceiveCanMessageContainer(DsVeosCoSim_Handle handle, DsVeosCoSim_CanMessageContainer* messageContainer);
+DsVeosCoSim_ReceiveCanMessageContainer(DsVeosCoSim_Handle handle,
+                                       DsVeosCoSim_CanMessageContainer* messageContainer);
 
 /**
- * \brief Transmits the given message to the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Transmits the given message to the dSPACE VEOS CoSim server identified by the given
+ * handle.
  * \param handle    The handle.
  * \param message   The message to transmit.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_TransmitCanMessage(DsVeosCoSim_Handle handle,
-                                                                   const DsVeosCoSim_CanMessage* message);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_TransmitCanMessage(DsVeosCoSim_Handle handle, const DsVeosCoSim_CanMessage* message);
 
 /**
- * \brief Transmits the given message container to the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Transmits the given message container to the dSPACE VEOS CoSim server identified by the
+ * given handle.
  * \param handle            The handle.
  * \param messageContainer  The message container to transmit.
  */
@@ -1561,12 +1603,14 @@ DsVeosCoSim_TransmitCanMessageContainer(DsVeosCoSim_Handle handle,
  * \param ethControllersCount   The Ethernet controllers count.
  * \param ethControllers        The Ethernet controllers.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_GetEthControllers(DsVeosCoSim_Handle handle,
-                                                                  uint32_t* ethControllersCount,
-                                                                  const DsVeosCoSim_EthController** ethControllers);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_GetEthControllers(DsVeosCoSim_Handle handle,
+                              uint32_t* ethControllersCount,
+                              const DsVeosCoSim_EthController** ethControllers);
 
 /**
- * \brief Receives an Ethernet message from the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Receives an Ethernet message from the dSPACE VEOS CoSim server identified by the given
+ * handle.
  * \param handle    The handle.
  * \param message   The received Ethernet message.
  */
@@ -1574,23 +1618,27 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_ReceiveEthMessage(DsVeosCoSim_Ha
                                                                   DsVeosCoSim_EthMessage* message);
 
 /**
- * \brief Receives an Ethernet message container from the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Receives an Ethernet message container from the dSPACE VEOS CoSim server identified by the
+ * given handle.
  * \param handle            The handle.
  * \param messageContainer  The received Ethernet message container.
  */
 DSVEOSCOSIM_DECL DsVeosCoSim_Result
-DsVeosCoSim_ReceiveEthMessageContainer(DsVeosCoSim_Handle handle, DsVeosCoSim_EthMessageContainer* messageContainer);
+DsVeosCoSim_ReceiveEthMessageContainer(DsVeosCoSim_Handle handle,
+                                       DsVeosCoSim_EthMessageContainer* messageContainer);
 
 /**
- * \brief Transmits the given Ethernet message to the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Transmits the given Ethernet message to the dSPACE VEOS CoSim server identified by the
+ * given handle.
  * \param handle    The handle.
  * \param message   The message to transmit.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_TransmitEthMessage(DsVeosCoSim_Handle handle,
-                                                                   const DsVeosCoSim_EthMessage* message);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_TransmitEthMessage(DsVeosCoSim_Handle handle, const DsVeosCoSim_EthMessage* message);
 
 /**
- * \brief Transmits the given Ethernet message container to the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Transmits the given Ethernet message container to the dSPACE VEOS CoSim server identified
+ * by the given handle.
  * \param handle            The handle.
  * \param messageContainer  The message container to transmit.
  */
@@ -1604,9 +1652,10 @@ DsVeosCoSim_TransmitEthMessageContainer(DsVeosCoSim_Handle handle,
  * \param linControllersCount   The LIN controllers count.
  * \param linControllers        The LIN controllers.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_GetLinControllers(DsVeosCoSim_Handle handle,
-                                                                  uint32_t* linControllersCount,
-                                                                  const DsVeosCoSim_LinController** linControllers);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_GetLinControllers(DsVeosCoSim_Handle handle,
+                              uint32_t* linControllersCount,
+                              const DsVeosCoSim_LinController** linControllers);
 
 /**
  * \brief Receives a LIN message from the dSPACE VEOS CoSim server identified by the given handle.
@@ -1617,23 +1666,27 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_ReceiveLinMessage(DsVeosCoSim_Ha
                                                                   DsVeosCoSim_LinMessage* message);
 
 /**
- * \brief Receives a LIN message container from the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Receives a LIN message container from the dSPACE VEOS CoSim server identified by the given
+ * handle.
  * \param handle            The handle.
  * \param messageContainer  The received LIN message container.
  */
 DSVEOSCOSIM_DECL DsVeosCoSim_Result
-DsVeosCoSim_ReceiveLinMessageContainer(DsVeosCoSim_Handle handle, DsVeosCoSim_LinMessageContainer* messageContainer);
+DsVeosCoSim_ReceiveLinMessageContainer(DsVeosCoSim_Handle handle,
+                                       DsVeosCoSim_LinMessageContainer* messageContainer);
 
 /**
- * \brief Transmits the given LIN message to the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Transmits the given LIN message to the dSPACE VEOS CoSim server identified by the given
+ * handle.
  * \param handle    The handle.
  * \param message   The message to transmit.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_TransmitLinMessage(DsVeosCoSim_Handle handle,
-                                                                   const DsVeosCoSim_LinMessage* message);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_TransmitLinMessage(DsVeosCoSim_Handle handle, const DsVeosCoSim_LinMessage* message);
 
 /**
- * \brief Transmits the given LIN message container to the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Transmits the given LIN message container to the dSPACE VEOS CoSim server identified by
+ * the given handle.
  * \param handle            The handle.
  * \param messageContainer  The message container to transmit.
  */
@@ -1647,12 +1700,14 @@ DsVeosCoSim_TransmitLinMessageContainer(DsVeosCoSim_Handle handle,
  * \param frControllersCount    The FlexRay controllers count.
  * \param frControllers         The FlexRay controllers.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_GetFrControllers(DsVeosCoSim_Handle handle,
-                                                                 uint32_t* frControllersCount,
-                                                                 const DsVeosCoSim_FrController** frControllers);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_GetFrControllers(DsVeosCoSim_Handle handle,
+                             uint32_t* frControllersCount,
+                             const DsVeosCoSim_FrController** frControllers);
 
 /**
- * \brief Receives a FlexRay message from the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Receives a FlexRay message from the dSPACE VEOS CoSim server identified by the given
+ * handle.
  * \param handle    The handle.
  * \param message   The received FlexRay message.
  */
@@ -1660,23 +1715,27 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_ReceiveFrMessage(DsVeosCoSim_Han
                                                                  DsVeosCoSim_FrMessage* message);
 
 /**
- * \brief Receives a FlexRay message container from the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Receives a FlexRay message container from the dSPACE VEOS CoSim server identified by the
+ * given handle.
  * \param handle            The handle.
  * \param messageContainer  The received FlexRay message container.
  */
 DSVEOSCOSIM_DECL DsVeosCoSim_Result
-DsVeosCoSim_ReceiveFrMessageContainer(DsVeosCoSim_Handle handle, DsVeosCoSim_FrMessageContainer* messageContainer);
+DsVeosCoSim_ReceiveFrMessageContainer(DsVeosCoSim_Handle handle,
+                                      DsVeosCoSim_FrMessageContainer* messageContainer);
 
 /**
- * \brief Transmits the given FlexRay message to the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Transmits the given FlexRay message to the dSPACE VEOS CoSim server identified by the
+ * given handle.
  * \param handle    The handle.
  * \param message   The message to transmit.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_TransmitFrMessage(DsVeosCoSim_Handle handle,
-                                                                  const DsVeosCoSim_FrMessage* message);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_TransmitFrMessage(DsVeosCoSim_Handle handle, const DsVeosCoSim_FrMessage* message);
 
 /**
- * \brief Transmits the given FlexRay message container to the dSPACE VEOS CoSim server identified by the given handle.
+ * \brief Transmits the given FlexRay message container to the dSPACE VEOS CoSim server identified
+ * by the given handle.
  * \param handle            The handle.
  * \param messageContainer  The message container to transmit.
  */
@@ -1689,8 +1748,8 @@ DsVeosCoSim_TransmitFrMessageContainer(DsVeosCoSim_Handle handle,
  * \param handle                        The handle.
  * \param roundTripTimeInNanoseconds    The round trip time in nanoseconds as out parameter.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_GetRoundTripTime(DsVeosCoSim_Handle handle,
-                                                                 int64_t* roundTripTimeInNanoseconds);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_GetRoundTripTime(DsVeosCoSim_Handle handle, int64_t* roundTripTimeInNanoseconds);
 
 /**
  * \brief Starts the simulation for the given handle.
@@ -1721,24 +1780,27 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_ContinueSimulation(DsVeosCoSim_H
  * \param handle            The handle.
  * \param terminateReason   The reason for the termination.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_TerminateSimulation(DsVeosCoSim_Handle handle,
-                                                                    DsVeosCoSim_TerminateReason terminateReason);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_TerminateSimulation(DsVeosCoSim_Handle handle,
+                                DsVeosCoSim_TerminateReason terminateReason);
 
 /**
  * \brief Gets the current simulation time for the given handle.
  * \param handle            The handle.
  * \param simulationTime    The current simulation time as an out value.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_GetCurrentSimulationTime(DsVeosCoSim_Handle handle,
-                                                                         DsVeosCoSim_SimulationTime* simulationTime);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_GetCurrentSimulationTime(DsVeosCoSim_Handle handle,
+                                     DsVeosCoSim_SimulationTime* simulationTime);
 
 /**
  * \brief Gets the current simulation state for the given handle.
  * \param handle            The handle.
  * \param simulationState   The simulation state as an out value.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_GetSimulationState(DsVeosCoSim_Handle handle,
-                                                                   DsVeosCoSim_SimulationState* simulationState);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_GetSimulationState(DsVeosCoSim_Handle handle,
+                               DsVeosCoSim_SimulationState* simulationState);
 
 /**
  * \brief Converts the given result to its string representation.
@@ -1762,19 +1824,22 @@ DSVEOSCOSIM_DECL const char* DsVeosCoSim_SeverityToString(DsVeosCoSim_Severity s
  * \brief Converts the given terminate reason to its string representation.
  * \param terminateReason   The terminate reason to convert.
  */
-DSVEOSCOSIM_DECL const char* DsVeosCoSim_TerminateReasonToString(DsVeosCoSim_TerminateReason terminateReason);
+DSVEOSCOSIM_DECL const char* DsVeosCoSim_TerminateReasonToString(
+    DsVeosCoSim_TerminateReason terminateReason);
 
 /**
  * \brief Converts the given connection state to its string representation.
  * \param connectionState   The connection state to convert.
  */
-DSVEOSCOSIM_DECL const char* DsVeosCoSim_ConnectionStateToString(DsVeosCoSim_ConnectionState connectionState);
+DSVEOSCOSIM_DECL const char* DsVeosCoSim_ConnectionStateToString(
+    DsVeosCoSim_ConnectionState connectionState);
 
 /**
  * \brief Converts the given simulation state to its string representation.
  * \param simulationState   The simulation state to convert.
  */
-DSVEOSCOSIM_DECL const char* DsVeosCoSim_SimulationStateToString(DsVeosCoSim_SimulationState simulationState);
+DSVEOSCOSIM_DECL const char* DsVeosCoSim_SimulationStateToString(
+    DsVeosCoSim_SimulationState simulationState);
 
 /**
  * \brief Converts the given data type to its string representation.
@@ -1792,7 +1857,8 @@ DSVEOSCOSIM_DECL const char* DsVeosCoSim_SizeKindToString(DsVeosCoSim_SizeKind s
  * \brief Converts the given LIN controller type to its string representation.
  * \param linControllerType The LIN controller type to convert.
  */
-DSVEOSCOSIM_DECL const char* DsVeosCoSim_LinControllerTypeToString(DsVeosCoSim_LinControllerType linControllerType);
+DSVEOSCOSIM_DECL const char* DsVeosCoSim_LinControllerTypeToString(
+    DsVeosCoSim_LinControllerType linControllerType);
 
 /**
  * \brief Gets the size in bytes of the given data type.
@@ -1805,9 +1871,9 @@ DSVEOSCOSIM_DECL size_t DsVeosCoSim_GetDataTypeSize(DsVeosCoSim_DataType dataTyp
  * \param messageContainer  The CAN message container to convert.
  * \param message           The converted CAN message as an out value.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result
-DsVeosCoSim_WriteCanMessageContainerToMessage(const DsVeosCoSim_CanMessageContainer* messageContainer,
-                                              DsVeosCoSim_CanMessage* message);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_WriteCanMessageContainerToMessage(
+    const DsVeosCoSim_CanMessageContainer* messageContainer,
+    DsVeosCoSim_CanMessage* message);
 
 /**
  * \brief Converts the given CAN message to a CAN message container.
@@ -1823,9 +1889,9 @@ DsVeosCoSim_WriteCanMessageToMessageContainer(const DsVeosCoSim_CanMessage* mess
  * \param messageContainer  The Ethernet message container to convert.
  * \param message           The converted Ethernet message as an out value.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result
-DsVeosCoSim_WriteEthMessageContainerToMessage(const DsVeosCoSim_EthMessageContainer* messageContainer,
-                                              DsVeosCoSim_EthMessage* message);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_WriteEthMessageContainerToMessage(
+    const DsVeosCoSim_EthMessageContainer* messageContainer,
+    DsVeosCoSim_EthMessage* message);
 
 /**
  * \brief Converts the given Ethernet message to an Ethernet message container.
@@ -1841,9 +1907,9 @@ DsVeosCoSim_WriteEthMessageToMessageContainer(const DsVeosCoSim_EthMessage* mess
  * \param messageContainer  The LIN message container to convert.
  * \param message           The converted LIN message as an out value.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result
-DsVeosCoSim_WriteLinMessageContainerToMessage(const DsVeosCoSim_LinMessageContainer* messageContainer,
-                                              DsVeosCoSim_LinMessage* message);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_WriteLinMessageContainerToMessage(
+    const DsVeosCoSim_LinMessageContainer* messageContainer,
+    DsVeosCoSim_LinMessage* message);
 
 /**
  * \brief Converts the given LIN message to a LIN message container.
@@ -1875,72 +1941,86 @@ DsVeosCoSim_WriteFrMessageToMessageContainer(const DsVeosCoSim_FrMessage* messag
 /*
  * The following functions convert a value into its human-readable string representation.
  * They follow a two-call (query-size) pattern so they are usable from C and C-based wrappers:
- *   1. Call with buffer == NULL to obtain the required buffer size (including the terminating null) in *bufferSize.
+ *   1. Call with buffer == NULL to obtain the required buffer size (including the terminating null)
+ *      in *bufferSize.
  *   2. Call again with a buffer of at least that size.
- * If buffer is NULL or *bufferSize is too small, *bufferSize is set to the required size and DsVeosCoSim_Result_Full
- * is returned. On success the null-terminated string is written to buffer, *bufferSize is set to the written size
- * (including the terminating null) and DsVeosCoSim_Result_Ok is returned.
+ * If buffer is NULL or *bufferSize is too small, *bufferSize is set to the required size and
+ * DsVeosCoSim_Result_Full is returned. On success the null-terminated string is written to buffer,
+ * *bufferSize is set to the written size (including the terminating null) and DsVeosCoSim_Result_Ok
+ * is returned.
  */
 
 /**
  * \brief Converts the given simulation time to its string representation.
  * \param simulationTime    The simulation time to convert.
  * \param buffer            The destination buffer, or NULL to query the required size.
- * \param bufferSize        In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize        In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_SimulationTimeToString(DsVeosCoSim_SimulationTime simulationTime,
-                                                                       char* buffer,
-                                                                       uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_SimulationTimeToString(DsVeosCoSim_SimulationTime simulationTime,
+                                   char* buffer,
+                                   uint32_t* bufferSize);
 
 /**
  * \brief Converts the given I/O signal to its string representation.
  * \param ioSignal      The I/O signal to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_IoSignalToString(const DsVeosCoSim_IoSignal* ioSignal,
-                                                                 char* buffer,
-                                                                 uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_IoSignalToString(const DsVeosCoSim_IoSignal* ioSignal,
+                             char* buffer,
+                             uint32_t* bufferSize);
 
 /**
  * \brief Converts the given CAN controller to its string representation.
  * \param controller    The CAN controller to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_CanControllerToString(const DsVeosCoSim_CanController* controller,
-                                                                      char* buffer,
-                                                                      uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_CanControllerToString(const DsVeosCoSim_CanController* controller,
+                                  char* buffer,
+                                  uint32_t* bufferSize);
 
 /**
  * \brief Converts the given Ethernet controller to its string representation.
  * \param controller    The Ethernet controller to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_EthControllerToString(const DsVeosCoSim_EthController* controller,
-                                                                      char* buffer,
-                                                                      uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_EthControllerToString(const DsVeosCoSim_EthController* controller,
+                                  char* buffer,
+                                  uint32_t* bufferSize);
 
 /**
  * \brief Converts the given LIN controller to its string representation.
  * \param controller    The LIN controller to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_LinControllerToString(const DsVeosCoSim_LinController* controller,
-                                                                      char* buffer,
-                                                                      uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_LinControllerToString(const DsVeosCoSim_LinController* controller,
+                                  char* buffer,
+                                  uint32_t* bufferSize);
 
 /**
  * \brief Converts the given FlexRay controller to its string representation.
  * \param controller    The FlexRay controller to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_FrControllerToString(const DsVeosCoSim_FrController* controller,
-                                                                     char* buffer,
-                                                                     uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_FrControllerToString(const DsVeosCoSim_FrController* controller,
+                                 char* buffer,
+                                 uint32_t* bufferSize);
 
 /**
  * \brief Converts the given value to its string representation.
@@ -1948,7 +2028,8 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_FrControllerToString(const DsVeo
  * \param length        The length of the value in element count.
  * \param value         The value to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
 DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_ValueToString(DsVeosCoSim_DataType dataType,
                                                               uint32_t length,
@@ -1962,10 +2043,14 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_ValueToString(DsVeosCoSim_DataTy
  * \param dataLength    The length of the data in bytes.
  * \param separator     The separator between bytes, or 0 for no separator.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result
-DsVeosCoSim_DataToString(const uint8_t* data, size_t dataLength, char separator, char* buffer, uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_DataToString(const uint8_t* data,
+                                                             size_t dataLength,
+                                                             char separator,
+                                                             char* buffer,
+                                                             uint32_t* bufferSize);
 
 /**
  * \brief Converts the given I/O signal value to its string representation.
@@ -1973,7 +2058,8 @@ DsVeosCoSim_DataToString(const uint8_t* data, size_t dataLength, char separator,
  * \param length        The length of the value in element count.
  * \param value         The value to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
 DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_IoDataToString(const DsVeosCoSim_IoSignal* ioSignal,
                                                                uint32_t length,
@@ -1985,47 +2071,56 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_IoDataToString(const DsVeosCoSim
  * \brief Converts the given CAN message to its string representation.
  * \param message       The CAN message to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_CanMessageToString(const DsVeosCoSim_CanMessage* message,
-                                                                   char* buffer,
-                                                                   uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_CanMessageToString(const DsVeosCoSim_CanMessage* message,
+                               char* buffer,
+                               uint32_t* bufferSize);
 
 /**
  * \brief Converts the given Ethernet message to its string representation.
  * \param message       The Ethernet message to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_EthMessageToString(const DsVeosCoSim_EthMessage* message,
-                                                                   char* buffer,
-                                                                   uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_EthMessageToString(const DsVeosCoSim_EthMessage* message,
+                               char* buffer,
+                               uint32_t* bufferSize);
 
 /**
  * \brief Converts the given LIN message to its string representation.
  * \param message       The LIN message to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_LinMessageToString(const DsVeosCoSim_LinMessage* message,
-                                                                   char* buffer,
-                                                                   uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_LinMessageToString(const DsVeosCoSim_LinMessage* message,
+                               char* buffer,
+                               uint32_t* bufferSize);
 
 /**
  * \brief Converts the given FlexRay message to its string representation.
  * \param message       The FlexRay message to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_FrMessageToString(const DsVeosCoSim_FrMessage* message,
-                                                                  char* buffer,
-                                                                  uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_FrMessageToString(const DsVeosCoSim_FrMessage* message,
+                              char* buffer,
+                              uint32_t* bufferSize);
 
 /**
  * \brief Converts the given CAN message container to its string representation.
  * \param messageContainer  The CAN message container to convert.
  * \param buffer            The destination buffer, or NULL to query the required size.
- * \param bufferSize        In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize        In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
 DSVEOSCOSIM_DECL DsVeosCoSim_Result
 DsVeosCoSim_CanMessageContainerToString(const DsVeosCoSim_CanMessageContainer* messageContainer,
@@ -2036,7 +2131,8 @@ DsVeosCoSim_CanMessageContainerToString(const DsVeosCoSim_CanMessageContainer* m
  * \brief Converts the given Ethernet message container to its string representation.
  * \param messageContainer  The Ethernet message container to convert.
  * \param buffer            The destination buffer, or NULL to query the required size.
- * \param bufferSize        In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize        In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
 DSVEOSCOSIM_DECL DsVeosCoSim_Result
 DsVeosCoSim_EthMessageContainerToString(const DsVeosCoSim_EthMessageContainer* messageContainer,
@@ -2047,7 +2143,8 @@ DsVeosCoSim_EthMessageContainerToString(const DsVeosCoSim_EthMessageContainer* m
  * \brief Converts the given LIN message container to its string representation.
  * \param messageContainer  The LIN message container to convert.
  * \param buffer            The destination buffer, or NULL to query the required size.
- * \param bufferSize        In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize        In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
 DSVEOSCOSIM_DECL DsVeosCoSim_Result
 DsVeosCoSim_LinMessageContainerToString(const DsVeosCoSim_LinMessageContainer* messageContainer,
@@ -2058,7 +2155,8 @@ DsVeosCoSim_LinMessageContainerToString(const DsVeosCoSim_LinMessageContainer* m
  * \brief Converts the given FlexRay message container to its string representation.
  * \param messageContainer  The FlexRay message container to convert.
  * \param buffer            The destination buffer, or NULL to query the required size.
- * \param bufferSize        In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize        In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
 DSVEOSCOSIM_DECL DsVeosCoSim_Result
 DsVeosCoSim_FrMessageContainerToString(const DsVeosCoSim_FrMessageContainer* messageContainer,
@@ -2069,40 +2167,48 @@ DsVeosCoSim_FrMessageContainerToString(const DsVeosCoSim_FrMessageContainer* mes
  * \brief Converts the given CAN message flags to their string representation.
  * \param flags         The CAN message flags to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_CanMessageFlagsToString(DsVeosCoSim_CanMessageFlags flags,
-                                                                        char* buffer,
-                                                                        uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_CanMessageFlagsToString(DsVeosCoSim_CanMessageFlags flags,
+                                    char* buffer,
+                                    uint32_t* bufferSize);
 
 /**
  * \brief Converts the given Ethernet message flags to their string representation.
  * \param flags         The Ethernet message flags to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_EthMessageFlagsToString(DsVeosCoSim_EthMessageFlags flags,
-                                                                        char* buffer,
-                                                                        uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_EthMessageFlagsToString(DsVeosCoSim_EthMessageFlags flags,
+                                    char* buffer,
+                                    uint32_t* bufferSize);
 
 /**
  * \brief Converts the given LIN message flags to their string representation.
  * \param flags         The LIN message flags to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_LinMessageFlagsToString(DsVeosCoSim_LinMessageFlags flags,
-                                                                        char* buffer,
-                                                                        uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_LinMessageFlagsToString(DsVeosCoSim_LinMessageFlags flags,
+                                    char* buffer,
+                                    uint32_t* bufferSize);
 
 /**
  * \brief Converts the given FlexRay message flags to their string representation.
  * \param flags         The FlexRay message flags to convert.
  * \param buffer        The destination buffer, or NULL to query the required size.
- * \param bufferSize    In: the size of buffer. Out: the required size including the terminating null.
+ * \param bufferSize    In: the size of buffer. Out: the required size including the terminating
+ * null.
  */
-DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_FrMessageFlagsToString(DsVeosCoSim_FrMessageFlags flags,
-                                                                       char* buffer,
-                                                                       uint32_t* bufferSize);
+DSVEOSCOSIM_DECL DsVeosCoSim_Result
+DsVeosCoSim_FrMessageFlagsToString(DsVeosCoSim_FrMessageFlags flags,
+                                   char* buffer,
+                                   uint32_t* bufferSize);
 
 // NOLINTEND

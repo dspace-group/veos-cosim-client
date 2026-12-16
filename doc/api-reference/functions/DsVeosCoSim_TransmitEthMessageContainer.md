@@ -16,8 +16,8 @@ The `DsVeosCoSim_TransmitEthMessageContainer` function can be called in any call
 The timestamp property of transmitted Ethernet message containers is ignored.
 
 > [!NOTE]
-> Currently, the DsVeosCoSim client cannot buffer more than 512 bus messages for each bus controller.
-> If the buffer is full, the `DsVeosCoSim_TransmitEthMessageContainer` function returns
+> Currently, the DsVeosCoSim client cannot buffer more than 512 bus messages for each bus
+> controller. If the buffer is full, the `DsVeosCoSim_TransmitEthMessageContainer` function returns
 > [DsVeosCoSim_Result_Full](../enumerations/DsVeosCoSim_Result.md).
 
 ## Syntax
@@ -35,7 +35,8 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_TransmitEthMessageContainer(
 
 The handle of the VEOS CoSim client.
 
-> const [DsVeosCoSim_EthMessageContainer](../structures/DsVeosCoSim_EthMessageContainer.md)* messageContainer
+> const [DsVeosCoSim_EthMessageContainer](../structures/DsVeosCoSim_EthMessageContainer.md)*
+> messageContainer
 
 A pointer to an Ethernet message container to be transmitted.
 

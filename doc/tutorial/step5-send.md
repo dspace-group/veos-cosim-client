@@ -21,12 +21,13 @@
 
 ## 1 Introduction
 
-The CoSim client can send data to other co-simulation participants via the CoSim server. This example demonstrates how
-to send a simple CAN message.
+The CoSim client can send data to other co-simulation participants via the CoSim server.
+This example demonstrates how to send a simple CAN message.
 
 ## 2 Preconditions
 
-You must have run [Step 4: Using Data Callback Functions to Get Information on CAN Bus Messages](step4-callback.md).
+You must have run
+[Step 4: Using Data Callback Functions to Get Information on CAN Bus Messages](step4-callback.md).
 
 ## 3 How to set up the Co-Simulation
 
@@ -97,22 +98,26 @@ void OnEndStep(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
 
 // Called when the simulation starts
 void OnStarted(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation started at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation started at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation stops
 void OnStopped(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation stopped at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation stopped at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation pauses
 void OnPaused(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation paused at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation paused at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation continues
 void OnContinued(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation continued at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation continued at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Will be called when a CAN message was received
@@ -122,7 +127,8 @@ void OnCanMessage(DsVeosCoSim_SimulationTime simulationTime,
                   void* userData) {
     std::cout << "Received CAN message with ID " << message->id << " with data "
               << DataToString(message->data, message->length, '-') << " from CAN controller "
-              << canController->name << " at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+              << canController->name << " at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 int main() {
@@ -141,7 +147,8 @@ int main() {
     }
 
     // Get CAN controllers
-    if (DsVeosCoSim_GetCanControllers(handle, &canControllersCount, &canControllers) != DsVeosCoSim_Result_Ok) {
+    if (DsVeosCoSim_GetCanControllers(handle, &canControllersCount, &canControllers)
+        != DsVeosCoSim_Result_Ok) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
         return 1;
@@ -152,7 +159,8 @@ int main() {
     }
 
     // Get outgoing signals
-    if (DsVeosCoSim_GetOutgoingSignals(handle, &outgoingSignalsCount, &outgoingSignals) != DsVeosCoSim_Result_Ok) {
+    if (DsVeosCoSim_GetOutgoingSignals(handle, &outgoingSignalsCount, &outgoingSignals)
+        != DsVeosCoSim_Result_Ok) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
         return 1;
@@ -170,7 +178,8 @@ int main() {
     callbacks.simulationContinuedCallback = OnContinued;
     callbacks.canMessageReceivedCallback = OnCanMessage;
     callbacks.userData = handle;  // Pass the handle to every callback
-    if (DsVeosCoSim_RunCallbackBasedCoSimulation(handle, callbacks) != DsVeosCoSim_Result_Disconnected) {
+    if (DsVeosCoSim_RunCallbackBasedCoSimulation(handle, callbacks)
+        != DsVeosCoSim_Result_Disconnected) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
     }
@@ -190,7 +199,8 @@ cmake --build ./build
 
 ## 4 What it does
 
-When the `OnEndStep` function is called, it specifies a CAN message with the following characteristics:
+When the `OnEndStep` function is called, it specifies a CAN message with the following
+characteristics:
 
 - Message ID `12`
 
@@ -201,8 +211,8 @@ When the `OnEndStep` function is called, it specifies a CAN message with the fol
 - Payload `42`
 
 The function then calls the
-[DsVeosCoSim_TransmitCanMessage](../api-reference/functions/DsVeosCoSim_TransmitCanMessage.md) function, which
-transmits the message to the `Controller` VPU via the CoSim server.
+[DsVeosCoSim_TransmitCanMessage](../api-reference/functions/DsVeosCoSim_TransmitCanMessage.md)
+function, which transmits the message to the `Controller` VPU via the CoSim server.
 
 ## 5 Running the Co-Simulation
 
@@ -254,8 +264,8 @@ veos-sim show-log Controller.BusTransfer.pcapng > BusLog.pcapng
 
 ## 6 Bus log files
 
-The `BusLog.pcapng` file contains entries for the bus messages transmitted and received by the CoSim server.
-Use Wireshark or a similar tool to investigate the contents of the log file.
+The `BusLog.pcapng` file contains entries for the bus messages transmitted and received by the CoSim
+server. Use Wireshark or a similar tool to investigate the contents of the log file.
 
 ## 7 Cleanup
 

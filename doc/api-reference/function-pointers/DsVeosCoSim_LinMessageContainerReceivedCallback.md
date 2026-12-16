@@ -14,8 +14,10 @@
 Called when a new LIN message container is received from the VEOS CoSim server.
 
 The `DsVeosCoSim_LinMessageContainerReceivedCallback` callback can be registered with the
-[DsVeosCoSim_RunCallbackBasedCoSimulation](../functions/DsVeosCoSim_RunCallbackBasedCoSimulation.md) function or the
-[DsVeosCoSim_StartPollingBasedCoSimulation](../functions/DsVeosCoSim_StartPollingBasedCoSimulation.md) function.
+[DsVeosCoSim_RunCallbackBasedCoSimulation](../functions/DsVeosCoSim_RunCallbackBasedCoSimulation.md)
+function or the
+[DsVeosCoSim_StartPollingBasedCoSimulation](../functions/DsVeosCoSim_StartPollingBasedCoSimulation.md)
+function.
 
 > [!NOTE]
 > If the `DsVeosCoSim_LinMessageContainerReceivedCallback` callback is registered,
@@ -25,12 +27,11 @@ The `DsVeosCoSim_LinMessageContainerReceivedCallback` callback can be registered
 
 > [!NOTE]
 > If both the `DsVeosCoSim_LinMessageContainerReceivedCallback` callback and the
-> [DsVeosCoSim_LinMessageReceivedCallback](DsVeosCoSim_LinMessageReceivedCallback.md) callback are registered, only the
-> `DsVeosCoSim_LinMessageContainerReceivedCallback` callback is called.
+> [DsVeosCoSim_LinMessageReceivedCallback](DsVeosCoSim_LinMessageReceivedCallback.md) callback are
+> registered, only the `DsVeosCoSim_LinMessageContainerReceivedCallback` callback is called.
 
-However, if the callback is not registered, each received message is buffered. Currently, the buffer size is `512`
-messages.
-If the buffer is full, new messages are discarded.
+However, if the callback is not registered, each received message is buffered.
+Currently, the buffer size is `512` messages. If the buffer is full, new messages are discarded.
 
 ## Syntax
 
@@ -53,14 +54,16 @@ The current simulation time.
 
 The LIN controller that sent the message.
 
-> const [DsVeosCoSim_LinMessageContainer](../structures/DsVeosCoSim_LinMessageContainer.md)* messageContainer
+> const [DsVeosCoSim_LinMessageContainer](../structures/DsVeosCoSim_LinMessageContainer.md)*
+> messageContainer
 
 A pointer to the received LIN message container.
 
 > void* userData
 
 The user data passed to the co-simulation function via the
-[DsVeosCoSim_Callbacks](../structures/DsVeosCoSim_Callbacks.md) structure. Can be `NULL`.
+[DsVeosCoSim_Callbacks](../structures/DsVeosCoSim_Callbacks.md) structure.
+Can be `NULL`.
 
 ## Return values
 

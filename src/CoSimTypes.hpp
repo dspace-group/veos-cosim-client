@@ -74,28 +74,38 @@ using SimulationTime = std::chrono::nanoseconds;
 using SimulationCallback = std::function<void(SimulationTime simulationTime)>;
 using SimulationTerminatedCallback =
     std::function<void(SimulationTime simulationTime, TerminateReason terminateReason)>;
-using IncomingSignalChangedCallback =
-    std::function<void(SimulationTime simulationTime, const IoSignal& signal, uint32_t length, const void* value)>;
-using CanMessageReceivedCallback = std::function<
-    void(SimulationTime simulationTime, const CanController& canController, const CanMessage& canMessage)>;
-using EthMessageReceivedCallback = std::function<
-    void(SimulationTime simulationTime, const EthController& ethController, const EthMessage& ethMessage)>;
-using LinMessageReceivedCallback = std::function<
-    void(SimulationTime simulationTime, const LinController& linController, const LinMessage& linMessage)>;
-using FrMessageReceivedCallback =
-    std::function<void(SimulationTime simulationTime, const FrController& linController, const FrMessage& frMessage)>;
-using CanMessageContainerReceivedCallback = std::function<void(SimulationTime simulationTime,
-                                                               const CanController& canController,
-                                                               const CanMessageContainer& canMessageContainer)>;
-using EthMessageContainerReceivedCallback = std::function<void(SimulationTime simulationTime,
-                                                               const EthController& ethController,
-                                                               const EthMessageContainer& ethMessageContainer)>;
-using LinMessageContainerReceivedCallback = std::function<void(SimulationTime simulationTime,
-                                                               const LinController& linController,
-                                                               const LinMessageContainer& linMessageContainer)>;
-using FrMessageContainerReceivedCallback = std::function<void(SimulationTime simulationTime,
-                                                              const FrController& frController,
-                                                              const FrMessageContainer& frMessageContainer)>;
+using IncomingSignalChangedCallback = std::function<void(SimulationTime simulationTime,
+                                                         const IoSignal& signal,
+                                                         uint32_t length,
+                                                         const void* value)>;
+using CanMessageReceivedCallback = std::function<void(SimulationTime simulationTime,
+                                                      const CanController& canController,
+                                                      const CanMessage& canMessage)>;
+using EthMessageReceivedCallback = std::function<void(SimulationTime simulationTime,
+                                                      const EthController& ethController,
+                                                      const EthMessage& ethMessage)>;
+using LinMessageReceivedCallback = std::function<void(SimulationTime simulationTime,
+                                                      const LinController& linController,
+                                                      const LinMessage& linMessage)>;
+using FrMessageReceivedCallback = std::function<void(SimulationTime simulationTime,
+                                                     const FrController& linController,
+                                                     const FrMessage& frMessage)>;
+using CanMessageContainerReceivedCallback =
+    std::function<void(SimulationTime simulationTime,
+                       const CanController& canController,
+                       const CanMessageContainer& canMessageContainer)>;
+using EthMessageContainerReceivedCallback =
+    std::function<void(SimulationTime simulationTime,
+                       const EthController& ethController,
+                       const EthMessageContainer& ethMessageContainer)>;
+using LinMessageContainerReceivedCallback =
+    std::function<void(SimulationTime simulationTime,
+                       const LinController& linController,
+                       const LinMessageContainer& linMessageContainer)>;
+using FrMessageContainerReceivedCallback =
+    std::function<void(SimulationTime simulationTime,
+                       const FrController& frController,
+                       const FrMessageContainer& frMessageContainer)>;
 
 enum class CoSimType : uint32_t {
     Client,
@@ -695,39 +705,59 @@ struct FrMessageContainer {
 [[nodiscard]] std::string format_as(FrMessageFlags frMessageFlags);
 
 [[nodiscard]] std::string format_as(const std::vector<IoSignalContainer>& ioSignalContainers);
-[[nodiscard]] std::string format_as(const std::vector<CanControllerContainer>& canControllerContainers);
-[[nodiscard]] std::string format_as(const std::vector<EthControllerContainer>& ethControllerContainers);
-[[nodiscard]] std::string format_as(const std::vector<LinControllerContainer>& linControllerContainers);
-[[nodiscard]] std::string format_as(const std::vector<FrControllerContainer>& frControllerContainers);
+[[nodiscard]] std::string format_as(
+    const std::vector<CanControllerContainer>& canControllerContainers);
+[[nodiscard]] std::string format_as(
+    const std::vector<EthControllerContainer>& ethControllerContainers);
+[[nodiscard]] std::string format_as(
+    const std::vector<LinControllerContainer>& linControllerContainers);
+[[nodiscard]] std::string format_as(
+    const std::vector<FrControllerContainer>& frControllerContainers);
 
 [[nodiscard]] bool operator==(const IoSignal& first, const IoSignal& second) noexcept;
-[[nodiscard]] bool operator==(const IoSignalContainer& first, const IoSignalContainer& second) noexcept;
+[[nodiscard]] bool operator==(const IoSignalContainer& first,
+                              const IoSignalContainer& second) noexcept;
 [[nodiscard]] bool operator==(const CanController& first, const CanController& second) noexcept;
-[[nodiscard]] bool operator==(const CanControllerContainer& first, const CanControllerContainer& second) noexcept;
+[[nodiscard]] bool operator==(const CanControllerContainer& first,
+                              const CanControllerContainer& second) noexcept;
 [[nodiscard]] bool operator==(const CanMessage& first, const CanMessage& second) noexcept;
-[[nodiscard]] bool operator==(const CanMessageContainer& first, const CanMessageContainer& second) noexcept;
+[[nodiscard]] bool operator==(const CanMessageContainer& first,
+                              const CanMessageContainer& second) noexcept;
 [[nodiscard]] bool operator==(const EthController& first, const EthController& second) noexcept;
-[[nodiscard]] bool operator==(const EthControllerContainer& first, const EthControllerContainer& second) noexcept;
+[[nodiscard]] bool operator==(const EthControllerContainer& first,
+                              const EthControllerContainer& second) noexcept;
 [[nodiscard]] bool operator==(const EthMessage& first, const EthMessage& second) noexcept;
-[[nodiscard]] bool operator==(const EthMessageContainer& first, const EthMessageContainer& second) noexcept;
+[[nodiscard]] bool operator==(const EthMessageContainer& first,
+                              const EthMessageContainer& second) noexcept;
 [[nodiscard]] bool operator==(const LinController& first, const LinController& second) noexcept;
-[[nodiscard]] bool operator==(const LinControllerContainer& first, const LinControllerContainer& second) noexcept;
+[[nodiscard]] bool operator==(const LinControllerContainer& first,
+                              const LinControllerContainer& second) noexcept;
 [[nodiscard]] bool operator==(const LinMessage& first, const LinMessage& second) noexcept;
-[[nodiscard]] bool operator==(const LinMessageContainer& first, const LinMessageContainer& second) noexcept;
+[[nodiscard]] bool operator==(const LinMessageContainer& first,
+                              const LinMessageContainer& second) noexcept;
 [[nodiscard]] bool operator==(const FrController& first, const FrController& second) noexcept;
-[[nodiscard]] bool operator==(const FrControllerContainer& first, const FrControllerContainer& second) noexcept;
+[[nodiscard]] bool operator==(const FrControllerContainer& first,
+                              const FrControllerContainer& second) noexcept;
 [[nodiscard]] bool operator==(const FrMessage& first, const FrMessage& second) noexcept;
-[[nodiscard]] bool operator==(const FrMessageContainer& first, const FrMessageContainer& second) noexcept;
+[[nodiscard]] bool operator==(const FrMessageContainer& first,
+                              const FrMessageContainer& second) noexcept;
 
-[[nodiscard]] std::vector<IoSignal> Convert(const std::vector<IoSignalContainer>& ioSignalContainers);
-[[nodiscard]] std::vector<CanController> Convert(const std::vector<CanControllerContainer>& canControllerContainers);
-[[nodiscard]] std::vector<EthController> Convert(const std::vector<EthControllerContainer>& ethControllerContainers);
-[[nodiscard]] std::vector<LinController> Convert(const std::vector<LinControllerContainer>& linControllerContainers);
-[[nodiscard]] std::vector<FrController> Convert(const std::vector<FrControllerContainer>& frControllerContainers);
+[[nodiscard]] std::vector<IoSignal> Convert(
+    const std::vector<IoSignalContainer>& ioSignalContainers);
+[[nodiscard]] std::vector<CanController> Convert(
+    const std::vector<CanControllerContainer>& canControllerContainers);
+[[nodiscard]] std::vector<EthController> Convert(
+    const std::vector<EthControllerContainer>& ethControllerContainers);
+[[nodiscard]] std::vector<LinController> Convert(
+    const std::vector<LinControllerContainer>& linControllerContainers);
+[[nodiscard]] std::vector<FrController> Convert(
+    const std::vector<FrControllerContainer>& frControllerContainers);
 [[nodiscard]] size_t GetDataTypeSize(DataType dataType);
 
 [[nodiscard]] std::string ValueToString(DataType dataType, uint32_t length, const void* value);
-[[nodiscard]] std::string IoDataToString(const IoSignal& ioSignal, uint32_t length, const void* value);
+[[nodiscard]] std::string IoDataToString(const IoSignal& ioSignal,
+                                         uint32_t length,
+                                         const void* value);
 [[nodiscard]] std::string DataToString(const uint8_t* data, size_t dataLength, char separator);
 
 }  // namespace DsVeosCoSim

@@ -178,7 +178,9 @@ class SocketListener final {
     SocketListener(SocketListener&& other) noexcept = default;
     SocketListener& operator=(SocketListener&& other) noexcept = default;
 
-    [[nodiscard]] static Result Create(const std::string& ipAddress, uint16_t port, SocketListener& listener);
+    [[nodiscard]] static Result Create(const std::string& ipAddress,
+                                       uint16_t port,
+                                       SocketListener& listener);
 
 #ifndef _WIN32
     [[nodiscard]] static Result Create(std::string_view name, SocketListener& listener);

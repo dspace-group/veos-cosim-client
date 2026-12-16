@@ -47,7 +47,15 @@ using namespace DsVeosCoSim;
                                        IProtocol& protocol,
                                        std::unique_ptr<BusExchange>& busExchange)
 {
-    return CreateBusExchange(coSimType, connectionKind, name, controllers, {}, {}, {}, protocol, busExchange);
+    return CreateBusExchange(coSimType,
+                             connectionKind,
+                             name,
+                             controllers,
+                             {},
+                             {},
+                             {},
+                             protocol,
+                             busExchange);
 }
 
 [[nodiscard]] Result CreateBusExchange(CoSimType coSimType,
@@ -57,7 +65,15 @@ using namespace DsVeosCoSim;
                                        IProtocol& protocol,
                                        std::unique_ptr<BusExchange>& busExchange)
 {
-    return CreateBusExchange(coSimType, connectionKind, name, {}, controllers, {}, {}, protocol, busExchange);
+    return CreateBusExchange(coSimType,
+                             connectionKind,
+                             name,
+                             {},
+                             controllers,
+                             {},
+                             {},
+                             protocol,
+                             busExchange);
 }
 
 [[nodiscard]] Result CreateBusExchange(CoSimType coSimType,
@@ -67,7 +83,15 @@ using namespace DsVeosCoSim;
                                        IProtocol& protocol,
                                        std::unique_ptr<BusExchange>& busExchange)
 {
-    return CreateBusExchange(coSimType, connectionKind, name, {}, {}, controllers, {}, protocol, busExchange);
+    return CreateBusExchange(coSimType,
+                             connectionKind,
+                             name,
+                             {},
+                             {},
+                             controllers,
+                             {},
+                             protocol,
+                             busExchange);
 }
 
 [[nodiscard]] Result CreateBusExchange(CoSimType coSimType,
@@ -77,7 +101,15 @@ using namespace DsVeosCoSim;
                                        IProtocol& protocol,
                                        std::unique_ptr<BusExchange>& busExchange)
 {
-    return CreateBusExchange(coSimType, connectionKind, name, {}, {}, {}, controllers, protocol, busExchange);
+    return CreateBusExchange(coSimType,
+                             connectionKind,
+                             name,
+                             {},
+                             {},
+                             {},
+                             controllers,
+                             protocol,
+                             busExchange);
 }
 
 #ifdef _WIN32
@@ -150,7 +182,8 @@ void TestWriteBufferToChannel(std::unique_ptr<Channel>& writeChannel)
     AssertOk(endWriteResult);
 }
 
-void TestReadUInt16FromChannel(std::unique_ptr<Channel>& writeChannel, std::unique_ptr<Channel>& readChannel)
+void TestReadUInt16FromChannel(std::unique_ptr<Channel>& writeChannel,
+                               std::unique_ptr<Channel>& readChannel)
 {
     uint16_t sendValue = GenerateU16();
 
@@ -167,7 +200,8 @@ void TestReadUInt16FromChannel(std::unique_ptr<Channel>& writeChannel, std::uniq
     ASSERT_CHECKED_EQ(sendValue, receiveValue);
 }
 
-void TestReadUInt32FromChannel(std::unique_ptr<Channel>& writeChannel, std::unique_ptr<Channel>& readChannel)
+void TestReadUInt32FromChannel(std::unique_ptr<Channel>& writeChannel,
+                               std::unique_ptr<Channel>& readChannel)
 {
     uint32_t sendValue = GenerateU32();
 
@@ -184,7 +218,8 @@ void TestReadUInt32FromChannel(std::unique_ptr<Channel>& writeChannel, std::uniq
     ASSERT_CHECKED_EQ(sendValue, receiveValue);
 }
 
-void TestReadUInt64FromChannel(std::unique_ptr<Channel>& writeChannel, std::unique_ptr<Channel>& readChannel)
+void TestReadUInt64FromChannel(std::unique_ptr<Channel>& writeChannel,
+                               std::unique_ptr<Channel>& readChannel)
 {
     uint64_t sendValue = GenerateU64();
 
@@ -201,7 +236,8 @@ void TestReadUInt64FromChannel(std::unique_ptr<Channel>& writeChannel, std::uniq
     ASSERT_CHECKED_EQ(sendValue, receiveValue);
 }
 
-void TestReadBufferFromChannel(std::unique_ptr<Channel>& writeChannel, std::unique_ptr<Channel>& readChannel)
+void TestReadBufferFromChannel(std::unique_ptr<Channel>& writeChannel,
+                               std::unique_ptr<Channel>& readChannel)
 {
     std::vector<uint8_t> sendBuffer = GenerateBytes(10);
 
@@ -243,7 +279,8 @@ void TestPingPong(std::unique_ptr<Channel>& firstChannel, std::unique_ptr<Channe
     }
 }
 
-void TestSendTwoFramesAtOnce(std::unique_ptr<Channel>& writeChannel, std::unique_ptr<Channel>& readChannel)
+void TestSendTwoFramesAtOnce(std::unique_ptr<Channel>& writeChannel,
+                             std::unique_ptr<Channel>& readChannel)
 {
     uint32_t sendValue1 = GenerateU32();
     uint64_t sendValue2 = GenerateU64();
@@ -283,7 +320,8 @@ void TestStream(std::unique_ptr<Channel>& writeChannel, std::unique_ptr<Channel>
     });
 
     // Act and assert
-    AssertOk(writeChannel->GetWriter().Write(uint16_t{42}));  // Forcing the following elements to be unaligned
+    AssertOk(writeChannel->GetWriter().Write(
+        uint16_t{42}));  // Forcing the following elements to be unaligned
     for (size_t i = 0; i < Count; i++) {
         AssertOk(writeChannel->GetWriter().Write(i));
     }
@@ -299,7 +337,8 @@ void TestBigElement(std::unique_ptr<Channel>& writeChannel, std::unique_ptr<Chan
 
     std::thread thread([&] {
         auto receiveArray = std::make_unique<std::array<size_t, Count>>();
-        AssertOk(readChannel->GetReader().Read(receiveArray.get(), receiveArray->size() * sizeof(size_t)));
+        AssertOk(readChannel->GetReader().Read(receiveArray.get(),
+                                               receiveArray->size() * sizeof(size_t)));
 
         for (size_t i = 0; i < receiveArray->size(); i++) {
             ASSERT_CHECKED_EQ(i, (*receiveArray)[i]);
@@ -515,27 +554,32 @@ std::ostream& operator<<(std::ostream& stream, const FrMessageContainer& frMessa
     return stream << format_as(frMessageContainer);
 }
 
-std::ostream& operator<<(std::ostream& stream, const std::vector<IoSignalContainer>& ioSignalContainers)
+std::ostream& operator<<(std::ostream& stream,
+                         const std::vector<IoSignalContainer>& ioSignalContainers)
 {
     return stream << format_as(ioSignalContainers);
 }
 
-std::ostream& operator<<(std::ostream& stream, const std::vector<CanControllerContainer>& canControllerContainers)
+std::ostream& operator<<(std::ostream& stream,
+                         const std::vector<CanControllerContainer>& canControllerContainers)
 {
     return stream << format_as(canControllerContainers);
 }
 
-std::ostream& operator<<(std::ostream& stream, const std::vector<EthControllerContainer>& ethControllerContainers)
+std::ostream& operator<<(std::ostream& stream,
+                         const std::vector<EthControllerContainer>& ethControllerContainers)
 {
     return stream << format_as(ethControllerContainers);
 }
 
-std::ostream& operator<<(std::ostream& stream, const std::vector<LinControllerContainer>& linControllerContainers)
+std::ostream& operator<<(std::ostream& stream,
+                         const std::vector<LinControllerContainer>& linControllerContainers)
 {
     return stream << format_as(linControllerContainers);
 }
 
-std::ostream& operator<<(std::ostream& stream, const std::vector<FrControllerContainer>& frControllerContainers)
+std::ostream& operator<<(std::ostream& stream,
+                         const std::vector<FrControllerContainer>& frControllerContainers)
 {
     return stream << format_as(frControllerContainers);
 }

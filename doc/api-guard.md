@@ -2,8 +2,8 @@
 
 # API & ABI Guard
 
-Every pull request runs an automated API/ABI guard in CI to protect external
-co-simulation clients from accidental breaking changes.
+Every pull request runs an automated API/ABI guard in CI to protect external co-simulation clients
+from accidental breaking changes.
 
 ## What the guard checks
 
@@ -33,8 +33,8 @@ sudo apt-get update && sudo apt-get install -y clang python3
 
 ### Layer 2 (ABI diff)
 
-`abidw` and `abidiff` ship as part of **libabigail**. On Debian/Ubuntu they are
-provided by the `abigail-tools` package:
+`abidw` and `abidiff` ship as part of **libabigail**.
+On Debian/Ubuntu they are provided by the `abigail-tools` package:
 
 ```bash
 sudo apt-get update && sudo apt-get install -y \
@@ -59,16 +59,15 @@ abidw --version
 abidiff --version
 ```
 
-> **Debug info is required.** `abidw` reads the ABI from a binary's DWARF debug
-> information, so the shared library must be built with `-g` (the ABI build uses
-> `-DCMAKE_CXX_FLAGS="-g -Og" -DCMAKE_C_FLAGS="-g -Og"`). A stripped/release
-> binary without debug info will not produce a meaningful ABI dump.
+> **Debug info is required.** `abidw` reads the ABI from a binary's DWARF debug information,
+> so the shared library must be built with `-g` (the ABI build uses
+> `-DCMAKE_CXX_FLAGS="-g -Og" -DCMAKE_C_FLAGS="-g -Og"`).
+> A stripped/release binary without debug info will not produce a meaningful ABI dump.
 
-> **Tests must be disabled for the ABI build.** In shared mode the library
-> exports only the public `DsVeosCoSim_*` symbols with hidden visibility, so the
-> test suite (which links internal symbols) cannot be built at the same time.
-> The ABI build therefore uses `-DDSVEOSCOSIM_BUILD_TESTS=OFF` and builds only
-> the library target.
+> **Tests must be disabled for the ABI build.** In shared mode the library exports only the public
+> `DsVeosCoSim_*` symbols with hidden visibility, so the test suite (which links internal symbols)
+> cannot be built at the same time. The ABI build therefore uses `-DDSVEOSCOSIM_BUILD_TESTS=OFF` and
+> builds only the library target.
 
 ## Running the checks locally
 
@@ -83,8 +82,8 @@ No output means no public API change.
 
 ### Layer 2 — ABI diff
 
-Use the helper script, which builds the shared library (tests off, with debug
-info), dumps its ABI, and compares against the baseline:
+Use the helper script, which builds the shared library (tests off, with debug info), dumps its ABI,
+and compares against the baseline:
 
 ```bash
 ./tools/abi-diff.sh            # compare against the committed baseline
@@ -127,15 +126,14 @@ When you deliberately change the public API/ABI, in the same PR:
 | Additive: new function/struct/enum, appended optional field | baseline update / compatible | MINOR (1.2.0 -> 1.3.0) |
 | No public API change | passes | PATCH (1.2.0 -> 1.2.1) |
 
-The v1.2.0 size-type widening (`int32_t` -> `size_t`) is a textbook MAJOR change:
-under this policy it would have been released as 2.0.0.
+The v1.2.0 size-type widening (`int32_t` -> `size_t`) is a textbook MAJOR change: under this policy
+it would have been released as 2.0.0.
 
 ## Suppressing known noise (Layer 2)
 
-Internal/bundled dependencies (such as the hidden-visibility `fmt`) are not part
-of the public contract. Suppress them in
-[`api/abi-suppressions.txt`](../api/abi-suppressions.txt) so the guard only
-reacts to genuine public API changes. Keep suppressions narrow and documented.
+Internal/bundled dependencies (such as the hidden-visibility `fmt`) are not part of the public
+contract. Suppress them in [`api/abi-suppressions.txt`](../api/abi-suppressions.txt) so the guard
+only reacts to genuine public API changes. Keep suppressions narrow and documented.
 
 ## Making the guard required
 

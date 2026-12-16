@@ -35,13 +35,14 @@ using SignalExchangeDetail::RemoteSignalExchangePart;
 
 namespace {
 
-[[nodiscard]] Result CreateSignalExchangePart(CoSimType coSimType,
-                                              [[maybe_unused]] ConnectionKind connectionKind,
-                                              [[maybe_unused]] std::string_view name,
-                                              const std::vector<IoSignal>& signals,
-                                              IProtocol& protocol,
-                                              [[maybe_unused]] bool isWritePart,
-                                              std::unique_ptr<ISignalExchangePart>& signalExchangePart)
+[[nodiscard]] Result CreateSignalExchangePart(
+    CoSimType coSimType,
+    [[maybe_unused]] ConnectionKind connectionKind,
+    [[maybe_unused]] std::string_view name,
+    const std::vector<IoSignal>& signals,
+    IProtocol& protocol,
+    [[maybe_unused]] bool isWritePart,
+    std::unique_ptr<ISignalExchangePart>& signalExchangePart)
 {
 #ifdef _WIN32
     if (connectionKind == ConnectionKind::Local) {
@@ -50,7 +51,10 @@ namespace {
             partName = fmt::format("{}.{}", name, isWritePart ? "Incoming" : "Outgoing");
         }
 
-        CheckResult(LocalSignalExchangePart::Create(protocol, signals, std::move(partName), signalExchangePart));
+        CheckResult(LocalSignalExchangePart::Create(protocol,
+                                                    signals,
+                                                    std::move(partName),
+                                                    signalExchangePart));
     } else {
 #endif
         CheckResult(RemoteSignalExchangePart::Create(protocol, signals, signalExchangePart));
@@ -59,7 +63,8 @@ namespace {
 #endif
 
     if (coSimType == CoSimType::Client) {
-        signalExchangePart = std::make_unique<LockedSignalExchangePart>(std::move(signalExchangePart));
+        signalExchangePart =
+            std::make_unique<LockedSignalExchangePart>(std::move(signalExchangePart));
     }
 
     return CreateOk();
@@ -82,7 +87,9 @@ void SignalExchange::ClearData() const
     _writePart->ClearData();
 }
 
-[[nodiscard]] Result SignalExchange::Write(IoSignalId signalId, uint32_t length, const void* value) const
+[[nodiscard]] Result SignalExchange::Write(IoSignalId signalId,
+                                           uint32_t length,
+                                           const void* value) const
 {
     return _writePart->Write(signalId, length, value);
 }
@@ -92,7 +99,9 @@ void SignalExchange::ClearData() const
     return _readPart->Read(signalId, length, value);
 }
 
-[[nodiscard]] Result SignalExchange::Read(IoSignalId signalId, uint32_t& length, const void** value) const
+[[nodiscard]] Result SignalExchange::Read(IoSignalId signalId,
+                                          uint32_t& length,
+                                          const void** value) const
 {
     return _readPart->Read(signalId, length, value);
 }
@@ -125,10 +134,22 @@ void SignalExchange::ClearData() const
     }
 
     std::unique_ptr<ISignalExchangePart> writePart;
-    CheckResult(CreateSignalExchangePart(coSimType, connectionKind, name, *writeSignals, protocol, true, writePart));
+    CheckResult(CreateSignalExchangePart(coSimType,
+                                         connectionKind,
+                                         name,
+                                         *writeSignals,
+                                         protocol,
+                                         true,
+                                         writePart));
 
     std::unique_ptr<ISignalExchangePart> readPart;
-    CheckResult(CreateSignalExchangePart(coSimType, connectionKind, name, *readSignals, protocol, false, readPart));
+    CheckResult(CreateSignalExchangePart(coSimType,
+                                         connectionKind,
+                                         name,
+                                         *readSignals,
+                                         protocol,
+                                         false,
+                                         readPart));
 
     signalExchange = std::make_unique<SignalExchange>(std::move(writePart), std::move(readPart));
     signalExchange->ClearData();

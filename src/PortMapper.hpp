@@ -53,7 +53,9 @@ class PortMapperServer final {
                                             std::unique_ptr<PortMapperServer>& portMapperServer,
                                             TcpConnectionCheck checkConnection = {});
 
-[[nodiscard]] Result PortMapperGetPort(const std::string& ipAddress, std::string_view serverName, uint16_t& port);
+[[nodiscard]] Result PortMapperGetPort(const std::string& ipAddress,
+                                       std::string_view serverName,
+                                       uint16_t& port);
 [[nodiscard]] Result PortMapperSetPort(std::string_view name, uint16_t port);
 [[nodiscard]] Result PortMapperUnsetPort(std::string_view name);
 

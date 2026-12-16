@@ -11,7 +11,8 @@
 
 ## Handle Ownership
 
-- [DsVeosCoSim_Create](../api-reference/functions/DsVeosCoSim_Create.md) creates a handle owned by the caller.
+- [DsVeosCoSim_Create](../api-reference/functions/DsVeosCoSim_Create.md) creates a handle owned by
+  the caller.
 - Release that handle with [DsVeosCoSim_Destroy](../api-reference/functions/DsVeosCoSim_Destroy.md).
 - Do not free the handle yourself.
 
@@ -53,10 +54,12 @@ If you need any of this data after the callback returns, copy it during the call
 
 - Receive functions fill caller-provided output structures.
 - Signal read and write functions operate on caller-provided buffers.
-- For [DsVeosCoSim_WriteOutgoingSignal](../api-reference/functions/DsVeosCoSim_WriteOutgoingSignal.md), the caller
-  retains ownership of the provided value buffer.
+- For
+  [DsVeosCoSim_WriteOutgoingSignal](../api-reference/functions/DsVeosCoSim_WriteOutgoingSignal.md),
+  the caller retains ownership of the provided value buffer.
 
-When in doubt, prefer copying data into application-owned storage instead of caching library-owned pointers.
+When in doubt, prefer copying data into application-owned storage instead of caching library-owned
+pointers.
 
 ## Practical Recommendations
 

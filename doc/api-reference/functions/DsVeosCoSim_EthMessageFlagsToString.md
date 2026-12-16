@@ -12,8 +12,9 @@
 
 Formats Ethernet message flags as a string.
 
-This function follows a two-call pattern. Call it once with `buffer` set to `NULL` to obtain the required buffer siz
-(including the terminating null) in `bufferSize`, then call it again with a buffer of at least that size.
+This function follows a two-call pattern. Call it once with `buffer` set to `NULL` to obtain the
+required buffer size (including the terminating null) in `bufferSize`,
+then call it again with a buffer of at least that size.
 
 ## Syntax
 
@@ -43,6 +44,6 @@ On input, the size of `buffer`. On output, the required size including the termi
 
 > [DsVeosCoSim_Result](../enumerations/DsVeosCoSim_Result.md)
 
-`DsVeosCoSim_Result_Ok` on success. `DsVeosCoSim_Result_Full` if `buffer` is `NULL` or too small; in that case the
-required size (including the terminating null) is written to `bufferSize`. `DsVeosCoSim_Result_InvalidArgument` if a
-required argument is `NULL`.
+`DsVeosCoSim_Result_Ok` on success. `DsVeosCoSim_Result_Full` if `buffer` is `NULL` or too small;
+in that case the required size (including the terminating null) is written to `bufferSize`.
+`DsVeosCoSim_Result_InvalidArgument` if a required argument is `NULL`.

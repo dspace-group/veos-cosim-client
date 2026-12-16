@@ -55,7 +55,8 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
         SignalRegistry signalRegistry;
         CheckResult(SignalRegistry::Create(ioSignals, signalRegistry));
 
-        std::unordered_map<IoSignalId, SignalMetaData>& metaDataLookup = signalRegistry.GetMetaDataLookup();
+        std::unordered_map<IoSignalId, SignalMetaData>& metaDataLookup =
+            signalRegistry.GetMetaDataLookup();
         auto changedSignalsQueue = RingBuffer<SignalMetaDataPtr>(metaDataLookup.size());
         std::vector<SignalValueState> signalStates(metaDataLookup.size());
         for (auto& [signalId, metaData] : metaDataLookup) {
@@ -68,10 +69,11 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
             signalStates[metaData.signalIndex] = std::move(signalState);
         }
 
-        signalExchangePart = std::make_unique<RemoteSignalExchangePart>(protocol,
-                                                                        std::move(signalRegistry),
-                                                                        std::move(signalStates),
-                                                                        std::move(changedSignalsQueue));
+        signalExchangePart =
+            std::make_unique<RemoteSignalExchangePart>(protocol,
+                                                       std::move(signalRegistry),
+                                                       std::move(signalStates),
+                                                       std::move(changedSignalsQueue));
         return CreateOk();
     }
 
@@ -98,7 +100,8 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
 
         if (metaData->info.sizeKind == SizeKind::Variable) {
             if (length > metaData->info.length) {
-                LogError("Length of variable sized IO signal '{}' exceeds max size.", metaData->info.name);
+                LogError("Length of variable sized IO signal '{}' exceeds max size.",
+                         metaData->info.name);
                 return CreateError();
             }
 
@@ -175,10 +178,12 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
         while (_changedSignalsQueue.TryPopFront(metaData)) {
             auto& [currentLength, isChanged, buffer] = _signalStates[metaData->signalIndex];
 
-            CheckResultWithMessage(_protocol.WriteSignalId(writer, metaData->info.id), "Could not write signal id.");
+            CheckResultWithMessage(_protocol.WriteSignalId(writer, metaData->info.id),
+                                   "Could not write signal id.");
 
             if (metaData->info.sizeKind == SizeKind::Variable) {
-                CheckResultWithMessage(_protocol.WriteLength(writer, currentLength), "Could not write signal length.");
+                CheckResultWithMessage(_protocol.WriteLength(writer, currentLength),
+                                       "Could not write signal length.");
             }
 
             size_t totalSize = metaData->dataTypeSize * currentLength;
@@ -204,7 +209,8 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
 
         for (size_t i = 0; i < ioSignalChangedCount; i++) {
             IoSignalId signalId{};
-            CheckResultWithMessage(_protocol.ReadSignalId(reader, signalId), "Could not read signal id.");
+            CheckResultWithMessage(_protocol.ReadSignalId(reader, signalId),
+                                   "Could not read signal id.");
 
             SignalMetaDataPtr metaData{};
             CheckResult(_signalRegistry.FindMetaData(signalId, metaData));
@@ -212,9 +218,11 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
 
             if (metaData->info.sizeKind == SizeKind::Variable) {
                 uint32_t length = 0;
-                CheckResultWithMessage(_protocol.ReadLength(reader, length), "Could not read signal length.");
+                CheckResultWithMessage(_protocol.ReadLength(reader, length),
+                                       "Could not read signal length.");
                 if (length > metaData->info.length) {
-                    LogError("Length of variable sized IO signal '{}' exceeds max size.", metaData->info.name);
+                    LogError("Length of variable sized IO signal '{}' exceeds max size.",
+                             metaData->info.name);
                     return CreateError();
                 }
 
@@ -226,7 +234,9 @@ class RemoteSignalExchangePart final : public ISignalExchangePart {
                                    "Could not read signal data.");
 
             if (IsProtocolTracingEnabled()) {
-                LogProtData(IoDataToString(metaData->info, signalState.currentLength, signalState.buffer.data()));
+                LogProtData(IoDataToString(metaData->info,
+                                           signalState.currentLength,
+                                           signalState.buffer.data()));
             }
 
             if (callbacks.incomingSignalChangedCallback) {

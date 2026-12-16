@@ -68,13 +68,17 @@ class LockedBusExchangePart final : public IBusExchangePart<TBus> {
         return _proxiedPart->Serialize(writer);
     }
 
-    [[nodiscard]] Result Deserialize(ChannelReader& reader,
-                                     SimulationTime simulationTime,
-                                     const BusMessageCallback<TBus>& messageCallback,
-                                     const BusMessageContainerCallback<TBus>& messageContainerCallback) override
+    [[nodiscard]] Result Deserialize(
+        ChannelReader& reader,
+        SimulationTime simulationTime,
+        const BusMessageCallback<TBus>& messageCallback,
+        const BusMessageContainerCallback<TBus>& messageContainerCallback) override
     {
         std::scoped_lock lock(_mutex);
-        return _proxiedPart->Deserialize(reader, simulationTime, messageCallback, messageContainerCallback);
+        return _proxiedPart->Deserialize(reader,
+                                         simulationTime,
+                                         messageCallback,
+                                         messageContainerCallback);
     }
 
   private:

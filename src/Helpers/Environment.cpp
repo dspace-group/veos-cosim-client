@@ -16,7 +16,8 @@ namespace {
 
 [[nodiscard]] bool TryGetEnvValue(const std::string& name, size_t& value, int base)
 {
-    if (const char* stringValue = std::getenv(name.c_str()); stringValue) {  // NOLINT(concurrency-mt-unsafe)
+    if (const char* stringValue = std::getenv(name.c_str());
+        stringValue) {  // NOLINT(concurrency-mt-unsafe)
         char* end{};
         if constexpr (sizeof(void*) == 8) {
             value = std::strtoull(stringValue, &end, base);
@@ -56,7 +57,8 @@ namespace {
     constexpr int32_t maxPort = 65535;
 
     size_t intValue{};
-    if (TryGetDecimalValue("VEOS_COSIM_PORTMAPPER_PORT", intValue) && ((intValue > 0) && (intValue <= maxPort))) {
+    if (TryGetDecimalValue("VEOS_COSIM_PORTMAPPER_PORT", intValue) &&
+        ((intValue > 0) && (intValue <= maxPort))) {
         return static_cast<uint16_t>(intValue);
     }
 

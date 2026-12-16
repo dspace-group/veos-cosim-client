@@ -28,7 +28,8 @@ enum {
 
 > DsVeosCoSim_EthMessageFlags_Loopback
 
-For transmit and receive messages. Indicates that the Ethernet message is transmitted back to the sender as well.
+For transmit and receive messages.
+Indicates that the Ethernet message is transmitted back to the sender as well.
 
 > DsVeosCoSim_EthMessageFlags_Error
 

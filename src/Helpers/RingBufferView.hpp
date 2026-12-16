@@ -76,8 +76,8 @@ class RingBufferView final {
     uint32_t _readIndex{};
     uint32_t _writeIndex{};
 
-    // Zero sized array would be correct here, since the items are inside a shared memory. But that leads to
-    // warnings, so we set the size to 1
+    // Zero sized array would be correct here, since the items are inside a shared memory. But that
+    // leads to warnings, so we set the size to 1
     T _items[1]{};
 };
 

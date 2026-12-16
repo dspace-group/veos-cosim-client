@@ -22,7 +22,8 @@ DSVEOSCOSIM_DECL const char* DsVeosCoSim_LinControllerTypeToString(
 
 ## Parameters
 
-> [DsVeosCoSim_LinControllerType](../enumerations/DsVeosCoSim_LinControllerType.md) linControllerType
+> [DsVeosCoSim_LinControllerType](../enumerations/DsVeosCoSim_LinControllerType.md)
+> linControllerType
 
 The LIN controller type value to convert.
 

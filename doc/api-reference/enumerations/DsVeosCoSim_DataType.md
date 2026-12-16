@@ -34,8 +34,8 @@ typedef enum DsVeosCoSim_DataType {
 
 > DsVeosCoSim_DataType_Bool
 
-The data type of the signal is Boolean.
-The C data type is `uint8_t`, where 0 equals false and any other value equals true.
+The data type of the signal is Boolean. The C data type is `uint8_t`,
+where 0 equals false and any other value equals true.
 
 > DsVeosCoSim_DataType_Int8
 

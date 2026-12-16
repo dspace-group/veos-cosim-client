@@ -14,8 +14,8 @@
 Finishes the current command in a polling-based simulation.
 
 `DsVeosCoSim_FinishCommand` must be called after each successful call to
-[DsVeosCoSim_PollCommand](DsVeosCoSim_PollCommand.md) or [DsVeosCoSim_PollCommand2](DsVeosCoSim_PollCommand2.md) that
-returns a command.
+[DsVeosCoSim_PollCommand](DsVeosCoSim_PollCommand.md) or
+[DsVeosCoSim_PollCommand2](DsVeosCoSim_PollCommand2.md) that returns a command.
 
 ## Syntax
 

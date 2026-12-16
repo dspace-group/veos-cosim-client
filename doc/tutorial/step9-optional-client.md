@@ -73,7 +73,8 @@ veos-model import -n ./DsVeosCoSim.osa -p ./Example.json
 
 ## 4 What it does
 
-This change lets the simulation start without a connection. Also, if the connection is lost, the simulation continues.
+This change lets the simulation start without a connection.
+Also, if the connection is lost, the simulation continues.
 
 ## 5 Running the Co-Simulation
 

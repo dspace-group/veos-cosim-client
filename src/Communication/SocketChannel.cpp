@@ -140,7 +140,9 @@ class SocketChannel final : public Channel {  // NOLINT(misc-use-internal-linkag
 
 class TcpChannelServer final : public ChannelServer {  // NOLINT(misc-use-internal-linkage)
   public:
-    TcpChannelServer(std::vector<SocketListener> listeners, uint16_t port, TcpConnectionCheck checkConnection)
+    TcpChannelServer(std::vector<SocketListener> listeners,
+                     uint16_t port,
+                     TcpConnectionCheck checkConnection)
         : _listeners(std::move(listeners))
         , _port(port)
         , _checkConnection(std::move(checkConnection))
@@ -243,7 +245,11 @@ class LocalChannelServer final : public ChannelServer {
     CheckResult(StartupNetwork());
 
     SocketClient client{};
-    CheckResult(SocketClient::TryConnect(remoteIpAddress, remotePort, localPort, timeoutInMilliseconds, client));
+    CheckResult(SocketClient::TryConnect(remoteIpAddress,
+                                         remotePort,
+                                         localPort,
+                                         timeoutInMilliseconds,
+                                         client));
     channel = std::make_unique<SocketChannel>(std::move(client));
     return CreateOk();
 }
@@ -268,13 +274,15 @@ class LocalChannelServer final : public ChannelServer {
         port = 0;
     }
 
-    server = std::make_unique<TcpChannelServer>(std::move(listeners), port, std::move(checkConnection));
+    server =
+        std::make_unique<TcpChannelServer>(std::move(listeners), port, std::move(checkConnection));
     return CreateOk();
 }
 
 #ifndef _WIN32
 
-[[nodiscard]] Result TryConnectToLocalChannel(const std::string& name, std::unique_ptr<Channel>& channel)
+[[nodiscard]] Result TryConnectToLocalChannel(const std::string& name,
+                                              std::unique_ptr<Channel>& channel)
 {
     CheckResult(StartupNetwork());
 
@@ -288,7 +296,8 @@ class LocalChannelServer final : public ChannelServer {
     return CreateOk();
 }
 
-[[nodiscard]] Result CreateLocalChannelServer(const std::string& name, std::unique_ptr<ChannelServer>& server)
+[[nodiscard]] Result CreateLocalChannelServer(const std::string& name,
+                                              std::unique_ptr<ChannelServer>& server)
 {
     CheckResult(StartupNetwork());
 

@@ -50,8 +50,12 @@ namespace {
         return CreateOk();
     }
 
-    int32_t sizeNeeded =
-        MultiByteToWideChar(CP_UTF8, 0, utf8String.c_str(), static_cast<int32_t>(utf8String.size()), nullptr, 0);
+    int32_t sizeNeeded = MultiByteToWideChar(CP_UTF8,
+                                             0,
+                                             utf8String.c_str(),
+                                             static_cast<int32_t>(utf8String.size()),
+                                             nullptr,
+                                             0);
     if (sizeNeeded <= 0) {
         LogError(GetLastWindowsError(), "Could not convert UTF-8 string to wide string.");
         return CreateError();
@@ -276,15 +280,21 @@ SharedMemory& SharedMemory::operator=(SharedMemory&& other) noexcept
     return *this;
 }
 
-[[nodiscard]] Result SharedMemory::CreateOrOpen(std::string_view name, size_t size, SharedMemory& sharedMemory)
+[[nodiscard]] Result SharedMemory::CreateOrOpen(std::string_view name,
+                                                size_t size,
+                                                SharedMemory& sharedMemory)
 {
     std::wstring fullName;
     CheckResult(GetFullSharedMemoryName(name, fullName));
 
     DWORD sizeHigh{};
     auto sizeLow = static_cast<DWORD>(size);
-    Handle handle(
-        CreateFileMappingW(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, sizeHigh, sizeLow, fullName.c_str()));
+    Handle handle(CreateFileMappingW(INVALID_HANDLE_VALUE,
+                                     nullptr,
+                                     PAGE_READWRITE,
+                                     sizeHigh,
+                                     sizeLow,
+                                     fullName.c_str()));
     if (!handle.IsValid()) {
         LogError(GetLastWindowsError(), "Could not create or open shared memory.");
         return CreateError();
@@ -300,7 +310,9 @@ SharedMemory& SharedMemory::operator=(SharedMemory&& other) noexcept
     return CreateOk();
 }
 
-[[nodiscard]] Result SharedMemory::TryOpenExisting(std::string_view name, size_t size, SharedMemory& sharedMemory)
+[[nodiscard]] Result SharedMemory::TryOpenExisting(std::string_view name,
+                                                   size_t size,
+                                                   SharedMemory& sharedMemory)
 {
     std::wstring fullName;
     CheckResult(GetFullSharedMemoryName(name, fullName));
@@ -365,7 +377,10 @@ ShmPipePart::~ShmPipePart() noexcept
     Disconnect();
 }
 
-[[nodiscard]] Result ShmPipePart::Create(std::string_view name, bool isWriter, bool isServer, ShmPipePart& pipe)
+[[nodiscard]] Result ShmPipePart::Create(std::string_view name,
+                                         bool isWriter,
+                                         bool isServer,
+                                         ShmPipePart& pipe)
 {
     NamedLock mutex;
     CheckResult(NamedLock::Create(name, mutex));
@@ -404,7 +419,11 @@ ShmPipePart::~ShmPipePart() noexcept
         header.readIndex.store(0, std::memory_order_release);
     }
 
-    pipe = ShmPipePart(std::move(newDataEvent), std::move(newSpaceEvent), std::move(sharedMemory), isWriter, isServer);
+    pipe = ShmPipePart(std::move(newDataEvent),
+                       std::move(newSpaceEvent),
+                       std::move(sharedMemory),
+                       isWriter,
+                       isServer);
     return CreateOk();
 }
 
@@ -563,8 +582,8 @@ void ShmPipePart::Disconnect() const
     }
 
     if (!_counterPartProcess.IsValid()) {
-        _counterPartProcess =
-            Handle(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, counterPartPid));
+        _counterPartProcess = Handle(
+            OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, counterPartPid));
         if (!_counterPartProcess.IsValid()) {
             return CreateNotConnected();
         }
@@ -618,7 +637,8 @@ void ShmPipePart::Disconnect() const
     CheckResult(_newSpaceEvent.Set());
 
     bool hasTimeout = timeoutInMilliseconds != Infinite;
-    auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(timeoutInMilliseconds);
+    auto deadline =
+        std::chrono::steady_clock::now() + std::chrono::milliseconds(timeoutInMilliseconds);
 
     // Slow path
     while (GetAvailableData(header) == 0) {
@@ -627,7 +647,8 @@ void ShmPipePart::Disconnect() const
             return CreateTimeout();
         }
 
-        auto remainingMs = std::chrono::duration_cast<std::chrono::milliseconds>(deadline - now).count();
+        auto remainingMs =
+            std::chrono::duration_cast<std::chrono::milliseconds>(deadline - now).count();
         uint32_t waitMs = static_cast<uint32_t>(std::min<int64_t>(remainingMs, 1));
 
         Result result = _newDataEvent.Wait(waitMs);
@@ -675,7 +696,8 @@ void ShmPipePart::Disconnect() const
                 _counterPartDetectionStart = now;
             }
 
-            if ((now - _counterPartDetectionStart) >= std::chrono::milliseconds(ConnectionTimeoutInMilliseconds)) {
+            if ((now - _counterPartDetectionStart) >=
+                std::chrono::milliseconds(ConnectionTimeoutInMilliseconds)) {
                 LogError("Counterpart still not connected after 5 seconds.");
                 return CreateError();
             }
@@ -690,8 +712,8 @@ void ShmPipePart::Disconnect() const
     _counterPartDetectionStart = {};
 
     if (!_counterPartProcess.IsValid()) {
-        _counterPartProcess =
-            Handle(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, counterPartPid));
+        _counterPartProcess = Handle(
+            OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION | SYNCHRONIZE, FALSE, counterPartPid));
     }
 
     if (IsProcessRunning(_counterPartProcess)) {
@@ -830,11 +852,13 @@ void ShmPipeListener::Stop()
     uint32_t counterToUse = _lastCounter;
     _lastCounter++;
 
-    std::string writerName = fmt::format("{}.{}.{}", _name, counterToUse, ShmPipeClient::ServerToClientPostFix);
+    std::string writerName =
+        fmt::format("{}.{}.{}", _name, counterToUse, ShmPipeClient::ServerToClientPostFix);
     ShmPipePart writer;
     CheckResult(ShmPipePart::Create(writerName, true, true, writer));
 
-    std::string readerName = fmt::format("{}.{}.{}", _name, counterToUse, ShmPipeClient::ClientToServerPostFix);
+    std::string readerName =
+        fmt::format("{}.{}.{}", _name, counterToUse, ShmPipeClient::ClientToServerPostFix);
     ShmPipePart reader;
     CheckResult(ShmPipePart::Create(readerName, false, true, reader));
 

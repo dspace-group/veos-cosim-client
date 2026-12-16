@@ -16,8 +16,8 @@ The `DsVeosCoSim_TransmitCanMessageContainer` function can be called in any call
 The timestamp property of transmitted CAN message containers is ignored.
 
 > [!NOTE]
-> Currently, the DsVeosCoSim client cannot buffer more than 512 bus messages for each bus controller.
-> If the buffer is full, the `DsVeosCoSim_TransmitCanMessageContainer` function returns
+> Currently, the DsVeosCoSim client cannot buffer more than 512 bus messages for each bus
+> controller. If the buffer is full, the `DsVeosCoSim_TransmitCanMessageContainer` function returns
 > [DsVeosCoSim_Result_Full](../enumerations/DsVeosCoSim_Result.md).
 
 ## Syntax
@@ -35,7 +35,8 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_TransmitCanMessageContainer(
 
 The handle of the VEOS CoSim client.
 
-> const [DsVeosCoSim_CanMessageContainer](../structures/DsVeosCoSim_CanMessageContainer.md)* messageContainer
+> const [DsVeosCoSim_CanMessageContainer](../structures/DsVeosCoSim_CanMessageContainer.md)*
+> messageContainer
 
 A pointer to a CAN message container to be transmitted.
 

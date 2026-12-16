@@ -37,8 +37,8 @@ This applies to:
 
 ## Receive API Availability
 
-When a receive callback is registered for a bus type, that bus data is no longer intended to be collected through the
-corresponding receive functions for the same connection.
+When a receive callback is registered for a bus type, that bus data is no longer intended to be
+collected through the corresponding receive functions for the same connection.
 
 Practical rule:
 
@@ -56,9 +56,11 @@ Polling-based co-simulation still uses the same callback registration rules.
 
 ## Local Signal Buffer Layout
 
-On Windows, local signal exchange stores two buffers per signal in shared memory: an initially active buffer followed
-by a staging buffer. Each buffer contains a `uint32_t` length followed by the signal's maximum payload.
+On Windows, local signal exchange stores two buffers per signal in shared memory: an initially
+active buffer followed by a staging buffer. Each buffer contains a `uint32_t` length followed by the
+signal's maximum payload.
 
-The buffers follow the order of the exchanged signal list, not signal IDs or hash-table iteration order. Both peers
-must use this layout convention; older builds that derive offsets from `std::unordered_map` iteration may be
-incompatible, particularly across different C++ standard libraries.
+The buffers follow the order of the exchanged signal list, not signal IDs or hash-table iteration
+order. Both peers must use this layout convention; older builds that derive offsets from
+`std::unordered_map` iteration may be incompatible, particularly across different C++ standard
+libraries.

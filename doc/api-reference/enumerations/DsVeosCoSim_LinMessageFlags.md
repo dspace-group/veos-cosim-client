@@ -19,11 +19,12 @@ Contains the possible flags of a LIN message.
 >    - `DsVeosCoSim_LinMessageFlags_WakeEvent`
 >    - `DsVeosCoSim_LinMessageFlags_SleepEvent`
 >
-> - If `DsVeosCoSim_LinMessageFlags_Header` and `DsVeosCoSim_LinMessageFlags_Response` are set simultaneously,
->   the message contains both header and response.
+> - If `DsVeosCoSim_LinMessageFlags_Header` and `DsVeosCoSim_LinMessageFlags_Response` are set
+>   simultaneously, the message contains both header and response.
 >
-> - `DsVeosCoSim_LinMessageFlags_WakeEvent` and `DsVeosCoSim_LinMessageFlags_SleepEvent` cannot be combined with each
->   other or with `DsVeosCoSim_LinMessageFlags_Header` and `DsVeosCoSim_LinMessageFlags_Response`
+> - `DsVeosCoSim_LinMessageFlags_WakeEvent` and `DsVeosCoSim_LinMessageFlags_SleepEvent` cannot be
+>   combined with each other or with `DsVeosCoSim_LinMessageFlags_Header` and
+>   `DsVeosCoSim_LinMessageFlags_Response`
 
 ## Syntax
 
@@ -50,7 +51,8 @@ enum {
 
 > DsVeosCoSim_LinMessageFlags_Loopback
 
-For transmit and receive messages. Indicates that the LIN message is transmitted back to the sender as well.
+For transmit and receive messages.
+Indicates that the LIN message is transmitted back to the sender as well.
 
 > DsVeosCoSim_LinMessageFlags_Error
 
@@ -59,7 +61,8 @@ Indicates that the LIN message transmission failed due to an error from the VEOS
 
 > DsVeosCoSim_LinMessageFlags_Drop
 
-Only for receive messages. Indicates that the LIN message was dropped due to a full buffer at the VEOS CoSim server.
+Only for receive messages.
+Indicates that the LIN message was dropped due to a full buffer at the VEOS CoSim server.
 
 > DsVeosCoSim_LinMessageFlags_Header
 
@@ -83,7 +86,8 @@ For transmit and receive messages. Indicates that the LIN message uses the enhan
 
 > DsVeosCoSim_LinMessageFlags_TransferOnce
 
-Only for transmit messages. This flag only makes sense if the DsVeosCoSim_LinMessageFlags_Response flag is set.
+Only for transmit messages.
+This flag only makes sense if the DsVeosCoSim_LinMessageFlags_Response flag is set.
 Indicates a single ad-hoc transmission of a LIN response message.
 If the message is not in the allowed response space it will be omitted silently.
 

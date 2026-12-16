@@ -71,12 +71,14 @@ class LocalSignalExchangePart final : public ISignalExchangePart {
         SignalRegistry signalRegistry;
         CheckResult(SignalRegistry::Create(ioSignals, signalRegistry));
 
-        std::unordered_map<IoSignalId, SignalMetaData>& metaDataLookup = signalRegistry.GetMetaDataLookup();
+        std::unordered_map<IoSignalId, SignalMetaData>& metaDataLookup =
+            signalRegistry.GetMetaDataLookup();
         auto changedSignalsQueue = RingBuffer<SignalMetaDataPtr>(metaDataLookup.size());
         std::vector<SignalState> signalStates(metaDataLookup.size());
 
         size_t totalSize{};
-        // Both peers must derive the shared layout from the signal list, never from hash-table iteration order.
+        // Both peers must derive the shared layout from the signal list, never from hash-table
+        // iteration order.
         for (const auto& ioSignal : ioSignals) {
             SignalMetaDataPtr metaData{};
             CheckResult(signalRegistry.FindMetaData(ioSignal.id, metaData));
@@ -98,22 +100,23 @@ class LocalSignalExchangePart final : public ISignalExchangePart {
 
         for (auto& [signalId, metaData] : metaDataLookup) {
             SignalState& signalState = signalStates[metaData.signalIndex];
-            auto activePart =
-                reinterpret_cast<SharedDataPtr>(sharedMemory.GetData() + signalState.offsetOfActivePartInShm);
-            auto stagingPart =
-                reinterpret_cast<SharedDataPtr>(sharedMemory.GetData() + signalState.offsetOfStagingPartInShm);
+            auto activePart = reinterpret_cast<SharedDataPtr>(sharedMemory.GetData() +
+                                                              signalState.offsetOfActivePartInShm);
+            auto stagingPart = reinterpret_cast<SharedDataPtr>(
+                sharedMemory.GetData() + signalState.offsetOfStagingPartInShm);
             if (metaData.info.sizeKind == SizeKind::Fixed) {
                 activePart->currentLength = metaData.info.length;
                 stagingPart->currentLength = metaData.info.length;
             }
         }
 
-        auto localSignalExchangePart = std::make_unique<LocalSignalExchangePart>(protocol,
-                                                                                 std::move(name),
-                                                                                 std::move(signalRegistry),
-                                                                                 std::move(signalStates),
-                                                                                 std::move(sharedMemory),
-                                                                                 std::move(changedSignalsQueue));
+        auto localSignalExchangePart =
+            std::make_unique<LocalSignalExchangePart>(protocol,
+                                                      std::move(name),
+                                                      std::move(signalRegistry),
+                                                      std::move(signalStates),
+                                                      std::move(sharedMemory),
+                                                      std::move(changedSignalsQueue));
         localSignalExchangePart->ClearData();
         signalExchangePart = std::move(localSignalExchangePart);
         return CreateOk();
@@ -157,7 +160,8 @@ class LocalSignalExchangePart final : public ISignalExchangePart {
         bool currentLengthChanged{};
         if (metaData->info.sizeKind == SizeKind::Variable) {
             if (length > metaData->info.length) {
-                LogError("Length of variable sized IO signal '{}' exceeds max size.", metaData->info.name);
+                LogError("Length of variable sized IO signal '{}' exceeds max size.",
+                         metaData->info.name);
                 return CreateError();
             }
 
@@ -239,10 +243,12 @@ class LocalSignalExchangePart final : public ISignalExchangePart {
 
             if (IsProtocolTracingEnabled()) {
                 SharedDataPtr activePart = GetSharedData(signalState.offsetOfActivePartInShm);
-                LogProtData(IoDataToString(metaData->info, activePart->currentLength, activePart->data));
+                LogProtData(
+                    IoDataToString(metaData->info, activePart->currentLength, activePart->data));
             }
 
-            CheckResultWithMessage(_protocol.WriteSignalId(writer, metaData->info.id), "Could not write signal id.");
+            CheckResultWithMessage(_protocol.WriteSignalId(writer, metaData->info.id),
+                                   "Could not write signal id.");
 
             signalState.isChanged = false;
         }
@@ -260,7 +266,8 @@ class LocalSignalExchangePart final : public ISignalExchangePart {
 
         for (size_t i = 0; i < ioSignalChangedCount; i++) {
             IoSignalId signalId{};
-            CheckResultWithMessage(_protocol.ReadSignalId(reader, signalId), "Could not read signal id.");
+            CheckResultWithMessage(_protocol.ReadSignalId(reader, signalId),
+                                   "Could not read signal id.");
 
             SignalMetaDataPtr metaData{};
             CheckResult(_signalRegistry.FindMetaData(signalId, metaData));
@@ -271,7 +278,8 @@ class LocalSignalExchangePart final : public ISignalExchangePart {
             SharedDataPtr activePart = GetSharedData(signalState.offsetOfActivePartInShm);
 
             if (IsProtocolTracingEnabled()) {
-                LogProtData(IoDataToString(metaData->info, activePart->currentLength, activePart->data));
+                LogProtData(
+                    IoDataToString(metaData->info, activePart->currentLength, activePart->data));
             }
 
             if (callbacks.incomingSignalChangedCallback) {

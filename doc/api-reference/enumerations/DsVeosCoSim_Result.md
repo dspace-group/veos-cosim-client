@@ -39,11 +39,13 @@ The function call failed with an error. In this case, a log message is sent via 
 
 > DsVeosCoSim_Result_Empty
 
-Only for bus message receive functions. Indicates that no bus message was found in the internal buffer.
+Only for bus message receive functions.
+Indicates that no bus message was found in the internal buffer.
 
 > DsVeosCoSim_Result_Full
 
-Only for bus message transmit functions. Indicates that no space is left for new bus messages in the internal buffer.
+Only for bus message transmit functions.
+Indicates that no space is left for new bus messages in the internal buffer.
 
 > DsVeosCoSim_Result_InvalidArgument
 

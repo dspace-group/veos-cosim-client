@@ -53,7 +53,8 @@ The flags of the FlexRay message.
 
 The length of the FlexRay message payload in bytes.
 
-> uint8_t data[[DSVEOSCOSIM_FLEXRAY_MESSAGE_MAX_LENGTH](../macros/DSVEOSCOSIM_FLEXRAY_MESSAGE_MAX_LENGTH.md)]
+> uint8_t
+> data[[DSVEOSCOSIM_FLEXRAY_MESSAGE_MAX_LENGTH](../macros/DSVEOSCOSIM_FLEXRAY_MESSAGE_MAX_LENGTH.md)]
 
 The FlexRay message payload.
 

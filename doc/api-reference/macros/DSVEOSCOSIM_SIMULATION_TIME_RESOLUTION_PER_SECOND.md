@@ -9,8 +9,9 @@
 
 ## Description
 
-Defines the conversion factor between [DsVeosCoSim_SimulationTime](../simple-types/DsVeosCoSim_SimulationTime.md) and
-seconds in data type double.
+Defines the conversion factor between
+[DsVeosCoSim_SimulationTime](../simple-types/DsVeosCoSim_SimulationTime.md) and seconds in data type
+double.
 
 ## Syntax
 

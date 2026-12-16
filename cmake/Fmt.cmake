@@ -5,12 +5,16 @@ if(NOT TARGET fmt::fmt AND NOT TARGET fmt::fmt-header-only)
 endif()
 
 if(NOT TARGET fmt::fmt AND NOT TARGET fmt::fmt-header-only
-   AND DSVEOSCOSIM_USE_BUNDLED_FMT AND EXISTS "${CMAKE_CURRENT_LIST_DIR}/../third_party/fmt/CMakeLists.txt")
+   AND DSVEOSCOSIM_USE_BUNDLED_FMT
+   AND EXISTS "${CMAKE_CURRENT_LIST_DIR}/../third_party/fmt/CMakeLists.txt")
   if(NOT DEFINED FMT_SYSTEM_HEADERS)
     set(FMT_SYSTEM_HEADERS ON CACHE BOOL "Expose vendored fmt headers as system headers")
   endif()
 
-  add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../third_party/fmt" "${CMAKE_CURRENT_BINARY_DIR}/third_party/fmt" EXCLUDE_FROM_ALL)
+  add_subdirectory(
+    "${CMAKE_CURRENT_LIST_DIR}/../third_party/fmt"
+    "${CMAKE_CURRENT_BINARY_DIR}/third_party/fmt"
+    EXCLUDE_FROM_ALL)
 
   if(DSVEOSCOSIM_SUPPRESS_VENDORED_FMT_WARNINGS AND TARGET fmt)
     if(MSVC)
@@ -43,5 +47,7 @@ if(TARGET fmt::fmt)
 elseif(TARGET fmt::fmt-header-only)
   set(DSVEOSCOSIM_FMT_TARGET fmt::fmt-header-only)
 else()
-  message(FATAL_ERROR "DsVeosCoSim requires fmt. Provide fmt::fmt or fmt::fmt-header-only, install a fmt CMake package, or initialize third_party/fmt and enable DSVEOSCOSIM_USE_BUNDLED_FMT.")
+  message(
+    FATAL_ERROR
+    "DsVeosCoSim requires fmt. Provide fmt::fmt or fmt::fmt-header-only, install a fmt CMake package, or initialize third_party/fmt and enable DSVEOSCOSIM_USE_BUNDLED_FMT.")
 endif()

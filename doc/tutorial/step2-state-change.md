@@ -25,7 +25,8 @@ This example shows how to implement simulation state change callbacks in a CoSim
 
 ## 2 Preconditions
 
-You must have created the basic CoSim client described in [Step 1: Setting Up a Basic Co-Simulation](step1-basic.md).
+You must have created the basic CoSim client described in
+[Step 1: Setting Up a Basic Co-Simulation](step1-basic.md).
 
 ## 3 How to set up the client
 
@@ -60,29 +61,34 @@ void OnLogCallback(DsVeosCoSim_Severity severity, const char* logMessage) {
 void OnEndStep(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
     // BEGIN MODIFICATION
     // Disable output for each step to make the output more readable
-    // std::cout << "Step callback received at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    // std::cout << "Step callback received at " <<
+    //     DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
     // END MODIFICATION
 }
 
 // BEGIN ADDITION
 // Called when the simulation starts
 void OnStarted(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation started at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation started at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation stops
 void OnStopped(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation stopped at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation stopped at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation pauses
 void OnPaused(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation paused at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation paused at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation continues
 void OnContinued(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation continued at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation continued at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 // END ADDITION
 
@@ -113,7 +119,8 @@ int main() {
     // END ADDITION
 
     callbacks.userData = handle; // Pass the handle to every callback
-    if (DsVeosCoSim_RunCallbackBasedCoSimulation(handle, callbacks) != DsVeosCoSim_Result_Disconnected) {
+    if (DsVeosCoSim_RunCallbackBasedCoSimulation(handle, callbacks)
+        != DsVeosCoSim_Result_Disconnected) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
     }
@@ -133,7 +140,8 @@ cmake --build ./build
 
 ## 4 What it does
 
-The additional callback functions are called each time the simulation state changes and print corresponding messages.
+The additional callback functions are called each time the simulation state changes and print
+corresponding messages.
 
 Also, the output in the step function is deactivated to make the output more readable.
 

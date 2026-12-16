@@ -53,7 +53,8 @@ The flags of the CAN message.
 
 The length of the CAN message payload in bytes.
 
-> uint8_t data[[DSVEOSCOSIM_CAN_MESSAGE_MAX_LENGTH](../macros/DSVEOSCOSIM_CAN_MESSAGE_MAX_LENGTH.md)]
+> uint8_t
+> data[[DSVEOSCOSIM_CAN_MESSAGE_MAX_LENGTH](../macros/DSVEOSCOSIM_CAN_MESSAGE_MAX_LENGTH.md)]
 
 The CAN message payload.
 

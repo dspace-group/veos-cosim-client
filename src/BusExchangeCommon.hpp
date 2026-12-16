@@ -53,12 +53,12 @@ struct FrBus {
 };
 
 template <typename TBus>
-using BusMessageCallback =
-    std::function<void(SimulationTime, const typename TBus::Controller&, const typename TBus::Message&)>;
+using BusMessageCallback = std::function<
+    void(SimulationTime, const typename TBus::Controller&, const typename TBus::Message&)>;
 
 template <typename TBus>
-using BusMessageContainerCallback =
-    std::function<void(SimulationTime, const typename TBus::Controller&, const typename TBus::MessageContainer&)>;
+using BusMessageContainerCallback = std::function<
+    void(SimulationTime, const typename TBus::Controller&, const typename TBus::MessageContainer&)>;
 
 template <typename TBus>
 struct ControllerState {
@@ -115,7 +115,8 @@ class ControllerRegistry final {
             combinedQueueCapacity += controller.queueSize;
         }
 
-        controllerRegistry = ControllerRegistry(combinedQueueCapacity, std::move(controllerStatesById));
+        controllerRegistry =
+            ControllerRegistry(combinedQueueCapacity, std::move(controllerStatesById));
         return CreateOk();
     }
 
@@ -126,7 +127,8 @@ class ControllerRegistry final {
         }
     }
 
-    [[nodiscard]] Result FindController(BusControllerId controllerId, ControllerStatePtr<TBus>& controllerState)
+    [[nodiscard]] Result FindController(BusControllerId controllerId,
+                                        ControllerStatePtr<TBus>& controllerState)
     {
         auto search = _controllerStatesById.find(controllerId);
         if (search != _controllerStatesById.end()) {
@@ -138,7 +140,8 @@ class ControllerRegistry final {
         return CreateError();
     }
 
-    [[nodiscard]] std::unordered_map<BusControllerId, ControllerState<TBus>>& GetControllerStatesById()
+    [[nodiscard]] std::unordered_map<BusControllerId, ControllerState<TBus>>&
+    GetControllerStatesById()
     {
         return _controllerStatesById;
     }
@@ -149,8 +152,9 @@ class ControllerRegistry final {
     }
 
   private:
-    ControllerRegistry(size_t combinedQueueCapacity,
-                       std::unordered_map<BusControllerId, ControllerState<TBus>> controllerStatesById)
+    ControllerRegistry(
+        size_t combinedQueueCapacity,
+        std::unordered_map<BusControllerId, ControllerState<TBus>> controllerStatesById)
         : _combinedQueueCapacity(combinedQueueCapacity)
         , _controllerStatesById(std::move(controllerStatesById))
     {
@@ -182,10 +186,11 @@ class IBusExchangePart {
     [[nodiscard]] virtual Result Receive(TMessage& message) = 0;
     [[nodiscard]] virtual Result Receive(TMessageContainer& messageContainer) = 0;
     [[nodiscard]] virtual Result Serialize(ChannelWriter& writer) = 0;
-    [[nodiscard]] virtual Result Deserialize(ChannelReader& reader,
-                                             SimulationTime simulationTime,
-                                             const BusMessageCallback<TBus>& messageCallback,
-                                             const BusMessageContainerCallback<TBus>& messageContainerCallback) = 0;
+    [[nodiscard]] virtual Result Deserialize(
+        ChannelReader& reader,
+        SimulationTime simulationTime,
+        const BusMessageCallback<TBus>& messageCallback,
+        const BusMessageContainerCallback<TBus>& messageContainerCallback) = 0;
 };
 
 }  // namespace DsVeosCoSim::BusExchangeDetail

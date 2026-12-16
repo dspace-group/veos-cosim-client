@@ -4,11 +4,23 @@ cmake_minimum_required(VERSION 3.20)
 
 project(DsVeosCoSim VERSION 1.1.0)
 
-option(BUILD_SHARED_LIBS "Build all libraries (DsVeosCoSim and its dependencies) as shared libraries" OFF)
-option(DSVEOSCOSIM_BUILD_SHARED "Build only DsVeosCoSim as a shared library and bundle its dependencies statically" OFF)
+option(
+  BUILD_SHARED_LIBS
+  "Build all libraries (DsVeosCoSim and its dependencies) as shared libraries"
+  OFF)
+option(
+  DSVEOSCOSIM_BUILD_SHARED
+  "Build only DsVeosCoSim as a shared library and bundle its dependencies statically"
+  OFF)
 option(DSVEOSCOSIM_BUILD_TESTS "Create tests for dSPACE VEOS CoSim" OFF)
-option(DSVEOSCOSIM_USE_BUNDLED_FMT "Use third_party/fmt when no fmt target or package is available" ON)
-option(DSVEOSCOSIM_SUPPRESS_VENDORED_FMT_WARNINGS "Disable compiler warnings for the vendored fmt target" ON)
+option(
+  DSVEOSCOSIM_USE_BUNDLED_FMT
+  "Use third_party/fmt when no fmt target or package is available"
+  ON)
+option(
+  DSVEOSCOSIM_SUPPRESS_VENDORED_FMT_WARNINGS
+  "Disable compiler warnings for the vendored fmt target"
+  ON)
 
 set(DSVEOSCOSIM_TYPE STATIC)
 

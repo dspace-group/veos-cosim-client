@@ -28,10 +28,11 @@
 ## 1 Introduction
 
 This example illustrates how to handle I/O signals in a co-simulation using a modification of
-[Step 7: Running a Polling-Based Simulation](step7-poll.md) and an additional CoSim server-client pair.
+[Step 7: Running a Polling-Based Simulation](step7-poll.md) and an additional CoSim server-client
+pair.
 
-The polling-based co-simulation is modified to change the value of the outgoing signal at specified times when
-the simulation is advanced by a step.
+The polling-based co-simulation is modified to change the value of the outgoing signal at specified
+times when the simulation is advanced by a step.
 The second client reads the signal from the first one and reports on each signal value change.
 
 ## 2 Preconditions
@@ -91,7 +92,8 @@ void OnCanMessage(DsVeosCoSim_SimulationTime simulationTime,
                   void* userData) {
     std::cout << "Received CAN message with ID " << message->id << " with data "
               << DataToString(message->data, message->length, '-') << " from CAN controller "
-              << canController->name << " at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+              << canController->name << " at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 int main() {
@@ -110,7 +112,8 @@ int main() {
     }
 
     // Get outgoing signals
-    if (DsVeosCoSim_GetOutgoingSignals(handle, &outgoingSignalsCount, &outgoingSignals) != DsVeosCoSim_Result_Ok) {
+    if (DsVeosCoSim_GetOutgoingSignals(handle, &outgoingSignalsCount, &outgoingSignals)
+        != DsVeosCoSim_Result_Ok) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
         return 1;
@@ -226,7 +229,8 @@ void OnLogCallback(DsVeosCoSim_Severity severity, const char* logMessage) {
 void OnEndStep(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
     uint32_t length{};
     double value{};
-    if (DsVeosCoSim_ReadIncomingSignal(userData, ioSignals[0].id, &length, &value) != DsVeosCoSim_Result_Ok) {
+    if (DsVeosCoSim_ReadIncomingSignal(userData, ioSignals[0].id, &length, &value)
+        != DsVeosCoSim_Result_Ok) {
         DsVeosCoSim_Disconnect(userData);
         return;
     }
@@ -260,7 +264,8 @@ int main() {
         return 1;
     }
 
-    if (DsVeosCoSim_GetIncomingSignals(handle, &ioSignalsCount, &ioSignals) != DsVeosCoSim_Result_Ok) {
+    if (DsVeosCoSim_GetIncomingSignals(handle, &ioSignalsCount, &ioSignals)
+        != DsVeosCoSim_Result_Ok) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
         return 1;
@@ -270,7 +275,8 @@ int main() {
     callbacks.incomingSignalChangedCallback = OnSignal;
     callbacks.simulationEndStepCallback = OnEndStep;
     callbacks.userData = handle;  // Pass the handle to every callback
-    if (DsVeosCoSim_RunCallbackBasedCoSimulation(handle, callbacks) != DsVeosCoSim_Result_Disconnected) {
+    if (DsVeosCoSim_RunCallbackBasedCoSimulation(handle, callbacks)
+        != DsVeosCoSim_Result_Disconnected) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
         return 1;
@@ -359,17 +365,16 @@ veos-model connect ./DsVeosCoSim2.osa --autoconnect-signals
 
 ## 4 What it does
 
-The modification of the first client makes the client check at each step if the current simulation time
-is a multiple of 10 milliseconds. If yes, it changes the value of the outgoing signal to
-the current simulation time in seconds.
+The modification of the first client makes the client check at each step if the current simulation
+time is a multiple of 10 milliseconds. If yes, it changes the value of the outgoing signal to the
+current simulation time in seconds.
 
-The second client performs a callback-based simulation in which the `OnSignal` function is called when the input signal
-changes.
-It then prints the new value and the corresponding simulation time.
+The second client performs a callback-based simulation in which the `OnSignal` function is called
+when the input signal changes. It then prints the new value and the corresponding simulation time.
 
-The `OnEndStep` function is called at the end of each simulation step. It reads the first incoming signal in the list
-(`ioSignals[0]`)
-and prints its value and the corresponding simulation time.
+The `OnEndStep` function is called at the end of each simulation step.
+It reads the first incoming signal in the list (`ioSignals[0]`) and prints its value and the
+corresponding simulation time.
 
 ## 5 Running the Co-Simulation
 
@@ -383,7 +388,8 @@ veos-sim load ./DsVeosCoSim2.osa
 
 ### 5.2 Run first Client
 
-Run the first client in the directory `DsVeosCoSimDemo` using the command that matches your generator:
+Run the first client in the directory `DsVeosCoSimDemo` using the command that matches your
+generator:
 
 ```console
 ./build/DsVeosCoSimDemo
@@ -397,7 +403,8 @@ On Windows with a multi-config generator such as Visual Studio, use:
 
 ### 5.3 Run second Client
 
-Run the second client in the directory `DsVeosCoSimDemo` using the command that matches your generator:
+Run the second client in the directory `DsVeosCoSimDemo` using the command that matches your
+generator:
 
 ```console
 ./build/Client2

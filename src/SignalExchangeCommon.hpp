@@ -42,7 +42,8 @@ class SignalRegistry final {
     SignalRegistry(SignalRegistry&&) noexcept = default;
     SignalRegistry& operator=(SignalRegistry&&) noexcept = default;
 
-    [[nodiscard]] static Result Create(const std::vector<IoSignal>& ioSignals, SignalRegistry& signalRegistry)
+    [[nodiscard]] static Result Create(const std::vector<IoSignal>& ioSignals,
+                                       SignalRegistry& signalRegistry)
     {
         std::unordered_map<IoSignalId, SignalMetaData> metaDataLookup;
         metaDataLookup.reserve(ioSignals.size());
@@ -116,7 +117,9 @@ class ISignalExchangePart {
     virtual void ClearData() = 0;
     [[nodiscard]] virtual Result Write(IoSignalId signalId, uint32_t length, const void* value) = 0;
     [[nodiscard]] virtual Result Read(IoSignalId signalId, uint32_t& length, void* value) = 0;
-    [[nodiscard]] virtual Result Read(IoSignalId signalId, uint32_t& length, const void** value) = 0;
+    [[nodiscard]] virtual Result Read(IoSignalId signalId,
+                                      uint32_t& length,
+                                      const void** value) = 0;
     [[nodiscard]] virtual Result Serialize(ChannelWriter& writer) = 0;
     [[nodiscard]] virtual Result Deserialize(ChannelReader& reader,
                                              SimulationTime simulationTime,

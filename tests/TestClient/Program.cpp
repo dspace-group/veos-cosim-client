@@ -113,13 +113,15 @@ void PrintCurrentRoundTripTime()
     LastRoundTripTimePrinted = now;
 
     int64_t roundTripTimeInNanoseconds{};
-    if (DsVeosCoSim_GetRoundTripTime(Client, &roundTripTimeInNanoseconds) != DsVeosCoSim_Result_Ok) {
+    if (DsVeosCoSim_GetRoundTripTime(Client, &roundTripTimeInNanoseconds) !=
+        DsVeosCoSim_Result_Ok) {
         LogError("Could not get round trip time.");
         return;
     }
 
     if (roundTripTimeInNanoseconds > 0) {
-        LogTrace("Round trip time: {} ns.", ToStr(DsVeosCoSim_SimulationTimeToString, roundTripTimeInNanoseconds));
+        LogTrace("Round trip time: {} ns.",
+                 ToStr(DsVeosCoSim_SimulationTimeToString, roundTripTimeInNanoseconds));
     }
 }
 
@@ -190,8 +192,9 @@ void StopPerformanceMeasurement()
 
     PerformanceMeasurementActive = false;
 
-    double seconds =
-        std::chrono::duration<double>(std::chrono::steady_clock::now() - PerformanceMeasurementStart).count();
+    double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() -
+                                                   PerformanceMeasurementStart)
+                         .count();
     if (seconds > 0.0) {
         LogInfo("Performance: {:.1f} steps per second average ({} steps in {:.3f} s).",
                 static_cast<double>(PerformanceStepCount) / seconds,
@@ -407,8 +410,8 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
     DsVeosCoSim_SimulationState initialState{};
     CheckDsVeosCoSimResult(DsVeosCoSim_GetSimulationState(Client, &initialState));
 
-    // This can happen with old clients. In that case we assume the state stopped, so that at least the simulation start
-    // can be passed to the server
+    // This can happen with old clients. In that case we assume the state stopped, so that at least
+    // the simulation start can be passed to the server
     if (initialState == DsVeosCoSim_SimulationState_Unloaded) {
         initialState = DsVeosCoSim_SimulationState_Stopped;
     }
@@ -417,10 +420,12 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
 
     uint32_t tmpCanControllersCount{};
     const DsVeosCoSim_CanController* tmpCanControllers{};
-    CheckDsVeosCoSimResult(DsVeosCoSim_GetCanControllers(Client, &tmpCanControllersCount, &tmpCanControllers));
+    CheckDsVeosCoSimResult(
+        DsVeosCoSim_GetCanControllers(Client, &tmpCanControllersCount, &tmpCanControllers));
     if (tmpCanControllersCount > 0) {
         CanControllers =
-            std::vector<DsVeosCoSim_CanController>(tmpCanControllers, tmpCanControllers + tmpCanControllersCount);
+            std::vector<DsVeosCoSim_CanController>(tmpCanControllers,
+                                                   tmpCanControllers + tmpCanControllersCount);
         LogTrace("Found the following CAN controllers:");
         for (const DsVeosCoSim_CanController& controller : CanControllers) {
             LogTrace("  {}", ToStr(DsVeosCoSim_CanControllerToString, &controller));
@@ -431,10 +436,12 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
 
     uint32_t tmpEthControllersCount{};
     const DsVeosCoSim_EthController* tmpEthControllers{};
-    CheckDsVeosCoSimResult(DsVeosCoSim_GetEthControllers(Client, &tmpEthControllersCount, &tmpEthControllers));
+    CheckDsVeosCoSimResult(
+        DsVeosCoSim_GetEthControllers(Client, &tmpEthControllersCount, &tmpEthControllers));
     if (tmpEthControllersCount > 0) {
         EthControllers =
-            std::vector<DsVeosCoSim_EthController>(tmpEthControllers, tmpEthControllers + tmpEthControllersCount);
+            std::vector<DsVeosCoSim_EthController>(tmpEthControllers,
+                                                   tmpEthControllers + tmpEthControllersCount);
         LogTrace("Found the following Ethernet controllers:");
         for (const DsVeosCoSim_EthController& controller : EthControllers) {
             LogTrace("  {}", ToStr(DsVeosCoSim_EthControllerToString, &controller));
@@ -445,10 +452,12 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
 
     uint32_t tmpLinControllersCount{};
     const DsVeosCoSim_LinController* tmpLinControllers{};
-    CheckDsVeosCoSimResult(DsVeosCoSim_GetLinControllers(Client, &tmpLinControllersCount, &tmpLinControllers));
+    CheckDsVeosCoSimResult(
+        DsVeosCoSim_GetLinControllers(Client, &tmpLinControllersCount, &tmpLinControllers));
     if (tmpLinControllersCount > 0) {
         LinControllers =
-            std::vector<DsVeosCoSim_LinController>(tmpLinControllers, tmpLinControllers + tmpLinControllersCount);
+            std::vector<DsVeosCoSim_LinController>(tmpLinControllers,
+                                                   tmpLinControllers + tmpLinControllersCount);
         LogTrace("Found the following LIN controllers:");
         for (const DsVeosCoSim_LinController& controller : LinControllers) {
             LogTrace("  {}", ToStr(DsVeosCoSim_LinControllerToString, &controller));
@@ -459,10 +468,12 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
 
     uint32_t tmpFrControllersCount{};
     const DsVeosCoSim_FrController* tmpFrControllers{};
-    CheckDsVeosCoSimResult(DsVeosCoSim_GetFrControllers(Client, &tmpFrControllersCount, &tmpFrControllers));
+    CheckDsVeosCoSimResult(
+        DsVeosCoSim_GetFrControllers(Client, &tmpFrControllersCount, &tmpFrControllers));
     if (tmpFrControllersCount > 0) {
         FrControllers =
-            std::vector<DsVeosCoSim_FrController>(tmpFrControllers, tmpFrControllers + tmpFrControllersCount);
+            std::vector<DsVeosCoSim_FrController>(tmpFrControllers,
+                                                  tmpFrControllers + tmpFrControllersCount);
         LogTrace("Found the following FlexRay controllers:");
         for (const DsVeosCoSim_FrController& controller : FrControllers) {
             LogTrace("  {}", ToStr(DsVeosCoSim_FrControllerToString, &controller));
@@ -473,7 +484,8 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
 
     uint32_t tmpIncomingSignalsCount{};
     const DsVeosCoSim_IoSignal* tmpIncomingSignals{};
-    CheckDsVeosCoSimResult(DsVeosCoSim_GetIncomingSignals(Client, &tmpIncomingSignalsCount, &tmpIncomingSignals));
+    CheckDsVeosCoSimResult(
+        DsVeosCoSim_GetIncomingSignals(Client, &tmpIncomingSignalsCount, &tmpIncomingSignals));
     if (tmpIncomingSignalsCount > 0) {
         LogTrace("Found the following incoming signals:");
         for (uint32_t i = 0; i < tmpIncomingSignalsCount; i++) {
@@ -486,10 +498,12 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
 
     uint32_t tmpOutgoingSignalsCount{};
     const DsVeosCoSim_IoSignal* tmpOutgoingSignals{};
-    CheckDsVeosCoSimResult(DsVeosCoSim_GetOutgoingSignals(Client, &tmpOutgoingSignalsCount, &tmpOutgoingSignals));
+    CheckDsVeosCoSimResult(
+        DsVeosCoSim_GetOutgoingSignals(Client, &tmpOutgoingSignalsCount, &tmpOutgoingSignals));
     if (tmpOutgoingSignalsCount > 0) {
         OutgoingSignals =
-            std::vector<DsVeosCoSim_IoSignal>(tmpOutgoingSignals, tmpOutgoingSignals + tmpOutgoingSignalsCount);
+            std::vector<DsVeosCoSim_IoSignal>(tmpOutgoingSignals,
+                                              tmpOutgoingSignals + tmpOutgoingSignalsCount);
         LogTrace("Found the following outgoing signals:");
         for (const DsVeosCoSim_IoSignal& signal : OutgoingSignals) {
             LogTrace("  {}", ToStr(DsVeosCoSim_IoSignalToString, &signal));
@@ -551,28 +565,33 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
 
         switch (command) {  // NOLINT(clang-diagnostic-switch-enum)
         case DsVeosCoSim_Command_Start:
-            LogInfo("Simulation started at {} s.", ToStr(DsVeosCoSim_SimulationTimeToString, simulationTime));
+            LogInfo("Simulation started at {} s.",
+                    ToStr(DsVeosCoSim_SimulationTimeToString, simulationTime));
             SimState.Set(DsVeosCoSim_SimulationState_Running);
             StartPerformanceMeasurement();
             break;
         case DsVeosCoSim_Command_Stop:
-            LogInfo("Simulation stopped at {} s.", ToStr(DsVeosCoSim_SimulationTimeToString, simulationTime));
+            LogInfo("Simulation stopped at {} s.",
+                    ToStr(DsVeosCoSim_SimulationTimeToString, simulationTime));
             StopPerformanceMeasurement();
             SimState.Set(DsVeosCoSim_SimulationState_Stopped);
             break;
         case DsVeosCoSim_Command_Terminate:
         case DsVeosCoSim_Command_TerminateFinished:
-            LogInfo("Simulation terminated at {} s.", ToStr(DsVeosCoSim_SimulationTimeToString, simulationTime));
+            LogInfo("Simulation terminated at {} s.",
+                    ToStr(DsVeosCoSim_SimulationTimeToString, simulationTime));
             StopPerformanceMeasurement();
             SimState.Set(DsVeosCoSim_SimulationState_Terminated);
             break;
         case DsVeosCoSim_Command_Pause:
-            LogInfo("Simulation paused at {} s.", ToStr(DsVeosCoSim_SimulationTimeToString, simulationTime));
+            LogInfo("Simulation paused at {} s.",
+                    ToStr(DsVeosCoSim_SimulationTimeToString, simulationTime));
             StopPerformanceMeasurement();
             SimState.Set(DsVeosCoSim_SimulationState_Paused);
             break;
         case DsVeosCoSim_Command_Continue:
-            LogInfo("Simulation continued at {} s.", ToStr(DsVeosCoSim_SimulationTimeToString, simulationTime));
+            LogInfo("Simulation continued at {} s.",
+                    ToStr(DsVeosCoSim_SimulationTimeToString, simulationTime));
             SimState.Set(DsVeosCoSim_SimulationState_Running);
             StartPerformanceMeasurement();
             break;
@@ -606,7 +625,8 @@ void OnFrMessageContainerReceived([[maybe_unused]] DsVeosCoSim_SimulationTime si
             LogInfo("Continuing simulation ...");
             return DsVeosCoSim_ContinueSimulation(Client);
         default:
-            LogError("Cannot start or pause in state {}.", DsVeosCoSim_SimulationStateToString(state));
+            LogError("Cannot start or pause in state {}.",
+                     DsVeosCoSim_SimulationStateToString(state));
             return DsVeosCoSim_Result_Ok;
         }
     });

@@ -53,13 +53,15 @@ class RemoteBusExchangePart final : public IBusExchangePart<TBus> {
         CheckResult(ControllerRegistry<TBus>::Create(controllers, controllerRegistry));
 
         size_t combinedQueueCapacity = controllerRegistry.GetCombinedQueueCapacity();
-        std::vector<uint32_t> queuedMessageCountByController(controllerRegistry.GetControllerStatesById().size());
+        std::vector<uint32_t> queuedMessageCountByController(
+            controllerRegistry.GetControllerStatesById().size());
         auto queuedMessageContainers = RingBuffer<TMessageContainer>(combinedQueueCapacity);
 
-        busExchangePart = std::make_unique<RemoteBusExchangePart>(protocol,
-                                                                  std::move(controllerRegistry),
-                                                                  std::move(queuedMessageCountByController),
-                                                                  std::move(queuedMessageContainers));
+        busExchangePart =
+            std::make_unique<RemoteBusExchangePart>(protocol,
+                                                    std::move(controllerRegistry),
+                                                    std::move(queuedMessageCountByController),
+                                                    std::move(queuedMessageContainers));
         return CreateOk();
     }
 
@@ -94,7 +96,8 @@ class RemoteBusExchangePart final : public IBusExchangePart<TBus> {
     [[nodiscard]] Result Transmit(const TMessageContainer& messageContainer) override
     {
         ControllerStatePtr<TBus> controllerState{};
-        CheckResult(_controllerRegistry.FindController(messageContainer.controllerId, controllerState));
+        CheckResult(
+            _controllerRegistry.FindController(messageContainer.controllerId, controllerState));
         CheckResult(CheckTransmitCapacity(*controllerState));
 
         if (!_queuedMessageContainers.TryPushBack(messageContainer)) {
@@ -117,7 +120,8 @@ class RemoteBusExchangePart final : public IBusExchangePart<TBus> {
         _queuedMessageContainers.RemoveFront();
 
         ControllerStatePtr<TBus> controllerState{};
-        CheckResult(_controllerRegistry.FindController(messageContainer->controllerId, controllerState));
+        CheckResult(
+            _controllerRegistry.FindController(messageContainer->controllerId, controllerState));
         --_queuedMessageCountByController[controllerState->controllerSlot];
         return CreateOk();
     }
@@ -129,7 +133,8 @@ class RemoteBusExchangePart final : public IBusExchangePart<TBus> {
         }
 
         ControllerStatePtr<TBus> controllerState{};
-        CheckResult(_controllerRegistry.FindController(messageContainer.controllerId, controllerState));
+        CheckResult(
+            _controllerRegistry.FindController(messageContainer.controllerId, controllerState));
         --_queuedMessageCountByController[controllerState->controllerSlot];
         return CreateOk();
     }
@@ -137,7 +142,8 @@ class RemoteBusExchangePart final : public IBusExchangePart<TBus> {
     [[nodiscard]] Result Serialize(ChannelWriter& writer) override
     {
         size_t queuedMessageCount = _queuedMessageContainers.Size();
-        CheckResultWithMessage(_protocol.WriteSize(writer, queuedMessageCount), "Could not write count of messages.");
+        CheckResultWithMessage(_protocol.WriteSize(writer, queuedMessageCount),
+                               "Could not write count of messages.");
 
         TMessageContainer messageContainer{};
         while (_queuedMessageContainers.TryPopFront(messageContainer)) {
@@ -145,37 +151,45 @@ class RemoteBusExchangePart final : public IBusExchangePart<TBus> {
                 LogProtData(format_as(messageContainer));
             }
 
-            CheckResultWithMessage(_protocol.WriteMessage(writer, messageContainer), "Could not serialize message.");
+            CheckResultWithMessage(_protocol.WriteMessage(writer, messageContainer),
+                                   "Could not serialize message.");
         }
 
-        for (auto& [controllerId, controllerState] : _controllerRegistry.GetControllerStatesById()) {
+        for (auto& [controllerId, controllerState] :
+             _controllerRegistry.GetControllerStatesById()) {
             _queuedMessageCountByController[controllerState.controllerSlot] = 0;
         }
 
         return CreateOk();
     }
 
-    [[nodiscard]] Result Deserialize(ChannelReader& reader,
-                                     SimulationTime simulationTime,
-                                     const BusMessageCallback<TBus>& messageCallback,
-                                     const BusMessageContainerCallback<TBus>& messageContainerCallback) override
+    [[nodiscard]] Result Deserialize(
+        ChannelReader& reader,
+        SimulationTime simulationTime,
+        const BusMessageCallback<TBus>& messageCallback,
+        const BusMessageContainerCallback<TBus>& messageContainerCallback) override
     {
         size_t totalCount{};
-        CheckResultWithMessage(_protocol.ReadSize(reader, totalCount), "Could not read count of messages.");
+        CheckResultWithMessage(_protocol.ReadSize(reader, totalCount),
+                               "Could not read count of messages.");
 
         for (size_t i = 0; i < totalCount; i++) {
             TMessageContainer messageContainer{};
-            CheckResultWithMessage(_protocol.ReadMessage(reader, messageContainer), "Could not deserialize message.");
+            CheckResultWithMessage(_protocol.ReadMessage(reader, messageContainer),
+                                   "Could not deserialize message.");
 
             if (IsProtocolTracingEnabled()) {
                 LogProtData(format_as(messageContainer));
             }
 
             ControllerStatePtr<TBus> controllerState{};
-            CheckResult(_controllerRegistry.FindController(messageContainer.controllerId, controllerState));
+            CheckResult(
+                _controllerRegistry.FindController(messageContainer.controllerId, controllerState));
 
             if (messageContainerCallback) {
-                messageContainerCallback(simulationTime, controllerState->controller, messageContainer);
+                messageContainerCallback(simulationTime,
+                                         controllerState->controller,
+                                         messageContainer);
                 continue;
             }
 
@@ -210,7 +224,8 @@ class RemoteBusExchangePart final : public IBusExchangePart<TBus> {
   private:
     [[nodiscard]] Result CheckTransmitCapacity(ControllerState<TBus>& controllerState)
     {
-        if (_queuedMessageCountByController[controllerState.controllerSlot] == controllerState.controller.queueSize) {
+        if (_queuedMessageCountByController[controllerState.controllerSlot] ==
+            controllerState.controller.queueSize) {
             if (!controllerState.transmitWarningSent) {
                 LogWarning("Transmit buffer for controller '{}' is full. Messages are dropped.",
                            controllerState.controller.name);

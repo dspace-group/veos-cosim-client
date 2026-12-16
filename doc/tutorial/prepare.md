@@ -111,8 +111,8 @@ veos-sim load ./DsVeosCoSim.osa
 
 ## 4 Interim result
 
-You created a JSON interface description file for a CoSim server, created an OSA in VEOS, imported the JSON file into
-the OSA, and loaded it to the simulator.
+You created a JSON interface description file for a CoSim server, created an OSA in VEOS,
+imported the JSON file into the OSA, and loaded it to the simulator.
 
 The CoSim server waits for a client to connect.
 
@@ -121,8 +121,9 @@ The CoSim server waits for a client to connect.
 ### 5.1 Download VEOS CoSim Client
 
 Download the latest `veos-cosim-client-<version>.zip` archive from
-[veos-cosim-client](https://github.com/dspace-group/veos-cosim-client/releases), extract it, rename the extracted
-directory to `veos-cosim-client` and copy it content to the directory `DsVeosCoSimDemo`.
+[veos-cosim-client](https://github.com/dspace-group/veos-cosim-client/releases), extract it,
+rename the extracted directory to `veos-cosim-client` and copy it content to the directory
+`DsVeosCoSimDemo`.
 
 ### 5.2 Create Make instructions
 
@@ -146,8 +147,8 @@ add_executable(${PROJECT_NAME} main.cpp)
 target_link_libraries(${PROJECT_NAME} PRIVATE DsVeosCoSim)
 ```
 
-The `veos-cosim-client` directory must include `third_party/fmt` unless your top-level CMake project provides a
-`fmt::fmt` or `fmt::fmt-header-only` target before `add_subdirectory(veos-cosim-client)`.
+The `veos-cosim-client` directory must include `third_party/fmt` unless your top-level CMake project
+provides a `fmt::fmt` or `fmt::fmt-header-only` target before `add_subdirectory(veos-cosim-client)`.
 
 ### 5.3 Create Source Code
 
@@ -177,8 +178,8 @@ In the `DsVeosCoSimDemo` directory, create the `compile_flags.txt` file with the
 
 ### 5.5 Build the Client
 
-In the `DsVeosCoSimDemo` directory, run the following commands to create a `build` directory, configure the build
-project, and compile the test executable:
+In the `DsVeosCoSimDemo` directory, run the following commands to create a `build` directory,
+configure the build project, and compile the test executable:
 
 ```console
 mkdir build
@@ -188,11 +189,13 @@ cmake --build ./build
 
 > [!Note]
 >
-> If you use MSVC on Windows, make sure to run these commands in the Visual Studio Developer Command Prompt.
+> If you use MSVC on Windows, make sure to run these commands in the Visual Studio Developer Command
+> Prompt.
 
 ### 5.6 Run Client
 
-Run the executable by using the command that matches your generator in the directory `DsVeosCoSimDemo`:
+Run the executable by using the command that matches your generator in the directory
+`DsVeosCoSimDemo`:
 
 ```console
 ./build/DsVeosCoSimDemo
@@ -208,8 +211,8 @@ The executable simply returns without any message.
 
 ## 6 Result
 
-You set up a basic CoSim server in VEOS and set up a build project for CoSim clients. You also created a simple test
-executable to confirm the build project was configured correctly.
+You set up a basic CoSim server in VEOS and set up a build project for CoSim clients.
+You also created a simple test executable to confirm the build project was configured correctly.
 
 ## 7 Next Step
 

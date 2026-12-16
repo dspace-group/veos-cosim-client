@@ -38,7 +38,9 @@ class CoSimClient final {
 
     [[nodiscard]] Result RunCallbackBasedCoSimulation(const Callbacks& callbacks);
     [[nodiscard]] Result StartPollingBasedCoSimulation(const Callbacks& callbacks);
-    [[nodiscard]] Result PollCommand(SimulationTime& simulationTime, Command& command, uint32_t timeoutInMilliseconds);
+    [[nodiscard]] Result PollCommand(SimulationTime& simulationTime,
+                                     Command& command,
+                                     uint32_t timeoutInMilliseconds);
     [[nodiscard]] Result FinishCommand();
     [[nodiscard]] Result SetNextSimulationTime(SimulationTime simulationTime);
     [[nodiscard]] Result GetRoundTripTime(SimulationTime& roundTripTime) const;
@@ -55,15 +57,23 @@ class CoSimClient final {
     [[nodiscard]] Result GetIncomingSignals(std::vector<IoSignal>& signals) const;
     [[nodiscard]] Result GetOutgoingSignals(std::vector<IoSignal>& signals) const;
 
-    [[nodiscard]] Result Write(IoSignalId outgoingSignalId, uint32_t length, const void* value) const;
+    [[nodiscard]] Result Write(IoSignalId outgoingSignalId,
+                               uint32_t length,
+                               const void* value) const;
 
     [[nodiscard]] Result Read(IoSignalId incomingSignalId, uint32_t& length, void* value) const;
-    [[nodiscard]] Result Read(IoSignalId incomingSignalId, uint32_t& length, const void** value) const;
+    [[nodiscard]] Result Read(IoSignalId incomingSignalId,
+                              uint32_t& length,
+                              const void** value) const;
 
-    [[nodiscard]] Result GetCanControllers(uint32_t& controllersCount, const CanController*& controllers) const;
-    [[nodiscard]] Result GetEthControllers(uint32_t& controllersCount, const EthController*& controllers) const;
-    [[nodiscard]] Result GetLinControllers(uint32_t& controllersCount, const LinController*& controllers) const;
-    [[nodiscard]] Result GetFrControllers(uint32_t& controllersCount, const FrController*& controllers) const;
+    [[nodiscard]] Result GetCanControllers(uint32_t& controllersCount,
+                                           const CanController*& controllers) const;
+    [[nodiscard]] Result GetEthControllers(uint32_t& controllersCount,
+                                           const EthController*& controllers) const;
+    [[nodiscard]] Result GetLinControllers(uint32_t& controllersCount,
+                                           const LinController*& controllers) const;
+    [[nodiscard]] Result GetFrControllers(uint32_t& controllersCount,
+                                          const FrController*& controllers) const;
 
     [[nodiscard]] Result GetCanControllers(std::vector<CanController>& controllers) const;
     [[nodiscard]] Result GetEthControllers(std::vector<EthController>& controllers) const;

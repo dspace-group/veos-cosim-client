@@ -8,6 +8,7 @@
 #include <chrono>
 #include <cstdint>
 #include <memory>
+#include <mutex>
 #include <string>
 #include <thread>
 #include <utility>
@@ -26,20 +27,46 @@
 using namespace std::chrono;
 
 namespace DsVeosCoSim {
+namespace {
+
+struct ConnectionCheckState {
+    TcpConnectionCheck check;
+    std::mutex mutex;
+};
+
+[[nodiscard]] TcpConnectionCheck MakeSynchronizedConnectionCheck(const TcpConnectionCheck& check)
+{
+    if (!check) {
+        return {};
+    }
+
+    auto state = std::make_shared<ConnectionCheckState>();
+    state->check = check;
+    return [state = std::move(state)](const std::string& ipAddress) {
+        const std::lock_guard lock(state->mutex);
+        return state->check(ipAddress);
+    };
+}
+
+}  // namespace
 
 CoSimServer::CoSimServer()
 {
     _serializeIoData = [this](ChannelWriter& writer) { return _signalExchange->Serialize(writer); };
 
-    _serializeBusMessages = [this](ChannelWriter& writer) { return _busExchange->Serialize(writer); };
-
-    _deserializeIoData = [this](ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) {
-        return _signalExchange->Deserialize(reader, simulationTime, callbacks);
+    _serializeBusMessages = [this](ChannelWriter& writer) {
+        return _busExchange->Serialize(writer);
     };
 
-    _deserializeBusMessages = [this](ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) {
-        return _busExchange->Deserialize(reader, simulationTime, callbacks);
-    };
+    _deserializeIoData =
+        [this](ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) {
+            return _signalExchange->Deserialize(reader, simulationTime, callbacks);
+        };
+
+    _deserializeBusMessages =
+        [this](ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) {
+            return _busExchange->Deserialize(reader, simulationTime, callbacks);
+        };
 }
 
 CoSimServer::~CoSimServer() noexcept
@@ -53,7 +80,7 @@ Result CoSimServer::Load(const CoSimServerConfig& config)
     _localPort = config.port;
     _serverName = config.serverName;
     _isClientOptional = config.isClientOptional;
-    _isRemoteClientValid = config.isRemoteClientValid;
+    _isRemoteClientValid = MakeSynchronizedConnectionCheck(config.isRemoteClientValid);
     _stepSize = config.stepSize;
     _registerAtPortMapper = config.registerAtPortMapper;
     _incomingSignals = config.incomingSignals;
@@ -77,7 +104,8 @@ Result CoSimServer::Load(const CoSimServerConfig& config)
     CheckResult(CreateProtocol(ProtocolVersion1, _protocol));
 
     if (config.startPortMapper) {
-        CheckResult(CreatePortMapperServer(_listenAddresses, _portMapperServer, _isRemoteClientValid));
+        CheckResult(
+            CreatePortMapperServer(_listenAddresses, _portMapperServer, _isRemoteClientValid));
     }
 
     CheckResult(StartAccepting());
@@ -109,7 +137,9 @@ Result CoSimServer::Start(SimulationTime simulationTime)
             return CreateOk();
         }
 
-        LogInfo("Waiting for dSPACE VEOS CoSim client to connect to dSPACE VEOS CoSim server '{}' ...", _serverName);
+        LogInfo(
+            "Waiting for dSPACE VEOS CoSim client to connect to dSPACE VEOS CoSim server '{}' ...",
+            _serverName);
 
         while (true) {
             Result result = AcceptChannel();
@@ -223,7 +253,10 @@ Result CoSimServer::Write(IoSignalId signalId, uint32_t length, const void* valu
     return _signalExchange->Write(signalId, length, value);
 }
 
-Result CoSimServer::Read(IoSignalId signalId, uint32_t& length, const void** value, bool& valueRead) const
+Result CoSimServer::Read(IoSignalId signalId,
+                         uint32_t& length,
+                         const void** value,
+                         bool& valueRead) const
 {
     if (!_channel) {
         valueRead = false;
@@ -349,14 +382,16 @@ Result CoSimServer::GetLocalPort(uint16_t& localPort) const
 
 Result CoSimServer::StartInternal(SimulationTime simulationTime)
 {
-    CheckResultWithMessage(_protocol->SendStart(_channel->GetWriter(), simulationTime), "Could not send start frame.");
+    CheckResultWithMessage(_protocol->SendStart(_channel->GetWriter(), simulationTime),
+                           "Could not send start frame.");
     CheckResultWithMessage(WaitForOkFrame(), "Could not receive ok frame.");
     return CreateOk();
 }
 
 Result CoSimServer::StopInternal(SimulationTime simulationTime)
 {
-    CheckResultWithMessage(_protocol->SendStop(_channel->GetWriter(), simulationTime), "Could not send stop frame.");
+    CheckResultWithMessage(_protocol->SendStop(_channel->GetWriter(), simulationTime),
+                           "Could not send stop frame.");
     CheckResultWithMessage(WaitForOkFrame(), "Could not receive ok frame.");
     return CreateOk();
 }
@@ -371,7 +406,8 @@ Result CoSimServer::TerminateInternal(SimulationTime simulationTime, TerminateRe
 
 Result CoSimServer::PauseInternal(SimulationTime simulationTime)
 {
-    CheckResultWithMessage(_protocol->SendPause(_channel->GetWriter(), simulationTime), "Could not send pause frame.");
+    CheckResultWithMessage(_protocol->SendPause(_channel->GetWriter(), simulationTime),
+                           "Could not send pause frame.");
     CheckResultWithMessage(WaitForOkFrame(), "Could not receive ok frame.");
     return CreateOk();
 }
@@ -384,17 +420,22 @@ Result CoSimServer::ContinueInternal(SimulationTime simulationTime)
     return CreateOk();
 }
 
-Result CoSimServer::StepInternal(SimulationTime simulationTime, SimulationTime& nextSimulationTime, Command& command)
+Result CoSimServer::StepInternal(SimulationTime simulationTime,
+                                 SimulationTime& nextSimulationTime,
+                                 Command& command)
 {
     if (_firstStep) {
         SetThreadAffinity(_serverName);
         _firstStep = false;
     }
 
-    CheckResultWithMessage(
-        _protocol->SendStep(_channel->GetWriter(), simulationTime, _serializeIoData, _serializeBusMessages),
-        "Could not send step frame.");
-    CheckResultWithMessage(WaitForStepOkFrame(nextSimulationTime, command), "Could not receive step ok frame");
+    CheckResultWithMessage(_protocol->SendStep(_channel->GetWriter(),
+                                               simulationTime,
+                                               _serializeIoData,
+                                               _serializeBusMessages),
+                           "Could not send step frame.");
+    CheckResultWithMessage(WaitForStepOkFrame(nextSimulationTime, command),
+                           "Could not receive step ok frame");
     return CreateOk();
 }
 
@@ -414,7 +455,8 @@ Result CoSimServer::CloseConnection()
 Result CoSimServer::Ping(Command& command)
 {
     auto start = high_resolution_clock::now();
-    CheckResultWithMessage(_protocol->SendPing(_channel->GetWriter(), _roundTripTime), "Could not send ping frame.");
+    CheckResultWithMessage(_protocol->SendPing(_channel->GetWriter(), _roundTripTime),
+                           "Could not send ping frame.");
     CheckResultWithMessage(WaitForPingOkFrame(command), "Could not receive ping ok frame.");
     auto stop = high_resolution_clock::now();
     _roundTripTime = duration_cast<nanoseconds>(stop - start);
@@ -425,7 +467,10 @@ Result CoSimServer::StartAccepting()
 {
     uint16_t port{};
     if (!_tcpChannelServer) {
-        CheckResult(CreateTcpChannelServer(_localPort, _listenAddresses, _tcpChannelServer, _isRemoteClientValid));
+        CheckResult(CreateTcpChannelServer(_localPort,
+                                           _listenAddresses,
+                                           _tcpChannelServer,
+                                           _isRemoteClientValid));
         port = _tcpChannelServer->GetLocalPort();
     }
 
@@ -502,7 +547,8 @@ Result CoSimServer::OnHandleConnect()
     uint32_t clientProtocolVersion{};
     std::string clientName;
     uint32_t coSimProtocolVersion = ProtocolVersion1;
-    CheckResultWithMessage(WaitForConnectFrame(clientProtocolVersion, clientName), "Could not receive connect frame.");
+    CheckResultWithMessage(WaitForConnectFrame(clientProtocolVersion, clientName),
+                           "Could not receive connect frame.");
 
     if (clientProtocolVersion >= ProtocolVersionLatest) {
         coSimProtocolVersion = ProtocolVersionLatest;
@@ -579,7 +625,8 @@ Result CoSimServer::WaitForOkFrame() const
 
     switch (frameKind) {  // NOLINT(clang-diagnostic-switch-enum)
     case FrameKind::Ok:
-        CheckResultWithMessage(_protocol->ReadOk(_channel->GetReader()), "Could not read ok frame.");
+        CheckResultWithMessage(_protocol->ReadOk(_channel->GetReader()),
+                               "Could not read ok frame.");
         return CreateOk();
     case FrameKind::Error:
         return OnError();
@@ -594,7 +641,8 @@ Result CoSimServer::WaitForPingOkFrame(Command& command) const
     CheckResult(_protocol->ReceiveHeader(_channel->GetReader(), frameKind));
 
     if (frameKind == FrameKind::PingOk) {
-        CheckResultWithMessage(_protocol->ReadPingOk(_channel->GetReader(), command), "Could not read ping ok frame.");
+        CheckResultWithMessage(_protocol->ReadPingOk(_channel->GetReader(), command),
+                               "Could not read ping ok frame.");
         return CreateOk();
     }
 
@@ -609,8 +657,9 @@ Result CoSimServer::WaitForConnectFrame(uint32_t& version, std::string& clientNa
     if (frameKind == FrameKind::Connect) {
         Mode mode{};
         std::string serverName;
-        CheckResultWithMessage(_protocol->ReadConnect(_channel->GetReader(), version, mode, serverName, clientName),
-                               "Could not read connect frame.");
+        CheckResultWithMessage(
+            _protocol->ReadConnect(_channel->GetReader(), version, mode, serverName, clientName),
+            "Could not read connect frame.");
         return CreateOk();
     }
 
@@ -642,7 +691,8 @@ Result CoSimServer::WaitForStepOkFrame(SimulationTime& simulationTime, Command& 
 Result CoSimServer::OnError() const
 {
     std::string errorMessage;
-    CheckResultWithMessage(_protocol->ReadError(_channel->GetReader(), errorMessage), "Could not read error frame.");
+    CheckResultWithMessage(_protocol->ReadError(_channel->GetReader(), errorMessage),
+                           "Could not read error frame.");
     LogError(errorMessage);
     return CreateError();
 }
@@ -654,42 +704,50 @@ void CoSimServer::HandlePendingCommand(Command command) const
         if (_callbacks.simulationStartedCallback) {
             _callbacks.simulationStartedCallback({});
         } else {
-            LogWarning("Ignoring pending '{}' command because no started callback is registered.", command);
+            LogWarning("Ignoring pending '{}' command because no started callback is registered.",
+                       command);
         }
         break;
     case Command::Stop:
         if (_callbacks.simulationStoppedCallback) {
             _callbacks.simulationStoppedCallback({});
         } else {
-            LogWarning("Ignoring pending '{}' command because no stopped callback is registered.", command);
+            LogWarning("Ignoring pending '{}' command because no stopped callback is registered.",
+                       command);
         }
         break;
     case Command::Terminate:
         if (_callbacks.simulationTerminatedCallback) {
             _callbacks.simulationTerminatedCallback({}, TerminateReason::Error);
         } else {
-            LogWarning("Ignoring pending '{}' command because no terminated callback is registered.", command);
+            LogWarning(
+                "Ignoring pending '{}' command because no terminated callback is registered.",
+                command);
         }
         break;
     case Command::Pause:
         if (_callbacks.simulationPausedCallback) {
             _callbacks.simulationPausedCallback({});
         } else {
-            LogWarning("Ignoring pending '{}' command because no paused callback is registered.", command);
+            LogWarning("Ignoring pending '{}' command because no paused callback is registered.",
+                       command);
         }
         break;
     case Command::Continue:
         if (_callbacks.simulationContinuedCallback) {
             _callbacks.simulationContinuedCallback({});
         } else {
-            LogWarning("Ignoring pending '{}' command because no continued callback is registered.", command);
+            LogWarning("Ignoring pending '{}' command because no continued callback is registered.",
+                       command);
         }
         break;
     case Command::TerminateFinished:
         if (_callbacks.simulationTerminatedCallback) {
             _callbacks.simulationTerminatedCallback({}, TerminateReason::Finished);
         } else {
-            LogWarning("Ignoring pending '{}' command because no terminated callback is registered.", command);
+            LogWarning(
+                "Ignoring pending '{}' command because no terminated callback is registered.",
+                command);
         }
         break;
     case Command::None:

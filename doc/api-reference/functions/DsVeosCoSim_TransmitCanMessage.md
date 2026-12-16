@@ -16,8 +16,8 @@ The `DsVeosCoSim_TransmitCanMessage` function can be called in any callback hand
 The timestamp property of transmission bus messages will be ignored.
 
 > [!NOTE]
-> Currently, the DsVeosCoSim client cannot buffer more than 512 bus messages for each bus controller.
-> If the buffer is full, the `DsVeosCoSim_TransmitCanMessage` function returns
+> Currently, the DsVeosCoSim client cannot buffer more than 512 bus messages for each bus
+> controller. If the buffer is full, the `DsVeosCoSim_TransmitCanMessage` function returns
 > [DsVeosCoSim_Result_Full](../enumerations/DsVeosCoSim_Result.md).
 
 ## Syntax

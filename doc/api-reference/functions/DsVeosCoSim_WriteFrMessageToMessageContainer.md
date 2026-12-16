@@ -27,7 +27,8 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_WriteFrMessageToMessageContainer
 
 The FlexRay message to convert.
 
-> [DsVeosCoSim_FrMessageContainer](../structures/DsVeosCoSim_FrMessageContainer.md)* messageContainer
+> [DsVeosCoSim_FrMessageContainer](../structures/DsVeosCoSim_FrMessageContainer.md)*
+> messageContainer
 
 The converted FlexRay message container as an out parameter.
 

@@ -32,7 +32,8 @@ The unique identifier of the I/O signal.
 
 > uint32_t length
 
-The exact length of the I/O signal if it is of fixed length or the maximum length if it is of variable size.
+The exact length of the I/O signal if it is of fixed length or the maximum length if it is of
+variable size.
 
 > [DsVeosCoSim_DataType](../enumerations/DsVeosCoSim_DataType.md) dataType
 

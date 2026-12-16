@@ -13,11 +13,12 @@
 Receives a FlexRay message container from the VEOS CoSim server.
 
 > [!NOTE]
-> If the [DsVeosCoSim_FrMessageReceivedCallback](../function-pointers/DsVeosCoSim_FrMessageReceivedCallback.md) callback
-> or the
+> If the
+> [DsVeosCoSim_FrMessageReceivedCallback](../function-pointers/DsVeosCoSim_FrMessageReceivedCallback.md)
+> callback or the
 > [DsVeosCoSim_FrMessageContainerReceivedCallback](../function-pointers/DsVeosCoSim_FrMessageContainerReceivedCallback.md)
-> callback is registered,
-> FlexRay message containers cannot be collected using the `DsVeosCoSim_ReceiveFrMessageContainer` function.
+> callback is registered, FlexRay message containers cannot be collected using the
+> `DsVeosCoSim_ReceiveFrMessageContainer` function.
 
 ## Syntax
 
@@ -34,7 +35,8 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_ReceiveFrMessageContainer(
 
 The handle of the VEOS CoSim client.
 
-> [DsVeosCoSim_FrMessageContainer](../structures/DsVeosCoSim_FrMessageContainer.md)* messageContainer
+> [DsVeosCoSim_FrMessageContainer](../structures/DsVeosCoSim_FrMessageContainer.md)*
+> messageContainer
 
 A pointer to the FlexRay message container.
 

@@ -24,8 +24,10 @@ Problem: The wrong server is reached or the connection goes to the wrong endpoin
 
 Check:
 
-- If both `serverName` and `remotePort` are specified, the configured `remotePort` is used for the connection.
-- The VEOS `bin` directory is available on `PATH` when using the VEOS command-line tools shown in the tutorial.
+- If both `serverName` and `remotePort` are specified, the configured `remotePort` is used for the
+  connection.
+- The VEOS `bin` directory is available on `PATH` when using the VEOS command-line tools shown in
+  the tutorial.
 
 ## Co-Simulation Mode Problems
 
@@ -40,7 +42,8 @@ Problem: The wrong mode was started.
 
 Action:
 
-- Disconnect and reconnect the handle before switching between callback-based and polling-based execution.
+- Disconnect and reconnect the handle before switching between callback-based and polling-based
+  execution.
 
 ## Polling Problems
 
@@ -73,7 +76,8 @@ Check:
 
 - The signal ID was obtained from the currently connected handle.
 - The provided buffer length matches the signal data you expect to read or write.
-- The signal direction matches the API: incoming signals for read operations, outgoing signals for write operations.
+- The signal direction matches the API: incoming signals for read operations,
+  outgoing signals for write operations.
 
 Problem: Transmit calls return a full-buffer result.
 
@@ -85,13 +89,15 @@ Likely cause:
 
 Common result codes:
 
-- [DsVeosCoSim_Result_Ok](../api-reference/enumerations/DsVeosCoSim_Result.md): The operation succeeded.
-- [DsVeosCoSim_Result_Disconnected](../api-reference/enumerations/DsVeosCoSim_Result.md): Normal termination for
-  callback-based co-simulation or a disconnected session.
-- [DsVeosCoSim_Result_Error](../api-reference/enumerations/DsVeosCoSim_Result.md): A protocol, sequencing, or
-  connection problem occurred.
-- [DsVeosCoSim_Result_InvalidArgument](../api-reference/enumerations/DsVeosCoSim_Result.md): A required pointer or
-  argument was invalid.
-- [DsVeosCoSim_Result_Empty](../api-reference/enumerations/DsVeosCoSim_Result.md): No buffered data is currently
-  available.
-- [DsVeosCoSim_Result_Full](../api-reference/enumerations/DsVeosCoSim_Result.md): A transmit buffer is full.
+- [DsVeosCoSim_Result_Ok](../api-reference/enumerations/DsVeosCoSim_Result.md): The operation
+  succeeded.
+- [DsVeosCoSim_Result_Disconnected](../api-reference/enumerations/DsVeosCoSim_Result.md): Normal
+  termination for callback-based co-simulation or a disconnected session.
+- [DsVeosCoSim_Result_Error](../api-reference/enumerations/DsVeosCoSim_Result.md): A protocol,
+  sequencing, or connection problem occurred.
+- [DsVeosCoSim_Result_InvalidArgument](../api-reference/enumerations/DsVeosCoSim_Result.md): A
+  required pointer or argument was invalid.
+- [DsVeosCoSim_Result_Empty](../api-reference/enumerations/DsVeosCoSim_Result.md): No buffered data
+  is currently available.
+- [DsVeosCoSim_Result_Full](../api-reference/enumerations/DsVeosCoSim_Result.md): A transmit buffer
+  is full.

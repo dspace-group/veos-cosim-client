@@ -18,8 +18,8 @@
 
 ## 1 Introduction
 
-This example shows how to access the VEOS CoSim data interface to get information on available bus controllers and I/O
-signals.
+This example shows how to access the VEOS CoSim data interface to get information on available bus
+controllers and I/O signals.
 
 ## 2 Preconditions
 
@@ -65,27 +65,32 @@ void OnLogCallback(DsVeosCoSim_Severity severity, const char* logMessage) {
 
 void OnEndStep(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
     // Disable output for each step to make the output more readable
-    // std::cout << "Step callback received at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    // std::cout << "Step callback received at "
+    //           << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation starts
 void OnStarted(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation started at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation started at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation stops
 void OnStopped(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation stopped at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation stopped at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation pauses
 void OnPaused(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation paused at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation paused at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation continues
 void OnContinued(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation continued at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation continued at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 int main() {
@@ -105,7 +110,8 @@ int main() {
 
     // BEGIN ADDITION
     // Get CAN controllers
-    if (DsVeosCoSim_GetCanControllers(handle, &canControllersCount, &canControllers) != DsVeosCoSim_Result_Ok) {
+    if (DsVeosCoSim_GetCanControllers(handle, &canControllersCount, &canControllers)
+        != DsVeosCoSim_Result_Ok) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
         return 1;
@@ -116,7 +122,8 @@ int main() {
     }
 
     // Get outgoing signals
-    if (DsVeosCoSim_GetOutgoingSignals(handle, &outgoingSignalsCount, &outgoingSignals) != DsVeosCoSim_Result_Ok) {
+    if (DsVeosCoSim_GetOutgoingSignals(handle, &outgoingSignalsCount, &outgoingSignals)
+        != DsVeosCoSim_Result_Ok) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
         return 1;
@@ -134,7 +141,8 @@ int main() {
     callbacks.simulationPausedCallback = OnPaused;
     callbacks.simulationContinuedCallback = OnContinued;
     callbacks.userData = handle;  // Pass the handle to every callback
-    if (DsVeosCoSim_RunCallbackBasedCoSimulation(handle, callbacks) != DsVeosCoSim_Result_Disconnected) {
+    if (DsVeosCoSim_RunCallbackBasedCoSimulation(handle, callbacks)
+        != DsVeosCoSim_Result_Disconnected) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
     }
@@ -155,7 +163,8 @@ cmake --build ./build
 ## 4 What it does
 
 - First, the client collects information on the available CAN controllers via the
-- [DsVeosCoSim_GetCanControllers](../api-reference/functions/DsVeosCoSim_GetCanControllers.md) function.
+  [DsVeosCoSim_GetCanControllers](../api-reference/functions/DsVeosCoSim_GetCanControllers.md)
+  function.
 
 - It then prints the name of each CAN controller.
 
@@ -204,4 +213,5 @@ veos-sim unload
 
 ## 8 Next Step
 
-Refer to [Step 4: Using Data Callback Functions to Get Information on CAN Bus Messages](step4-callback.md).
+Refer to
+[Step 4: Using Data Callback Functions to Get Information on CAN Bus Messages](step4-callback.md).

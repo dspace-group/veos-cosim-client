@@ -98,22 +98,27 @@ TEST(TestLocalSignalExchange, SharedMemoryLayoutFollowsSignalListOrder)
 
     // Each signal occupies two buffers, each containing a length and its payload.
     constexpr std::ptrdiff_t SignalStorageSize = 2 * (sizeof(uint32_t) + sizeof(uint32_t));
-    EXPECT_CHECKED_EQ(static_cast<const uint8_t*>(secondData) - static_cast<const uint8_t*>(firstData),
-                      SignalStorageSize);
-    EXPECT_CHECKED_EQ(static_cast<const uint8_t*>(thirdData) - static_cast<const uint8_t*>(secondData),
-                      SignalStorageSize);
+    EXPECT_CHECKED_EQ(
+        static_cast<const uint8_t*>(secondData) - static_cast<const uint8_t*>(firstData),
+        SignalStorageSize);
+    EXPECT_CHECKED_EQ(
+        static_cast<const uint8_t*>(thirdData) - static_cast<const uint8_t*>(secondData),
+        SignalStorageSize);
 }
 
 #endif
 
-void SwitchSignals(std::vector<IoSignal>& incomingSignals, std::vector<IoSignal>& outgoingSignals, CoSimType coSimType)
+void SwitchSignals(std::vector<IoSignal>& incomingSignals,
+                   std::vector<IoSignal>& outgoingSignals,
+                   CoSimType coSimType)
 {
     if (coSimType == CoSimType::Server) {
         std::swap(incomingSignals, outgoingSignals);
     }
 }
 
-class TestSignalExchangeWithCoSimType : public TestWithParam<std::tuple<CoSimType, ConnectionKind>> {
+class TestSignalExchangeWithCoSimType
+    : public TestWithParam<std::tuple<CoSimType, ConnectionKind>> {
   protected:
     std::unique_ptr<IProtocol> _protocol;
 
@@ -123,13 +128,14 @@ class TestSignalExchangeWithCoSimType : public TestWithParam<std::tuple<CoSimTyp
     }
 };
 
-INSTANTIATE_TEST_SUITE_P(Test,
-                         TestSignalExchangeWithCoSimType,
-                         testing::Combine(testing::ValuesIn(CoSimTypes),
-                                          testing::ValuesIn(SignalExchangeConnectionKinds)),
-                         [](const testing::TestParamInfo<std::tuple<CoSimType, ConnectionKind>>& info) {
-                             return fmt::format("{}_{}", std::get<0>(info.param), std::get<1>(info.param));
-                         });
+INSTANTIATE_TEST_SUITE_P(
+    Test,
+    TestSignalExchangeWithCoSimType,
+    testing::Combine(testing::ValuesIn(CoSimTypes),
+                     testing::ValuesIn(SignalExchangeConnectionKinds)),
+    [](const testing::TestParamInfo<std::tuple<CoSimType, ConnectionKind>>& info) {
+        return fmt::format("{}_{}", std::get<0>(info.param), std::get<1>(info.param));
+    });
 
 TEST_P(TestSignalExchangeWithCoSimType, CreateWithZeroIoSignalInfos)
 {
@@ -141,7 +147,8 @@ TEST_P(TestSignalExchangeWithCoSimType, CreateWithZeroIoSignalInfos)
     std::unique_ptr<SignalExchange> signalExchange;
 
     // Act
-    Result result = CreateSignalExchange(coSimType, connectionKind, name, {}, {}, *_protocol, signalExchange);
+    Result result =
+        CreateSignalExchange(coSimType, connectionKind, name, {}, {}, *_protocol, signalExchange);
 
     // Assert
     AssertOk(result);
@@ -159,7 +166,11 @@ class TestSignalExchange : public TestWithParam<std::tuple<CoSimType, Connection
         AssertOk(CreateTcpChannelServer(0, {"127.0.0.1"}, remoteServer));
         uint16_t port = remoteServer->GetLocalPort();
 
-        AssertOk(TryConnectToTcpChannel("127.0.0.1", port, 0, DefaultTimeoutInMilliseconds, _senderChannel));
+        AssertOk(TryConnectToTcpChannel("127.0.0.1",
+                                        port,
+                                        0,
+                                        DefaultTimeoutInMilliseconds,
+                                        _senderChannel));
         AssertOk(remoteServer->TryAccept(_receiverChannel));
     }
 
@@ -198,19 +209,21 @@ class TestSignalExchange : public TestWithParam<std::tuple<CoSimType, Connection
         SimulationTime simulationTime = GenerateSimulationTime();
 
         Callbacks callbacks{};
-        callbacks.incomingSignalChangedCallback =
-            [&](SimulationTime simTime, const IoSignal& changedIoSignal, uint32_t length, const void* value) {
-                ASSERT_CHECKED_EQ(simTime, simulationTime);
-                ASSERT_FALSE(expectedCallbacks.empty());
-                auto [signal, data] = expectedCallbacks.front();
-                ASSERT_CHECKED_EQ(signal.id, changedIoSignal.id);
-                ASSERT_CHECKED_EQ(signal.length, length);
-                std::vector<uint8_t> receivedData;
-                receivedData.resize(length * GetDataTypeSize(changedIoSignal.dataType));
-                memcpy(receivedData.data(), value, receivedData.size());
-                ASSERT_THAT(receivedData, ContainerEq(data));
-                expectedCallbacks.pop_front();
-            };
+        callbacks.incomingSignalChangedCallback = [&](SimulationTime simTime,
+                                                      const IoSignal& changedIoSignal,
+                                                      uint32_t length,
+                                                      const void* value) {
+            ASSERT_CHECKED_EQ(simTime, simulationTime);
+            ASSERT_FALSE(expectedCallbacks.empty());
+            auto [signal, data] = expectedCallbacks.front();
+            ASSERT_CHECKED_EQ(signal.id, changedIoSignal.id);
+            ASSERT_CHECKED_EQ(signal.length, length);
+            std::vector<uint8_t> receivedData;
+            receivedData.resize(length * GetDataTypeSize(changedIoSignal.dataType));
+            memcpy(receivedData.data(), value, receivedData.size());
+            ASSERT_THAT(receivedData, ContainerEq(data));
+            expectedCallbacks.pop_front();
+        };
 
         AssertOk(writerSignalExchange.Serialize(writer));
         AssertOk(writer.EndWrite());
@@ -224,17 +237,18 @@ class TestSignalExchange : public TestWithParam<std::tuple<CoSimType, Connection
 std::unique_ptr<Channel> TestSignalExchange::_senderChannel;
 std::unique_ptr<Channel> TestSignalExchange::_receiverChannel;
 
-INSTANTIATE_TEST_SUITE_P(,
-                         TestSignalExchange,
-                         testing::Combine(testing::ValuesIn(CoSimTypes),
-                                          testing::ValuesIn(SignalExchangeConnectionKinds),
-                                          testing::ValuesIn(DataTypes)),
-                         [](const testing::TestParamInfo<std::tuple<CoSimType, ConnectionKind, DataType>>& info) {
-                             return fmt::format("{}_{}_{}",
-                                                std::get<0>(info.param),
-                                                std::get<1>(info.param),
-                                                std::get<2>(info.param));
-                         });
+INSTANTIATE_TEST_SUITE_P(
+    ,
+    TestSignalExchange,
+    testing::Combine(testing::ValuesIn(CoSimTypes),
+                     testing::ValuesIn(SignalExchangeConnectionKinds),
+                     testing::ValuesIn(DataTypes)),
+    [](const testing::TestParamInfo<std::tuple<CoSimType, ConnectionKind, DataType>>& info) {
+        return fmt::format("{}_{}_{}",
+                           std::get<0>(info.param),
+                           std::get<1>(info.param),
+                           std::get<2>(info.param));
+    });
 
 TEST_P(TestSignalExchange, InitialDataOfFixedSizedSignal)
 {
@@ -756,7 +770,8 @@ TEST_P(TestSignalExchange, WriteVariableSizedDataWhereOnlyOneElementChangedAndRe
     TransferWithEvents(*writerSignalExchange, *readerSignalExchange, {{signal, writeValue}});
 }
 
-TEST_P(TestSignalExchange, WriteVariableSizedDataWithOnlyChangedLengthAndReceiveEventWithSharedMemory)
+TEST_P(TestSignalExchange,
+       WriteVariableSizedDataWithOnlyChangedLengthAndReceiveEventWithSharedMemory)
 {
     // Arrange
     auto [coSimType, connectionKind, dataType] = GetParam();

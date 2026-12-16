@@ -48,7 +48,8 @@ The flags of the Ethernet message.
 
 The length of the Ethernet message payload in bytes.
 
-> uint8_t data[[DSVEOSCOSIM_ETH_MESSAGE_MAX_LENGTH](../macros/DSVEOSCOSIM_ETH_MESSAGE_MAX_LENGTH.md)]
+> uint8_t
+> data[[DSVEOSCOSIM_ETH_MESSAGE_MAX_LENGTH](../macros/DSVEOSCOSIM_ETH_MESSAGE_MAX_LENGTH.md)]
 
 The Ethernet message payload.
 

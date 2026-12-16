@@ -344,7 +344,9 @@ class ChannelReader {
         // Did we read more than one frame the last time?
         if (_writeIndex > _endFrameIndex) {
             int32_t bytesToMove = _writeIndex - _endFrameIndex;
-            memmove(buffer, &buffer[static_cast<size_t>(_endFrameIndex)], static_cast<size_t>(bytesToMove));
+            memmove(buffer,
+                    &buffer[static_cast<size_t>(_endFrameIndex)],
+                    static_cast<size_t>(bytesToMove));
 
             _writeIndex = bytesToMove;
 
@@ -369,8 +371,9 @@ class ChannelReader {
 
         while (sizeToRead > 0) {
             size_t receivedSize{};
-            CheckResult(
-                Receive(&buffer[static_cast<size_t>(_writeIndex)], static_cast<size_t>(sizeToRead), receivedSize));
+            CheckResult(Receive(&buffer[static_cast<size_t>(_writeIndex)],
+                                static_cast<size_t>(sizeToRead),
+                                receivedSize));
             if ((receivedSize == 0) || (receivedSize > static_cast<size_t>(sizeToRead))) {
                 LogError("Protocol error. The received data size is invalid.");
                 return CreateError();
@@ -469,7 +472,9 @@ using TcpConnectionCheck = std::function<bool(const std::string& ipAddress)>;
                                             std::unique_ptr<ChannelServer>& server,
                                             TcpConnectionCheck checkConnection = {});
 
-[[nodiscard]] Result TryConnectToLocalChannel(const std::string& name, std::unique_ptr<Channel>& channel);
-[[nodiscard]] Result CreateLocalChannelServer(const std::string& name, std::unique_ptr<ChannelServer>& server);
+[[nodiscard]] Result TryConnectToLocalChannel(const std::string& name,
+                                              std::unique_ptr<Channel>& channel);
+[[nodiscard]] Result CreateLocalChannelServer(const std::string& name,
+                                              std::unique_ptr<ChannelServer>& server);
 
 }  // namespace DsVeosCoSim

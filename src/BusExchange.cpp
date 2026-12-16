@@ -127,11 +127,13 @@ void BusExchange::ClearData() const
 [[nodiscard]] Result BusExchange::Serialize(ChannelWriter& writer) const
 {
     CheckResultWithMessage(_canBusExchange->Serialize(writer), "Could not transmit CAN messages.");
-    CheckResultWithMessage(_ethBusExchange->Serialize(writer), "Could not transmit Ethernet messages.");
+    CheckResultWithMessage(_ethBusExchange->Serialize(writer),
+                           "Could not transmit Ethernet messages.");
     CheckResultWithMessage(_linBusExchange->Serialize(writer), "Could not transmit LIN messages.");
 
     if (_doFlexRayOperations) {
-        CheckResultWithMessage(_frBusExchange->Serialize(writer), "Could not transmit FlexRay messages.");
+        CheckResultWithMessage(_frBusExchange->Serialize(writer),
+                               "Could not transmit FlexRay messages.");
     }
 
     return CreateOk();
@@ -141,28 +143,32 @@ void BusExchange::ClearData() const
                                               SimulationTime simulationTime,
                                               const Callbacks& callbacks) const
 {
-    CheckResultWithMessage(_canBusExchange->Deserialize(reader,
-                                                        simulationTime,
-                                                        callbacks.canMessageReceivedCallback,
-                                                        callbacks.canMessageContainerReceivedCallback),
-                           "Could not receive CAN messages.");
-    CheckResultWithMessage(_ethBusExchange->Deserialize(reader,
-                                                        simulationTime,
-                                                        callbacks.ethMessageReceivedCallback,
-                                                        callbacks.ethMessageContainerReceivedCallback),
-                           "Could not receive Ethernet messages.");
-    CheckResultWithMessage(_linBusExchange->Deserialize(reader,
-                                                        simulationTime,
-                                                        callbacks.linMessageReceivedCallback,
-                                                        callbacks.linMessageContainerReceivedCallback),
-                           "Could not receive LIN messages.");
+    CheckResultWithMessage(
+        _canBusExchange->Deserialize(reader,
+                                     simulationTime,
+                                     callbacks.canMessageReceivedCallback,
+                                     callbacks.canMessageContainerReceivedCallback),
+        "Could not receive CAN messages.");
+    CheckResultWithMessage(
+        _ethBusExchange->Deserialize(reader,
+                                     simulationTime,
+                                     callbacks.ethMessageReceivedCallback,
+                                     callbacks.ethMessageContainerReceivedCallback),
+        "Could not receive Ethernet messages.");
+    CheckResultWithMessage(
+        _linBusExchange->Deserialize(reader,
+                                     simulationTime,
+                                     callbacks.linMessageReceivedCallback,
+                                     callbacks.linMessageContainerReceivedCallback),
+        "Could not receive LIN messages.");
 
     if (_doFlexRayOperations) {
-        CheckResultWithMessage(_frBusExchange->Deserialize(reader,
-                                                           simulationTime,
-                                                           callbacks.frMessageReceivedCallback,
-                                                           callbacks.frMessageContainerReceivedCallback),
-                               "Could not receive FlexRay messages.");
+        CheckResultWithMessage(
+            _frBusExchange->Deserialize(reader,
+                                        simulationTime,
+                                        callbacks.frMessageReceivedCallback,
+                                        callbacks.frMessageContainerReceivedCallback),
+            "Could not receive FlexRay messages.");
     }
 
     return CreateOk();
@@ -179,16 +185,36 @@ void BusExchange::ClearData() const
                                        std::unique_ptr<BusExchange>& busExchange)
 {
     std::unique_ptr<CanBusExchange> canBusExchange;
-    CheckResult(CanBusExchange::Create(coSimType, connectionKind, name, canControllers, protocol, canBusExchange));
+    CheckResult(CanBusExchange::Create(coSimType,
+                                       connectionKind,
+                                       name,
+                                       canControllers,
+                                       protocol,
+                                       canBusExchange));
 
     std::unique_ptr<EthBusExchange> ethBusExchange;
-    CheckResult(EthBusExchange::Create(coSimType, connectionKind, name, ethControllers, protocol, ethBusExchange));
+    CheckResult(EthBusExchange::Create(coSimType,
+                                       connectionKind,
+                                       name,
+                                       ethControllers,
+                                       protocol,
+                                       ethBusExchange));
 
     std::unique_ptr<LinBusExchange> linBusExchange;
-    CheckResult(LinBusExchange::Create(coSimType, connectionKind, name, linControllers, protocol, linBusExchange));
+    CheckResult(LinBusExchange::Create(coSimType,
+                                       connectionKind,
+                                       name,
+                                       linControllers,
+                                       protocol,
+                                       linBusExchange));
 
     std::unique_ptr<FrBusExchange> frBusExchange;
-    CheckResult(FrBusExchange::Create(coSimType, connectionKind, name, frControllers, protocol, frBusExchange));
+    CheckResult(FrBusExchange::Create(coSimType,
+                                      connectionKind,
+                                      name,
+                                      frControllers,
+                                      protocol,
+                                      frBusExchange));
 
     busExchange = std::make_unique<BusExchange>(std::move(canBusExchange),
                                                 std::move(ethBusExchange),

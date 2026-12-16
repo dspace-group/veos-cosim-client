@@ -13,11 +13,12 @@
 Receives an Ethernet message container from the VEOS CoSim server.
 
 > [!NOTE]
-> If the [DsVeosCoSim_EthMessageReceivedCallback](../function-pointers/DsVeosCoSim_EthMessageReceivedCallback.md)
+> If the
+> [DsVeosCoSim_EthMessageReceivedCallback](../function-pointers/DsVeosCoSim_EthMessageReceivedCallback.md)
 > callback or the
 > [DsVeosCoSim_EthMessageContainerReceivedCallback](../function-pointers/DsVeosCoSim_EthMessageContainerReceivedCallback.md)
-> callback is registered,
-> Ethernet message containers cannot be collected using the `DsVeosCoSim_ReceiveEthMessageContainer` function.
+> callback is registered, Ethernet message containers cannot be collected using the
+> `DsVeosCoSim_ReceiveEthMessageContainer` function.
 
 ## Syntax
 
@@ -34,7 +35,8 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_ReceiveEthMessageContainer(
 
 The handle of the VEOS CoSim client.
 
-> [DsVeosCoSim_EthMessageContainer](../structures/DsVeosCoSim_EthMessageContainer.md)* messageContainer
+> [DsVeosCoSim_EthMessageContainer](../structures/DsVeosCoSim_EthMessageContainer.md)*
+> messageContainer
 
 A pointer to the Ethernet message container.
 

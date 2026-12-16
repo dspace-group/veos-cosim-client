@@ -29,7 +29,9 @@ namespace {
     return GenerateString("LocalPath");
 }
 
-void EstablishConnection(std::string_view name, SocketClient& connectClient, SocketClient& acceptClient)
+void EstablishConnection(std::string_view name,
+                         SocketClient& connectClient,
+                         SocketClient& acceptClient)
 {
     SocketListener listener;
     AssertOk(SocketListener::Create(name, listener));

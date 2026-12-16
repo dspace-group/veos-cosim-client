@@ -27,7 +27,8 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_WriteLinMessageToMessageContaine
 
 The LIN message to convert.
 
-> [DsVeosCoSim_LinMessageContainer](../structures/DsVeosCoSim_LinMessageContainer.md)* messageContainer
+> [DsVeosCoSim_LinMessageContainer](../structures/DsVeosCoSim_LinMessageContainer.md)*
+> messageContainer
 
 The converted LIN message container as an out parameter.
 

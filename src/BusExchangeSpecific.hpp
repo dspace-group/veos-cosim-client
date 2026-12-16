@@ -63,18 +63,26 @@ class BusExchangeSpecific final {
 
 #ifdef _WIN32
         if (connectionKind == ConnectionKind::Local) {
-            std::string_view suffixForTransmit = coSimType == CoSimType::Client ? "Transmit" : "Receive";
-            std::string_view suffixForReceive = coSimType == CoSimType::Client ? "Receive" : "Transmit";
+            std::string_view suffixForTransmit =
+                coSimType == CoSimType::Client ? "Transmit" : "Receive";
+            std::string_view suffixForReceive =
+                coSimType == CoSimType::Client ? "Receive" : "Transmit";
 
-            std::string transmitPartName = fmt::format("{}{}{}", name, TBus::ShmNamePart, suffixForTransmit);
-            std::string receivePartName = fmt::format("{}{}{}", name, TBus::ShmNamePart, suffixForReceive);
+            std::string transmitPartName =
+                fmt::format("{}{}{}", name, TBus::ShmNamePart, suffixForTransmit);
+            std::string receivePartName =
+                fmt::format("{}{}{}", name, TBus::ShmNamePart, suffixForReceive);
 
             // Local transport uses two shared-memory regions so each side can publish
             // and consume independently without swapping queue ownership.
-            CheckResult(
-                LocalBusExchangePart<TBus>::Create(protocol, std::move(transmitPartName), controllers, outboundPart));
-            CheckResult(
-                LocalBusExchangePart<TBus>::Create(protocol, std::move(receivePartName), controllers, inboundPart));
+            CheckResult(LocalBusExchangePart<TBus>::Create(protocol,
+                                                           std::move(transmitPartName),
+                                                           controllers,
+                                                           outboundPart));
+            CheckResult(LocalBusExchangePart<TBus>::Create(protocol,
+                                                           std::move(receivePartName),
+                                                           controllers,
+                                                           inboundPart));
         } else {
 #endif
             CheckResult(RemoteBusExchangePart<TBus>::Create(protocol, controllers, outboundPart));
@@ -87,7 +95,8 @@ class BusExchangeSpecific final {
             inboundPart = std::make_unique<LockedBusExchangePart<TBus>>(std::move(inboundPart));
         }
 
-        busExchangeSpecific = std::make_unique<BusExchangeSpecific>(std::move(outboundPart), std::move(inboundPart));
+        busExchangeSpecific =
+            std::make_unique<BusExchangeSpecific>(std::move(outboundPart), std::move(inboundPart));
         return CreateOk();
     }
 
@@ -124,12 +133,16 @@ class BusExchangeSpecific final {
         return _outboundPart->Serialize(writer);
     }
 
-    [[nodiscard]] Result Deserialize(ChannelReader& reader,
-                                     SimulationTime simulationTime,
-                                     const BusMessageCallback<TBus>& messageCallback,
-                                     const BusMessageContainerCallback<TBus>& messageContainerCallback) const
+    [[nodiscard]] Result Deserialize(
+        ChannelReader& reader,
+        SimulationTime simulationTime,
+        const BusMessageCallback<TBus>& messageCallback,
+        const BusMessageContainerCallback<TBus>& messageContainerCallback) const
     {
-        return _inboundPart->Deserialize(reader, simulationTime, messageCallback, messageContainerCallback);
+        return _inboundPart->Deserialize(reader,
+                                         simulationTime,
+                                         messageCallback,
+                                         messageContainerCallback);
     }
 
   private:

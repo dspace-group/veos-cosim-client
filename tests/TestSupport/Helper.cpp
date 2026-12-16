@@ -183,18 +183,21 @@ void FillWithRandomData(uint8_t* data, size_t length)
 
 [[nodiscard]] uint32_t GenerateU32()
 {
-    thread_local std::mt19937 rng{42U};  // NOLINT(bugprone-random-generator-seed, cert-msc32-c, cert-msc51-cpp)
+    thread_local std::mt19937 rng{
+        42U};  // NOLINT(bugprone-random-generator-seed, cert-msc32-c, cert-msc51-cpp)
     return rng();
 }
 
 [[nodiscard]] uint64_t GenerateU64()
 {
-    return (static_cast<uint64_t>(GenerateU32()) << sizeof(uint32_t)) + static_cast<uint64_t>(GenerateU32());
+    return (static_cast<uint64_t>(GenerateU32()) << sizeof(uint32_t)) +
+           static_cast<uint64_t>(GenerateU32());
 }
 
 [[nodiscard]] int64_t GenerateI64()
 {
-    return (static_cast<int64_t>(GenerateU32()) << sizeof(int32_t)) +  // NOLINT(bugprone-signed-bitwise)
+    return (static_cast<int64_t>(GenerateU32())
+            << sizeof(int32_t)) +  // NOLINT(bugprone-signed-bitwise)
            static_cast<int64_t>(GenerateU32());
 }
 

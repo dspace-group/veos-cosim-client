@@ -72,7 +72,8 @@ if (DsVeosCoSim_StartPollingBasedCoSimulation(handle, callbacks) == DsVeosCoSim_
 uint32_t signalCount = 0;
 const DsVeosCoSim_IoSignal* signals = nullptr;
 
-if (DsVeosCoSim_GetIncomingSignals(handle, &signalCount, &signals) == DsVeosCoSim_Result_Ok && signalCount > 0) {
+if ((DsVeosCoSim_GetIncomingSignals(handle, &signalCount, &signals) == DsVeosCoSim_Result_Ok) &&
+    (signalCount > 0)) {
     uint32_t length = signals[0].length;
     double value = 0.0;
     DsVeosCoSim_ReadIncomingSignal(handle, signals[0].id, &length, &value);
@@ -85,7 +86,8 @@ if (DsVeosCoSim_GetIncomingSignals(handle, &signalCount, &signals) == DsVeosCoSi
 uint32_t signalCount = 0;
 const DsVeosCoSim_IoSignal* signals = nullptr;
 
-if (DsVeosCoSim_GetOutgoingSignals(handle, &signalCount, &signals) == DsVeosCoSim_Result_Ok && signalCount > 0) {
+if ((DsVeosCoSim_GetOutgoingSignals(handle, &signalCount, &signals) == DsVeosCoSim_Result_Ok) &&
+    (signalCount > 0)) {
     double value = 42.0;
     DsVeosCoSim_WriteOutgoingSignal(handle, signals[0].id, sizeof(value), &value);
 }
@@ -103,5 +105,5 @@ if (result == DsVeosCoSim_Result_Ok) {
 
 ```
 
-If you register a CAN receive callback for the same connection, do not use this pull-based receive pattern for CAN data
-on that connection.
+If you register a CAN receive callback for the same connection,
+do not use this pull-based receive pattern for CAN data on that connection.

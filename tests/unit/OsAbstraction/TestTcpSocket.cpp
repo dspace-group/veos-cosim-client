@@ -52,7 +52,9 @@ struct TcpSocketParam {
     return values;
 }
 
-void EstablishConnection(const TcpSocketParam& param, SocketClient& connectClient, SocketClient& acceptClient)
+void EstablishConnection(const TcpSocketParam& param,
+                         SocketClient& connectClient,
+                         SocketClient& acceptClient)
 {
     SocketListener listener;
     AssertOk(SocketListener::Create(param.listenAddress, 0, listener));
@@ -60,7 +62,11 @@ void EstablishConnection(const TcpSocketParam& param, SocketClient& connectClien
     uint16_t port{};
     AssertOk(listener.GetLocalPort(port));
 
-    AssertOk(SocketClient::TryConnect(GetLoopBackAddress(param.addressFamily), port, 0, 0, connectClient));
+    AssertOk(SocketClient::TryConnect(GetLoopBackAddress(param.addressFamily),
+                                      port,
+                                      0,
+                                      0,
+                                      connectClient));
 
     AssertOk(listener.TryAccept(acceptClient));
 }
@@ -189,7 +195,8 @@ TEST_P(TestTcpSocket, ConnectToListeningSocketShouldWork)
     SocketClient client;
 
     // Act
-    Result result = SocketClient::TryConnect(GetLoopBackAddress(param.addressFamily), localPort, 0, 0, client);
+    Result result =
+        SocketClient::TryConnect(GetLoopBackAddress(param.addressFamily), localPort, 0, 0, client);
 
     // Assert
     AssertOk(result);
@@ -212,7 +219,8 @@ TEST_P(TestTcpSocket, ConnectWithoutListeningShouldNotWork)
     SocketClient client;
 
     // Act
-    Result result = SocketClient::TryConnect(GetLoopBackAddress(param.addressFamily), localPort, 0, 0, client);
+    Result result =
+        SocketClient::TryConnect(GetLoopBackAddress(param.addressFamily), localPort, 0, 0, client);
 
     // Assert
     AssertNotConnected(result);
@@ -237,8 +245,11 @@ TEST_P(TestTcpSocket, ConnectWithLocalPortShouldUseLocalPort)
     AssertOk(listener.GetLocalPort(serverPort));
 
     SocketClient connectClient;
-    AssertOk(
-        SocketClient::TryConnect(GetLoopBackAddress(param.addressFamily), serverPort, clientPort, 0, connectClient));
+    AssertOk(SocketClient::TryConnect(GetLoopBackAddress(param.addressFamily),
+                                      serverPort,
+                                      clientPort,
+                                      0,
+                                      connectClient));
 
     SocketClient acceptClient;
     AssertOk(listener.TryAccept(acceptClient));
@@ -250,7 +261,8 @@ TEST_P(TestTcpSocket, ConnectWithLocalPortShouldUseLocalPort)
 
     // Assert
     AssertOk(result);
-    ASSERT_CHECKED_EQ(remoteAddress, fmt::format("{}:{}", GetLoopBackAddress(param.addressFamily), clientPort));
+    ASSERT_CHECKED_EQ(remoteAddress,
+                      fmt::format("{}:{}", GetLoopBackAddress(param.addressFamily), clientPort));
 }
 
 TEST_P(TestTcpSocket, AcceptWithoutConnectShouldNotWork)
@@ -301,7 +313,11 @@ TEST_P(TestTcpSocket, AcceptWithConnectShouldWork)
     AssertOk(listener.GetLocalPort(localPort));
 
     SocketClient connectClient;
-    AssertOk(SocketClient::TryConnect(GetLoopBackAddress(param.addressFamily), localPort, 0, 0, connectClient));
+    AssertOk(SocketClient::TryConnect(GetLoopBackAddress(param.addressFamily),
+                                      localPort,
+                                      0,
+                                      0,
+                                      connectClient));
 
     SocketClient acceptClient;
 

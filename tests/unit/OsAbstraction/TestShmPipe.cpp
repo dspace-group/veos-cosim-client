@@ -439,7 +439,8 @@ TEST_F(TestShmPipe, SendOnDisconnectedRemoteConnectClientShouldNotWork)
     ShmPipeClient acceptClient;
     EstablishConnection(connectClient, acceptClient);
 
-    // Since the connection is established lazy, we have to send and receive at least one element per reader and writer
+    // Since the connection is established lazy, we have to send and receive at least one element
+    // per reader and writer
     TestSendAndReceive(acceptClient, connectClient);
     TestSendAndReceive(connectClient, acceptClient);
 
@@ -454,7 +455,8 @@ TEST_F(TestShmPipe, SendOnDisconnectedRemoteAcceptClientShouldNotWork)
     ShmPipeClient acceptClient;
     EstablishConnection(connectClient, acceptClient);
 
-    // Since the connection is established lazy, we have to send and receive at least one element per reader and writer
+    // Since the connection is established lazy, we have to send and receive at least one element
+    // per reader and writer
     TestSendAndReceive(acceptClient, connectClient);
     TestSendAndReceive(connectClient, acceptClient);
 
@@ -491,7 +493,8 @@ TEST_F(TestShmPipe, ReceiveOnDisconnectedRemoteConnectClientShouldNotWork)
     ShmPipeClient acceptClient;
     EstablishConnection(connectClient, acceptClient);
 
-    // Since the connection is established lazy, we have to send and receive at least one element per reader and writer
+    // Since the connection is established lazy, we have to send and receive at least one element
+    // per reader and writer
     TestSendAndReceive(acceptClient, connectClient);
     TestSendAndReceive(connectClient, acceptClient);
 
@@ -506,7 +509,8 @@ TEST_F(TestShmPipe, ReceiveOnDisconnectedRemoteAcceptClientShouldNotWork)
     ShmPipeClient acceptClient;
     EstablishConnection(connectClient, acceptClient);
 
-    // Since the connection is established lazy, we have to send and receive at least one element per reader and writer
+    // Since the connection is established lazy, we have to send and receive at least one element
+    // per reader and writer
     TestSendAndReceive(acceptClient, connectClient);
     TestSendAndReceive(connectClient, acceptClient);
 

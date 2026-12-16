@@ -93,7 +93,9 @@ class LocalChannelReader final : public ChannelReader {  // NOLINT(misc-use-inte
         int32_t unreadSize = writeIndex - _readIndex;
         if (unreadSize > 0) {
             // Move remaining bytes to the beginning
-            memmove(_readBuffer.data(), &_readBuffer[static_cast<size_t>(_readIndex)], static_cast<size_t>(unreadSize));
+            memmove(_readBuffer.data(),
+                    &_readBuffer[static_cast<size_t>(_readIndex)],
+                    static_cast<size_t>(unreadSize));
         }
 
         writeIndex -= _readIndex;
@@ -102,7 +104,8 @@ class LocalChannelReader final : public ChannelReader {  // NOLINT(misc-use-inte
         auto maxSizeToRead = static_cast<uint32_t>(BufferSize - unreadSize);
 
         size_t receivedSize{};
-        CheckResult(Receive(&_readBuffer[static_cast<size_t>(writeIndex)], maxSizeToRead, receivedSize));
+        CheckResult(
+            Receive(&_readBuffer[static_cast<size_t>(writeIndex)], maxSizeToRead, receivedSize));
 
         writeIndex += static_cast<int32_t>(receivedSize);
         return CreateOk();
@@ -189,7 +192,8 @@ class LocalChannelServer final : public ChannelServer {  // NOLINT(misc-use-inte
     ShmPipeListener _listener;
 };
 
-[[nodiscard]] Result TryConnectToLocalChannel(const std::string& name, std::unique_ptr<Channel>& channel)
+[[nodiscard]] Result TryConnectToLocalChannel(const std::string& name,
+                                              std::unique_ptr<Channel>& channel)
 {
     ShmPipeClient client{};
     CheckResult(ShmPipeClient::TryConnect(name, client));
@@ -197,7 +201,8 @@ class LocalChannelServer final : public ChannelServer {  // NOLINT(misc-use-inte
     return CreateOk();
 }
 
-[[nodiscard]] Result CreateLocalChannelServer(const std::string& name, std::unique_ptr<ChannelServer>& server)
+[[nodiscard]] Result CreateLocalChannelServer(const std::string& name,
+                                              std::unique_ptr<ChannelServer>& server)
 {
     ShmPipeListener listener;
     CheckResult(ShmPipeListener::Create(name, listener));

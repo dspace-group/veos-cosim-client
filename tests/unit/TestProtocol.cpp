@@ -42,7 +42,11 @@ class TestProtocol : public testing::TestWithParam<ConnectionKind> {
             AssertOk(CreateTcpChannelServer(0, {"127.0.0.1"}, server));
             uint16_t port = server->GetLocalPort();
 
-            AssertOk(TryConnectToTcpChannel("127.0.0.1", port, 0, DefaultTimeoutInMilliseconds, _senderChannel));
+            AssertOk(TryConnectToTcpChannel("127.0.0.1",
+                                            port,
+                                            0,
+                                            DefaultTimeoutInMilliseconds,
+                                            _senderChannel));
             AssertOk(server->TryAccept(_receiverChannel));
         } else {
             std::string name = GenerateString("LocalChannel名前");
@@ -259,8 +263,11 @@ TEST_P(TestProtocol, SendAndReceiveConnect)
     std::string sendClientName = GenerateString("Client名前");
 
     // Act
-    AssertOk(
-        _protocol->SendConnect(_senderChannel->GetWriter(), sendVersion, sendMode, sendServerName, sendClientName));
+    AssertOk(_protocol->SendConnect(_senderChannel->GetWriter(),
+                                    sendVersion,
+                                    sendMode,
+                                    sendServerName,
+                                    sendClientName));
 
     // Assert
     AssertFrame(FrameKind::Connect);
@@ -320,7 +327,8 @@ TEST_P(TestProtocol, SendAndReceiveConnectOk)
     std::vector<EthControllerContainer> receiveEthControllers;
     std::vector<LinControllerContainer> receiveLinControllers;
     std::vector<FrControllerContainer> receiveFrControllers;
-    AssertOk(_protocol->ReadConnectOkVersion(_receiverChannel->GetReader(), receiveProtocolVersion));
+    AssertOk(
+        _protocol->ReadConnectOkVersion(_receiverChannel->GetReader(), receiveProtocolVersion));
     AssertOk(_protocol->ReadConnectOk(_receiverChannel->GetReader(),
                                       receiveMode,
                                       receiveStepSize,
@@ -378,17 +386,22 @@ TEST_P(TestProtocol, SendAndReceiveTerminate)
 {
     // Arrange
     SimulationTime sendSimulationTime = GenerateSimulationTime();
-    TerminateReason sendTerminateReason = GenerateRandom(TerminateReason::Finished, TerminateReason::Error);
+    TerminateReason sendTerminateReason =
+        GenerateRandom(TerminateReason::Finished, TerminateReason::Error);
 
     // Act
-    AssertOk(_protocol->SendTerminate(_senderChannel->GetWriter(), sendSimulationTime, sendTerminateReason));
+    AssertOk(_protocol->SendTerminate(_senderChannel->GetWriter(),
+                                      sendSimulationTime,
+                                      sendTerminateReason));
 
     // Assert
     AssertFrame(FrameKind::Terminate);
 
     SimulationTime receiveSimulationTime{};
     TerminateReason receiveTerminateReason{};
-    AssertOk(_protocol->ReadTerminate(_receiverChannel->GetReader(), receiveSimulationTime, receiveTerminateReason));
+    AssertOk(_protocol->ReadTerminate(_receiverChannel->GetReader(),
+                                      receiveSimulationTime,
+                                      receiveTerminateReason));
     EXPECT_CHECKED_EQ(sendSimulationTime, receiveSimulationTime);
     EXPECT_CHECKED_EQ(sendTerminateReason, receiveTerminateReason);
 }
@@ -430,15 +443,21 @@ TEST_P(TestProtocol, SendAndReceiveStep)
     // Arrange
     SimulationTime sendSimulationTime = GenerateSimulationTime();
 
-    SerializeFunction serializeFunction = [=]([[maybe_unused]] ChannelWriter& writer) { return CreateOk(); };
+    SerializeFunction serializeFunction = [=]([[maybe_unused]] ChannelWriter& writer) {
+        return CreateOk();
+    };
 
     DeserializeFunction deserializeFunction = [=]([[maybe_unused]] ChannelReader& reader,
                                                   [[maybe_unused]] SimulationTime simulationTime,
-                                                  [[maybe_unused]] const Callbacks& callbacks) { return CreateOk(); };
+                                                  [[maybe_unused]] const Callbacks& callbacks) {
+        return CreateOk();
+    };
 
     // Act
-    AssertOk(
-        _protocol->SendStep(_senderChannel->GetWriter(), sendSimulationTime, serializeFunction, serializeFunction));
+    AssertOk(_protocol->SendStep(_senderChannel->GetWriter(),
+                                 sendSimulationTime,
+                                 serializeFunction,
+                                 serializeFunction));
 
     // Assert
     AssertFrame(FrameKind::Step);
@@ -459,11 +478,15 @@ TEST_P(TestProtocol, SendAndReceiveStepOk)
 
     auto sendCommand = static_cast<Command>(GenerateU32());
 
-    SerializeFunction serializeFunction = [=]([[maybe_unused]] ChannelWriter& writer) { return CreateOk(); };
+    SerializeFunction serializeFunction = [=]([[maybe_unused]] ChannelWriter& writer) {
+        return CreateOk();
+    };
 
     DeserializeFunction deserializeFunction = [=]([[maybe_unused]] ChannelReader& reader,
                                                   [[maybe_unused]] SimulationTime simulationTime,
-                                                  [[maybe_unused]] const Callbacks& callbacks) { return CreateOk(); };
+                                                  [[maybe_unused]] const Callbacks& callbacks) {
+        return CreateOk();
+    };
 
     // Act
     AssertOk(_protocol->SendStepOk(_senderChannel->GetWriter(),
@@ -562,8 +585,11 @@ TEST_P(TestProtocol, SendAndReceiveConnectWithEmptyNames)
     std::string sendClientName;
 
     // Act
-    AssertOk(
-        _protocol->SendConnect(_senderChannel->GetWriter(), sendVersion, sendMode, sendServerName, sendClientName));
+    AssertOk(_protocol->SendConnect(_senderChannel->GetWriter(),
+                                    sendVersion,
+                                    sendMode,
+                                    sendServerName,
+                                    sendClientName));
 
     // Assert
     AssertFrame(FrameKind::Connect);
@@ -633,7 +659,8 @@ TEST_P(TestProtocol, SendAndReceiveConnectOkWithEmptyLists)
     std::vector<EthControllerContainer> receiveEthControllers;
     std::vector<LinControllerContainer> receiveLinControllers;
     std::vector<FrControllerContainer> receiveFrControllers;
-    AssertOk(_protocol->ReadConnectOkVersion(_receiverChannel->GetReader(), receiveProtocolVersion));
+    AssertOk(
+        _protocol->ReadConnectOkVersion(_receiverChannel->GetReader(), receiveProtocolVersion));
     AssertOk(_protocol->ReadConnectOk(_receiverChannel->GetReader(),
                                       receiveMode,
                                       receiveStepSize,
@@ -695,7 +722,8 @@ TEST_P(TestProtocol, SendAndReceiveConnectOkWithManyControllers)
     std::vector<EthControllerContainer> receiveEthControllers;
     std::vector<LinControllerContainer> receiveLinControllers;
     std::vector<FrControllerContainer> receiveFrControllers;
-    AssertOk(_protocol->ReadConnectOkVersion(_receiverChannel->GetReader(), receiveProtocolVersion));
+    AssertOk(
+        _protocol->ReadConnectOkVersion(_receiverChannel->GetReader(), receiveProtocolVersion));
     AssertOk(_protocol->ReadConnectOk(_receiverChannel->GetReader(),
                                       receiveMode,
                                       receiveStepSize,
@@ -745,7 +773,8 @@ TEST_P(TestProtocol, SendAndReceiveData)
 
     // Assert
     std::vector<uint8_t> receiveData(sendData.size());
-    AssertOk(_protocol->ReadData(_receiverChannel->GetReader(), receiveData.data(), receiveData.size()));
+    AssertOk(
+        _protocol->ReadData(_receiverChannel->GetReader(), receiveData.data(), receiveData.size()));
     _receiverChannel->GetReader().EndRead();
     ASSERT_THAT(receiveData, ContainerEq(sendData));
 }

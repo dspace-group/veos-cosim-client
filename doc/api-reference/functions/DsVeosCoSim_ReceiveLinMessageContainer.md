@@ -13,11 +13,12 @@
 Receives a LIN message container from the VEOS CoSim server.
 
 > [!NOTE]
-> If the [DsVeosCoSim_LinMessageReceivedCallback](../function-pointers/DsVeosCoSim_LinMessageReceivedCallback.md)
+> If the
+> [DsVeosCoSim_LinMessageReceivedCallback](../function-pointers/DsVeosCoSim_LinMessageReceivedCallback.md)
 > callback or the
 > [DsVeosCoSim_LinMessageContainerReceivedCallback](../function-pointers/DsVeosCoSim_LinMessageContainerReceivedCallback.md)
-> callback is registered,
-> LIN message containers cannot be collected using the `DsVeosCoSim_ReceiveLinMessageContainer` function.
+> callback is registered, LIN message containers cannot be collected using the
+> `DsVeosCoSim_ReceiveLinMessageContainer` function.
 
 ## Syntax
 
@@ -34,7 +35,8 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_ReceiveLinMessageContainer(
 
 The handle of the VEOS CoSim client.
 
-> [DsVeosCoSim_LinMessageContainer](../structures/DsVeosCoSim_LinMessageContainer.md)* messageContainer
+> [DsVeosCoSim_LinMessageContainer](../structures/DsVeosCoSim_LinMessageContainer.md)*
+> messageContainer
 
 A pointer to the LIN message container.
 

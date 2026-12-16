@@ -26,7 +26,8 @@ See callback order, callback precedence, and when receive APIs can be used.
 
 > [Ownership and Lifetime Rules](ownership.md)
 
-Understand which pointers are owned by the client, when they remain valid, and when data must be copied.
+Understand which pointers are owned by the client, when they remain valid,
+and when data must be copied.
 
 > [Messages vs. Message Containers](messages-vs-containers.md)
 

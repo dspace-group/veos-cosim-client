@@ -60,7 +60,8 @@ void EstablishConnection(const TcpChannelParam& param,
     AssertOk(CreateTcpChannelServer(0, param.listenAddresses, server));
     uint16_t port = server->GetLocalPort();
 
-    AssertOk(TryConnectToTcpChannel(ipAddress, port, 0, DefaultTimeoutInMilliseconds, connectChannel));
+    AssertOk(
+        TryConnectToTcpChannel(ipAddress, port, 0, DefaultTimeoutInMilliseconds, connectChannel));
 
     AssertOk(server->TryAccept(acceptChannel));
 }
@@ -82,7 +83,8 @@ class ReaderWithInvalidSecondFrame final : public ChannelReader {
     size_t receiveCalls{};
 
   protected:
-    [[nodiscard]] Result WaitForDataInternal([[maybe_unused]] uint32_t timeoutInMilliseconds) override
+    [[nodiscard]] Result WaitForDataInternal(
+        [[maybe_unused]] uint32_t timeoutInMilliseconds) override
     {
         return CreateOk();
     }
@@ -94,7 +96,9 @@ class ReaderWithInvalidSecondFrame final : public ChannelReader {
             return CreateError();
         }
 
-        const std::array<int32_t, 3> data{HeaderSize + static_cast<int32_t>(sizeof(uint32_t)), 42, _secondFrameSize};
+        const std::array<int32_t, 3> data{HeaderSize + static_cast<int32_t>(sizeof(uint32_t)),
+                                          42,
+                                          _secondFrameSize};
         if (size < sizeof(data)) {
             return CreateError();
         }
@@ -134,7 +138,9 @@ INSTANTIATE_TEST_SUITE_P(,
                          TestTcpChannel,
                          testing::ValuesIn(GetTcpChannelTestParameters()),
                          [](const testing::TestParamInfo<TestTcpChannel::ParamType>& info) {
-                             return fmt::format("{}_{}", info.param.addressFamily, info.param.access);
+                             return fmt::format("{}_{}",
+                                                info.param.addressFamily,
+                                                info.param.access);
                          });
 
 TEST_F(TestTcpChannel, StartServerWithoutListenAddressesShouldNotListen)
@@ -173,7 +179,8 @@ TEST_F(TestTcpChannel, StartServerWithOverlappingListenAddressesShouldFail)
     }
 
     for (const std::vector<std::string>& listenAddresses :
-         std::vector<std::vector<std::string>>{{"127.0.0.1", "127.0.0.1"}, {"0.0.0.0", "127.0.0.1"}}) {
+         std::vector<std::vector<std::string>>{{"127.0.0.1", "127.0.0.1"},
+                                               {"0.0.0.0", "127.0.0.1"}}) {
         // Arrange
         std::unique_ptr<ChannelServer> server;
 
@@ -247,7 +254,8 @@ TEST_P(TestTcpChannel, Connect)
     std::unique_ptr<Channel> connectChannel;
 
     // Act
-    Result result = TryConnectToTcpChannel(ipAddress, port, 0, DefaultTimeoutInMilliseconds, connectChannel);
+    Result result =
+        TryConnectToTcpChannel(ipAddress, port, 0, DefaultTimeoutInMilliseconds, connectChannel);
 
     // Assert
     AssertOk(result);
@@ -282,7 +290,8 @@ TEST_P(TestTcpChannel, Accept)
     uint16_t port = server->GetLocalPort();
 
     std::unique_ptr<Channel> connectChannel;
-    AssertOk(TryConnectToTcpChannel(ipAddress, port, 0, DefaultTimeoutInMilliseconds, connectChannel));
+    AssertOk(
+        TryConnectToTcpChannel(ipAddress, port, 0, DefaultTimeoutInMilliseconds, connectChannel));
 
     std::unique_ptr<Channel> acceptChannel;
 
@@ -342,7 +351,8 @@ TEST_F(TestTcpChannel, ConnectClientUsingHostName)
     std::unique_ptr<Channel> connectChannel;
 
     // Act
-    Result result = TryConnectToTcpChannel("localhost", port, 0, DefaultTimeoutInMilliseconds, connectChannel);
+    Result result =
+        TryConnectToTcpChannel("localhost", port, 0, DefaultTimeoutInMilliseconds, connectChannel);
 
     // Assert
     AssertOk(result);
@@ -357,7 +367,8 @@ TEST_F(TestTcpChannel, AcceptClientWithHostName)
     uint16_t port = server->GetLocalPort();
 
     std::unique_ptr<Channel> connectChannel;
-    AssertOk(TryConnectToTcpChannel("localhost", port, 0, DefaultTimeoutInMilliseconds, connectChannel));
+    AssertOk(
+        TryConnectToTcpChannel("localhost", port, 0, DefaultTimeoutInMilliseconds, connectChannel));
 
     std::unique_ptr<Channel> acceptChannel;
 
@@ -380,9 +391,11 @@ TEST_P(TestTcpChannel, AcceptAfterDisconnect)
     uint16_t port = server->GetLocalPort();
 
     std::unique_ptr<Channel> connectChannel;
-    AssertOk(TryConnectToTcpChannel(ipAddress, port, 0, DefaultTimeoutInMilliseconds, connectChannel));
+    AssertOk(
+        TryConnectToTcpChannel(ipAddress, port, 0, DefaultTimeoutInMilliseconds, connectChannel));
 
-    // After disconnect, the server should still be able to accept it, because that is the nature of sockets
+    // After disconnect, the server should still be able to accept it, because that is the nature of
+    // sockets
     connectChannel->Disconnect();
 
     std::unique_ptr<Channel> acceptChannel;

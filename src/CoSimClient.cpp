@@ -27,13 +27,16 @@ constexpr uint32_t ClientTimeoutInMilliseconds = 1000;
 
 CoSimClient::CoSimClient()
     : _serializeIoData([this](ChannelWriter& writer) { return _signalExchange->Serialize(writer); })
-    , _serializeBusMessages([this](ChannelWriter& writer) { return _busExchange->Serialize(writer); })
-    , _deserializeIoData([this](ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) {
-        return _signalExchange->Deserialize(reader, simulationTime, callbacks);
-    })
-    , _deserializeBusMessages([this](ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) {
-        return _busExchange->Deserialize(reader, simulationTime, callbacks);
-    })
+    , _serializeBusMessages(
+          [this](ChannelWriter& writer) { return _busExchange->Serialize(writer); })
+    , _deserializeIoData(
+          [this](ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) {
+              return _signalExchange->Deserialize(reader, simulationTime, callbacks);
+          })
+    , _deserializeBusMessages(
+          [this](ChannelReader& reader, SimulationTime simulationTime, const Callbacks& callbacks) {
+              return _busExchange->Deserialize(reader, simulationTime, callbacks);
+          })
 {
 }
 
@@ -277,28 +280,35 @@ void CoSimClient::Disconnect()
     return CreateOk();
 }
 
-[[nodiscard]] Result CoSimClient::Write(IoSignalId outgoingSignalId, uint32_t length, const void* value) const
+[[nodiscard]] Result CoSimClient::Write(IoSignalId outgoingSignalId,
+                                        uint32_t length,
+                                        const void* value) const
 {
     CheckResult(EnsureIsConnected());
 
     return _signalExchange->Write(outgoingSignalId, length, value);
 }
 
-[[nodiscard]] Result CoSimClient::Read(IoSignalId incomingSignalId, uint32_t& length, void* value) const
+[[nodiscard]] Result CoSimClient::Read(IoSignalId incomingSignalId,
+                                       uint32_t& length,
+                                       void* value) const
 {
     CheckResult(EnsureIsConnected());
 
     return _signalExchange->Read(incomingSignalId, length, value);
 }
 
-[[nodiscard]] Result CoSimClient::Read(IoSignalId incomingSignalId, uint32_t& length, const void** value) const
+[[nodiscard]] Result CoSimClient::Read(IoSignalId incomingSignalId,
+                                       uint32_t& length,
+                                       const void** value) const
 {
     CheckResult(EnsureIsConnected());
 
     return _signalExchange->Read(incomingSignalId, length, value);
 }
 
-[[nodiscard]] Result CoSimClient::GetCanControllers(uint32_t& controllersCount, const CanController*& controllers) const
+[[nodiscard]] Result CoSimClient::GetCanControllers(uint32_t& controllersCount,
+                                                    const CanController*& controllers) const
 {
     CheckResult(EnsureIsConnected());
 
@@ -307,7 +317,8 @@ void CoSimClient::Disconnect()
     return CreateOk();
 }
 
-[[nodiscard]] Result CoSimClient::GetEthControllers(uint32_t& controllersCount, const EthController*& controllers) const
+[[nodiscard]] Result CoSimClient::GetEthControllers(uint32_t& controllersCount,
+                                                    const EthController*& controllers) const
 {
     CheckResult(EnsureIsConnected());
 
@@ -316,7 +327,8 @@ void CoSimClient::Disconnect()
     return CreateOk();
 }
 
-[[nodiscard]] Result CoSimClient::GetLinControllers(uint32_t& controllersCount, const LinController*& controllers) const
+[[nodiscard]] Result CoSimClient::GetLinControllers(uint32_t& controllersCount,
+                                                    const LinController*& controllers) const
 {
     CheckResult(EnsureIsConnected());
 
@@ -325,7 +337,8 @@ void CoSimClient::Disconnect()
     return CreateOk();
 }
 
-[[nodiscard]] Result CoSimClient::GetFrControllers(uint32_t& controllersCount, const FrController*& controllers) const
+[[nodiscard]] Result CoSimClient::GetFrControllers(uint32_t& controllersCount,
+                                                   const FrController*& controllers) const
 {
     CheckResult(EnsureIsConnected());
 
@@ -522,11 +535,13 @@ void CoSimClient::ResetDataFromPreviousConnect()
 
 [[nodiscard]] Result CoSimClient::LocalConnect()
 {
-    // Drop the channel of a previous connection, so that it cannot be mistaken for a new local channel
+    // Drop the channel of a previous connection, so that it cannot be mistaken for a new local
+    // channel
     _channel.reset();
 
-    CheckResultWithMessage(TryConnectToLocalChannel(_serverName, _channel),
-                           fmt::format("Could not connect to local dSPACE VEOS CoSim server '{}'.", _serverName));
+    CheckResultWithMessage(
+        TryConnectToLocalChannel(_serverName, _channel),
+        fmt::format("Could not connect to local dSPACE VEOS CoSim server '{}'.", _serverName));
     if (!_channel) {
         // Local channels are not supported on this system
         return CreateError();
@@ -539,20 +554,30 @@ void CoSimClient::ResetDataFromPreviousConnect()
 [[nodiscard]] Result CoSimClient::RemoteConnect()
 {
     if (_remotePort == 0) {
-        LogInfo("Obtaining TCP port of dSPACE VEOS CoSim server '{}' at {} ...", _serverName, _remoteIpAddress);
+        LogInfo("Obtaining TCP port of dSPACE VEOS CoSim server '{}' at {} ...",
+                _serverName,
+                _remoteIpAddress);
         CheckResultWithMessage(PortMapperGetPort(_remoteIpAddress, _serverName, _remotePort),
                                "Could not get port from port mapper.");
     }
 
     if (_serverName.empty()) {
-        LogInfo("Connecting to dSPACE VEOS CoSim server at {}:{} ...", _remoteIpAddress, _remotePort);
+        LogInfo("Connecting to dSPACE VEOS CoSim server at {}:{} ...",
+                _remoteIpAddress,
+                _remotePort);
     } else {
-        LogInfo("Connecting to dSPACE VEOS CoSim server '{}' at {}:{} ...", _serverName, _remoteIpAddress, _remotePort);
+        LogInfo("Connecting to dSPACE VEOS CoSim server '{}' at {}:{} ...",
+                _serverName,
+                _remoteIpAddress,
+                _remotePort);
     }
 
-    CheckResultWithMessage(
-        TryConnectToTcpChannel(_remoteIpAddress, _remotePort, _localPort, ClientTimeoutInMilliseconds, _channel),
-        "Could not connect to dSPACE VEOS CoSim server.");
+    CheckResultWithMessage(TryConnectToTcpChannel(_remoteIpAddress,
+                                                  _remotePort,
+                                                  _localPort,
+                                                  ClientTimeoutInMilliseconds,
+                                                  _channel),
+                           "Could not connect to dSPACE VEOS CoSim server.");
 
     _connectionKind = ConnectionKind::Remote;
     return CreateOk();
@@ -560,17 +585,21 @@ void CoSimClient::ResetDataFromPreviousConnect()
 
 [[nodiscard]] Result CoSimClient::SendConnectRequest() const
 {
-    CheckResultWithMessage(
-        _protocol->SendConnect(_channel->GetWriter(), ProtocolVersionLatest, {}, _serverName, _clientName),
-        "Could not send connect frame.");
+    CheckResultWithMessage(_protocol->SendConnect(_channel->GetWriter(),
+                                                  ProtocolVersionLatest,
+                                                  {},
+                                                  _serverName,
+                                                  _clientName),
+                           "Could not send connect frame.");
     return CreateOk();
 }
 
 [[nodiscard]] Result CoSimClient::OnConnectOk()
 {
     uint32_t serverProtocolVersion{};
-    CheckResultWithMessage(_protocol->ReadConnectOkVersion(_channel->GetReader(), serverProtocolVersion),
-                           "Could not read protocol version.");
+    CheckResultWithMessage(
+        _protocol->ReadConnectOkVersion(_channel->GetReader(), serverProtocolVersion),
+        "Could not read protocol version.");
 
     if (_protocol->GetVersion() != serverProtocolVersion) {
         CheckResult(CreateProtocol(serverProtocolVersion, _protocol));
@@ -601,9 +630,14 @@ void CoSimClient::ResetDataFromPreviousConnect()
         LogInfo("Connected to local dSPACE VEOS CoSim server '{}'.", _serverName);
     } else {
         if (_serverName.empty()) {
-            LogInfo("Connected to dSPACE VEOS CoSim server at {}:{}.", _remoteIpAddress, _remotePort);
+            LogInfo("Connected to dSPACE VEOS CoSim server at {}:{}.",
+                    _remoteIpAddress,
+                    _remotePort);
         } else {
-            LogInfo("Connected to dSPACE VEOS CoSim server '{}' at {}:{}.", _serverName, _remoteIpAddress, _remotePort);
+            LogInfo("Connected to dSPACE VEOS CoSim server '{}' at {}:{}.",
+                    _serverName,
+                    _remoteIpAddress,
+                    _remotePort);
         }
     }
 
@@ -632,7 +666,8 @@ void CoSimClient::ResetDataFromPreviousConnect()
 [[nodiscard]] Result CoSimClient::OnConnectError() const
 {
     std::string errorString;
-    CheckResultWithMessage(_protocol->ReadError(_channel->GetReader(), errorString), "Could not read error frame.");
+    CheckResultWithMessage(_protocol->ReadError(_channel->GetReader(), errorString),
+                           "Could not read error frame.");
     LogError(errorString);
     return CreateError();
 }
@@ -712,20 +747,25 @@ void CoSimClient::ResetDataFromPreviousConnect()
     command = Command::Terminate;
 
     const bool hasTimeout = timeoutInMilliseconds != Infinite;
-    const auto deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(timeoutInMilliseconds);
+    const auto deadline =
+        std::chrono::steady_clock::now() + std::chrono::milliseconds(timeoutInMilliseconds);
 
     do {
         uint32_t waitTimeoutInMilliseconds = timeoutInMilliseconds;
         if (hasTimeout) {
             const auto now = std::chrono::steady_clock::now();
-            // Always wait at least once, so that a zero timeout still returns already available commands
+            // Always wait at least once, so that a zero timeout still returns already available
+            // commands
             waitTimeoutInMilliseconds =
-                now >= deadline ? 0
-                                : static_cast<uint32_t>(
-                                      std::chrono::duration_cast<std::chrono::milliseconds>(deadline - now).count());
+                now >= deadline
+                    ? 0
+                    : static_cast<uint32_t>(
+                          std::chrono::duration_cast<std::chrono::milliseconds>(deadline - now)
+                              .count());
         }
 
-        // The timeout only applies to the start of the next command. Once a command has started, it is read completely
+        // The timeout only applies to the start of the next command. Once a command has started, it
+        // is read completely
         CheckResult(_channel->GetReader().WaitForData(waitTimeoutInMilliseconds));
 
         FrameKind frameKind{};
@@ -755,7 +795,8 @@ void CoSimClient::ResetDataFromPreviousConnect()
         case FrameKind::Terminate: {
             TerminateReason reason{};
             CheckResultWithMessage(OnTerminate(reason), "Could not handle terminate.");
-            _currentCommand = reason == TerminateReason::Finished ? Command::TerminateFinished : Command::Terminate;
+            _currentCommand = reason == TerminateReason::Finished ? Command::TerminateFinished
+                                                                  : Command::Terminate;
             break;
         }
         case FrameKind::Pause:
@@ -846,8 +887,9 @@ void CoSimClient::ResetDataFromPreviousConnect()
 
 [[nodiscard]] Result CoSimClient::OnTerminate(TerminateReason& reason)
 {
-    CheckResultWithMessage(_protocol->ReadTerminate(_channel->GetReader(), _currentSimulationTime, reason),
-                           "Could not read terminate frame.");
+    CheckResultWithMessage(
+        _protocol->ReadTerminate(_channel->GetReader(), _currentSimulationTime, reason),
+        "Could not read terminate frame.");
 
     if (_callbacks.simulationTerminatedCallback) {
         _callbacks.simulationTerminatedCallback(_currentSimulationTime, reason);
@@ -882,7 +924,8 @@ void CoSimClient::ResetDataFromPreviousConnect()
 
 [[nodiscard]] Result CoSimClient::OnPing()
 {
-    CheckResultWithMessage(_protocol->ReadPing(_channel->GetReader(), _roundTripTime), "Could not read ping frame.");
+    CheckResultWithMessage(_protocol->ReadPing(_channel->GetReader(), _roundTripTime),
+                           "Could not read ping frame.");
     return CreateOk();
 }
 
@@ -902,7 +945,8 @@ void CoSimClient::ResetDataFromPreviousConnect()
 [[nodiscard]] Result CoSimClient::FinishPing()
 {
     Command nextCommand = _nextCommand.exchange({});
-    CheckResultWithMessage(_protocol->SendPingOk(_channel->GetWriter(), nextCommand), "Could not send ping ok frame.");
+    CheckResultWithMessage(_protocol->SendPingOk(_channel->GetWriter(), nextCommand),
+                           "Could not send ping ok frame.");
     return CreateOk();
 }
 
@@ -932,7 +976,8 @@ void CoSimClient::ResetDataFromPreviousConnect()
         _responderMode = ResponderMode::Blocking;
         return CreateOk();
     case ResponderMode::NonBlocking:
-        LogError("dSPACE VEOS CoSim is in non-blocking mode. Blocking function call is not allowed.");
+        LogError(
+            "dSPACE VEOS CoSim is in non-blocking mode. Blocking function call is not allowed.");
         return CreateError();
     }
 
@@ -950,7 +995,8 @@ void CoSimClient::ResetDataFromPreviousConnect()
         _responderMode = ResponderMode::NonBlocking;
         return CreateOk();
     case ResponderMode::Blocking:
-        LogError("dSPACE VEOS CoSim is in blocking mode. Non-blocking function call is not allowed.");
+        LogError(
+            "dSPACE VEOS CoSim is in blocking mode. Non-blocking function call is not allowed.");
         return CreateError();
     }
 
@@ -984,13 +1030,16 @@ void CoSimClient::CloseConnection()
 
     if (!HasFlag(flags, CanMessageFlags::FlexibleDataRateFormat)) {
         if (length > 8) {
-            LogError("CAN message flags are invalid. A DLC > 8 requires the flexible data rate format flag.");
+            LogError(
+                "CAN message flags are invalid. A DLC > 8 requires the flexible data rate format "
+                "flag.");
             return CreateInvalidArgument();
         }
 
         if (HasFlag(flags, CanMessageFlags::BitRateSwitch)) {
             LogError(
-                "CAN message flags are invalid. A bit rate switch flag requires the flexible data rate format flag.");
+                "CAN message flags are invalid. A bit rate switch flag requires the flexible data "
+                "rate format flag.");
             return CreateInvalidArgument();
         }
     }

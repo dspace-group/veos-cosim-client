@@ -31,7 +31,8 @@ The current simulation time.
 > void* userData
 
 The user data passed to the co-simulation function via the
-[DsVeosCoSim_Callbacks](../structures/DsVeosCoSim_Callbacks.md) structure. Can be `NULL`.
+[DsVeosCoSim_Callbacks](../structures/DsVeosCoSim_Callbacks.md) structure.
+Can be `NULL`.
 
 ## Return values
 

@@ -14,23 +14,26 @@
 Called when a new CAN message is received from the VEOS CoSim server.
 
 The `DsVeosCoSim_CanMessageReceivedCallback` callback can be registered with the
-[DsVeosCoSim_RunCallbackBasedCoSimulation](../functions/DsVeosCoSim_RunCallbackBasedCoSimulation.md) function or the
-[DsVeosCoSim_StartPollingBasedCoSimulation](../functions/DsVeosCoSim_StartPollingBasedCoSimulation.md) function.
+[DsVeosCoSim_RunCallbackBasedCoSimulation](../functions/DsVeosCoSim_RunCallbackBasedCoSimulation.md)
+function or the
+[DsVeosCoSim_StartPollingBasedCoSimulation](../functions/DsVeosCoSim_StartPollingBasedCoSimulation.md)
+function.
 
 > [!NOTE]
-> If the `DsVeosCoSim_CanMessageReceivedCallback` callback is registered, you cannot collect CAN messages using the
+> If the `DsVeosCoSim_CanMessageReceivedCallback` callback is registered,
+> you cannot collect CAN messages using the
 > [DsVeosCoSim_ReceiveCanMessage](../functions/DsVeosCoSim_ReceiveCanMessage.md) function or the
 > [DsVeosCoSim_ReceiveCanMessageContainer](../functions/DsVeosCoSim_ReceiveCanMessageContainer.md).
 
 > [!NOTE]
-> If both the [DsVeosCoSim_CanMessageContainerReceivedCallback](DsVeosCoSim_CanMessageContainerReceivedCallback.md)
+> If both the
+> [DsVeosCoSim_CanMessageContainerReceivedCallback](DsVeosCoSim_CanMessageContainerReceivedCallback.md)
 > callback and the `DsVeosCoSim_CanMessageReceivedCallback` callback are registered, only the
-> [DsVeosCoSim_CanMessageContainerReceivedCallback](DsVeosCoSim_CanMessageContainerReceivedCallback.md) callback is
-> called.
+> [DsVeosCoSim_CanMessageContainerReceivedCallback](DsVeosCoSim_CanMessageContainerReceivedCallback.md)
+> callback is called.
 
-However, if the callback is not registered, each received message is buffered. Currently, the buffer size is `512`
-messages.
-If the buffer is full, new messages are discarded.
+However, if the callback is not registered, each received message is buffered.
+Currently, the buffer size is `512` messages. If the buffer is full, new messages are discarded.
 
 ## Syntax
 
@@ -60,7 +63,8 @@ A pointer to the received CAN message
 > void* userData
 
 The user data passed to the co-simulation function via the
-[DsVeosCoSim_Callbacks](../structures/DsVeosCoSim_Callbacks.md) structure. Can be `NULL`.
+[DsVeosCoSim_Callbacks](../structures/DsVeosCoSim_Callbacks.md) structure.
+Can be `NULL`.
 
 ## Return values
 

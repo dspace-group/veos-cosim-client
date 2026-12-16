@@ -1,7 +1,7 @@
 root=true
 
 [*.md]
-max_line_length = 120
+max_line_length = 100
 
 [*.{cpp,h}]
 charset = utf-8

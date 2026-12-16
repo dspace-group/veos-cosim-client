@@ -67,10 +67,14 @@ void FillWithRandom(DsVeosCoSim::EthControllerContainer& controller);
 void FillWithRandom(DsVeosCoSim::LinControllerContainer& controller);
 void FillWithRandom(DsVeosCoSim::FrControllerContainer& controller);
 
-void FillWithRandom(DsVeosCoSim::CanMessageContainer& message, DsVeosCoSim::BusControllerId controllerId);
-void FillWithRandom(DsVeosCoSim::EthMessageContainer& message, DsVeosCoSim::BusControllerId controllerId);
-void FillWithRandom(DsVeosCoSim::LinMessageContainer& message, DsVeosCoSim::BusControllerId controllerId);
-void FillWithRandom(DsVeosCoSim::FrMessageContainer& message, DsVeosCoSim::BusControllerId controllerId);
+void FillWithRandom(DsVeosCoSim::CanMessageContainer& message,
+                    DsVeosCoSim::BusControllerId controllerId);
+void FillWithRandom(DsVeosCoSim::EthMessageContainer& message,
+                    DsVeosCoSim::BusControllerId controllerId);
+void FillWithRandom(DsVeosCoSim::LinMessageContainer& message,
+                    DsVeosCoSim::BusControllerId controllerId);
+void FillWithRandom(DsVeosCoSim::FrMessageContainer& message,
+                    DsVeosCoSim::BusControllerId controllerId);
 
 [[nodiscard]] std::vector<DsVeosCoSim::IoSignalContainer> CreateSignals(size_t count);
 [[nodiscard]] std::vector<DsVeosCoSim::CanControllerContainer> CreateCanControllers(size_t count);

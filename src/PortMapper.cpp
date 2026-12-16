@@ -102,7 +102,8 @@ Result PortMapperServer::HandleClient(Channel& channel)
 Result PortMapperServer::HandleGetPort(Channel& channel)
 {
     std::string name;
-    CheckResultWithMessage(_protocol->ReadGetPort(channel.GetReader(), name), "Could not read get port frame.");
+    CheckResultWithMessage(_protocol->ReadGetPort(channel.GetReader(), name),
+                           "Could not read get port frame.");
 
     if (IsPortMapperServerVerbose()) {
         LogTrace("Get '{}'", name);
@@ -110,8 +111,10 @@ Result PortMapperServer::HandleGetPort(Channel& channel)
 
     auto search = _ports.find(name);
     if (search == _ports.end()) {
-        std::string message = fmt::format("Could not find port for dSPACE VEOS CoSim server '{}'.", name);
-        CheckResultWithMessage(_protocol->SendError(channel.GetWriter(), message), "Could not send error frame.");
+        std::string message =
+            fmt::format("Could not find port for dSPACE VEOS CoSim server '{}'.", name);
+        CheckResultWithMessage(_protocol->SendError(channel.GetWriter(), message),
+                               "Could not send error frame.");
         return CreateOk();
     }
 
@@ -124,7 +127,8 @@ Result PortMapperServer::HandleSetPort(Channel& channel)
 {
     std::string name;
     uint16_t port = 0;
-    CheckResultWithMessage(_protocol->ReadSetPort(channel.GetReader(), name, port), "Could not read set port frame.");
+    CheckResultWithMessage(_protocol->ReadSetPort(channel.GetReader(), name, port),
+                           "Could not read set port frame.");
 
     if (IsPortMapperServerVerbose()) {
         LogTrace("Set '{}': {}", name, port);
@@ -143,7 +147,8 @@ Result PortMapperServer::HandleSetPort(Channel& channel)
 Result PortMapperServer::HandleUnsetPort(Channel& channel)
 {
     std::string name;
-    CheckResultWithMessage(_protocol->ReadUnsetPort(channel.GetReader(), name), "Could not read unset port frame.");
+    CheckResultWithMessage(_protocol->ReadUnsetPort(channel.GetReader(), name),
+                           "Could not read unset port frame.");
 
     if (IsPortMapperServerVerbose()) {
         LogTrace("Unset '{}'", name);
@@ -177,8 +182,10 @@ void PortMapperServer::DumpEntries()
                                             TcpConnectionCheck checkConnection)
 {
     std::unique_ptr<ChannelServer> tcpChannelServer;
-    CheckResult(
-        CreateTcpChannelServer(GetPortMapperPort(), listenAddresses, tcpChannelServer, std::move(checkConnection)));
+    CheckResult(CreateTcpChannelServer(GetPortMapperPort(),
+                                       listenAddresses,
+                                       tcpChannelServer,
+                                       std::move(checkConnection)));
 
     std::unique_ptr<ChannelServer> localChannelServer;
     CheckResult(CreateLocalChannelServer(GetPortMapperLocalName(), localChannelServer));
@@ -201,12 +208,17 @@ namespace {
                                          std::unique_ptr<Channel>& channel,
                                          std::unique_ptr<IProtocol>& protocol)
 {
-    CheckResult(TryConnectToTcpChannel(ipAddress, GetPortMapperPort(), 0, ClientTimeoutInMilliseconds, channel));
+    CheckResult(TryConnectToTcpChannel(ipAddress,
+                                       GetPortMapperPort(),
+                                       0,
+                                       ClientTimeoutInMilliseconds,
+                                       channel));
     CheckResult(CreateProtocol(ProtocolVersion1, protocol));
     return CreateOk();
 }
 
-[[nodiscard]] Result ConnectToLocalPortMapper(std::unique_ptr<Channel>& channel, std::unique_ptr<IProtocol>& protocol)
+[[nodiscard]] Result ConnectToLocalPortMapper(std::unique_ptr<Channel>& channel,
+                                              std::unique_ptr<IProtocol>& protocol)
 {
     CheckResult(TryConnectToLocalChannel(GetPortMapperLocalName(), channel));
     if (!channel) {
@@ -218,7 +230,9 @@ namespace {
     return CreateOk();
 }
 
-[[nodiscard]] Result ReadOkOrError(IProtocol& protocol, Channel& channel, std::string_view callerName)
+[[nodiscard]] Result ReadOkOrError(IProtocol& protocol,
+                                   Channel& channel,
+                                   std::string_view callerName)
 {
     FrameKind frameKind{};
     CheckResult(protocol.ReceiveHeader(channel.GetReader(), frameKind));
@@ -229,7 +243,8 @@ namespace {
         return CreateOk();
     case FrameKind::Error: {
         std::string errorString;
-        CheckResultWithMessage(protocol.ReadError(channel.GetReader(), errorString), "Could not read error frame.");
+        CheckResultWithMessage(protocol.ReadError(channel.GetReader(), errorString),
+                               "Could not read error frame.");
         LogError(errorString);
         return CreateError();
     }
@@ -241,7 +256,9 @@ namespace {
 
 }  // namespace
 
-[[nodiscard]] Result PortMapperGetPort(const std::string& ipAddress, std::string_view serverName, uint16_t& port)
+[[nodiscard]] Result PortMapperGetPort(const std::string& ipAddress,
+                                       std::string_view serverName,
+                                       uint16_t& port)
 {
     if (IsPortMapperClientVerbose()) {
         LogTrace("PortMapperGetPort(ipAddress: '{}', serverName: '{}')", ipAddress, serverName);
@@ -251,18 +268,21 @@ namespace {
     std::unique_ptr<IProtocol> protocol;
     CheckResult(ConnectToPortMapper(ipAddress, channel, protocol));
 
-    CheckResultWithMessage(protocol->SendGetPort(channel->GetWriter(), serverName), "Could not send get port frame.");
+    CheckResultWithMessage(protocol->SendGetPort(channel->GetWriter(), serverName),
+                           "Could not send get port frame.");
 
     FrameKind frameKind{};
     CheckResult(protocol->ReceiveHeader(channel->GetReader(), frameKind));
 
     switch (frameKind) {  // NOLINT(clang-diagnostic-switch-enum)
     case FrameKind::GetPortOk:
-        CheckResultWithMessage(protocol->ReadGetPortOk(channel->GetReader(), port), "Could not receive port ok frame.");
+        CheckResultWithMessage(protocol->ReadGetPortOk(channel->GetReader(), port),
+                               "Could not receive port ok frame.");
         return CreateOk();
     case FrameKind::Error: {
         std::string errorMessage;
-        CheckResultWithMessage(protocol->ReadError(channel->GetReader(), errorMessage), "Could not read error frame.");
+        CheckResultWithMessage(protocol->ReadError(channel->GetReader(), errorMessage),
+                               "Could not read error frame.");
         LogError(errorMessage);
         return CreateError();
     }
@@ -278,7 +298,8 @@ namespace {
     std::unique_ptr<IProtocol> protocol;
     CheckResult(ConnectToLocalPortMapper(channel, protocol));
 
-    CheckResultWithMessage(protocol->SendSetPort(channel->GetWriter(), name, port), "Could not send set port frame.");
+    CheckResultWithMessage(protocol->SendSetPort(channel->GetWriter(), name, port),
+                           "Could not send set port frame.");
     return ReadOkOrError(*protocol, *channel, "PortMapperSetPort");
 }
 
@@ -288,7 +309,8 @@ namespace {
     std::unique_ptr<IProtocol> protocol;
     CheckResult(ConnectToLocalPortMapper(channel, protocol));
 
-    CheckResultWithMessage(protocol->SendUnsetPort(channel->GetWriter(), name), "Could not send unset port frame.");
+    CheckResultWithMessage(protocol->SendUnsetPort(channel->GetWriter(), name),
+                           "Could not send unset port frame.");
     return ReadOkOrError(*protocol, *channel, "PortMapperUnsetPort");
 }
 

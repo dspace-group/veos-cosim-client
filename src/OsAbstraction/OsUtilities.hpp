@@ -135,8 +135,12 @@ class SharedMemory final {
     SharedMemory(SharedMemory&& other) noexcept;
     SharedMemory& operator=(SharedMemory&& other) noexcept;
 
-    [[nodiscard]] static Result CreateOrOpen(std::string_view name, size_t size, SharedMemory& sharedMemory);
-    [[nodiscard]] static Result TryOpenExisting(std::string_view name, size_t size, SharedMemory& sharedMemory);
+    [[nodiscard]] static Result CreateOrOpen(std::string_view name,
+                                             size_t size,
+                                             SharedMemory& sharedMemory);
+    [[nodiscard]] static Result TryOpenExisting(std::string_view name,
+                                                size_t size,
+                                                SharedMemory& sharedMemory);
 
     void Close();
 
@@ -195,7 +199,10 @@ class ShmPipePart {
     ShmPipePart(ShmPipePart&& other) noexcept = default;
     ShmPipePart& operator=(ShmPipePart&& other) noexcept = default;
 
-    [[nodiscard]] static Result Create(std::string_view name, bool isWriter, bool isServer, ShmPipePart& pipe);
+    [[nodiscard]] static Result Create(std::string_view name,
+                                       bool isWriter,
+                                       bool isServer,
+                                       ShmPipePart& pipe);
 
     void Disconnect() const;
 

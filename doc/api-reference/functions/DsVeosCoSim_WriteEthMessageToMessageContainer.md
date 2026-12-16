@@ -27,7 +27,8 @@ DSVEOSCOSIM_DECL DsVeosCoSim_Result DsVeosCoSim_WriteEthMessageToMessageContaine
 
 The Ethernet message to convert.
 
-> [DsVeosCoSim_EthMessageContainer](../structures/DsVeosCoSim_EthMessageContainer.md)* messageContainer
+> [DsVeosCoSim_EthMessageContainer](../structures/DsVeosCoSim_EthMessageContainer.md)*
+> messageContainer
 
 The converted Ethernet message container as an out parameter.
 

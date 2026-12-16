@@ -38,11 +38,13 @@ typedef struct DsVeosCoSim_Callbacks {
 
 ## Members
 
-> [DsVeosCoSim_SimulationCallback](../function-pointers/DsVeosCoSim_SimulationCallback.md) simulationStartedCallback
+> [DsVeosCoSim_SimulationCallback](../function-pointers/DsVeosCoSim_SimulationCallback.md)
+> simulationStartedCallback
 
 Called when the simulation is started in VEOS.
 
-> [DsVeosCoSim_SimulationCallback](../function-pointers/DsVeosCoSim_SimulationCallback.md) simulationStoppedCallback
+> [DsVeosCoSim_SimulationCallback](../function-pointers/DsVeosCoSim_SimulationCallback.md)
+> simulationStoppedCallback
 
 Called when the simulation is stopped in VEOS.
 
@@ -51,19 +53,23 @@ Called when the simulation is stopped in VEOS.
 
 Called when the simulation is terminated in VEOS.
 
-> [DsVeosCoSim_SimulationCallback](../function-pointers/DsVeosCoSim_SimulationCallback.md) simulationPausedCallback
+> [DsVeosCoSim_SimulationCallback](../function-pointers/DsVeosCoSim_SimulationCallback.md)
+> simulationPausedCallback
 
 Called when the simulation is paused in VEOS.
 
-> [DsVeosCoSim_SimulationCallback](../function-pointers/DsVeosCoSim_SimulationCallback.md) simulationContinuedCallback
+> [DsVeosCoSim_SimulationCallback](../function-pointers/DsVeosCoSim_SimulationCallback.md)
+> simulationContinuedCallback
 
 Called when the simulation is continued in VEOS.
 
-> [DsVeosCoSim_SimulationCallback](../function-pointers/DsVeosCoSim_SimulationCallback.md) simulationBeginStepCallback
+> [DsVeosCoSim_SimulationCallback](../function-pointers/DsVeosCoSim_SimulationCallback.md)
+> simulationBeginStepCallback
 
 Called at the beginning of a simulation step.
 
-> [DsVeosCoSim_SimulationCallback](../function-pointers/DsVeosCoSim_SimulationCallback.md) simulationEndStepCallback
+> [DsVeosCoSim_SimulationCallback](../function-pointers/DsVeosCoSim_SimulationCallback.md)
+> simulationEndStepCallback
 
 Called at the end of a simulation step.
 

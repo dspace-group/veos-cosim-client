@@ -21,8 +21,8 @@
 
 ## 1 Introduction
 
-This example shows how to receive data from other co-simulation participants using receive functions instead of data
-callbacks.
+This example shows how to receive data from other co-simulation participants using receive functions
+instead of data callbacks.
 
 ## 2 Preconditions
 
@@ -112,22 +112,26 @@ void OnEndStep(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
 
 // Called when the simulation starts
 void OnStarted(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation started at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation started at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation stops
 void OnStopped(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation stopped at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation stopped at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation pauses
 void OnPaused(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation paused at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation paused at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Called when the simulation continues
 void OnContinued(DsVeosCoSim_SimulationTime simulationTime, void* userData) {
-    std::cout << "Simulation continued at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+    std::cout << "Simulation continued at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 // Will be called when a CAN message was received
@@ -137,7 +141,8 @@ void OnCanMessage(DsVeosCoSim_SimulationTime simulationTime,
                   void* userData) {
     std::cout << "Received CAN message with ID " << message->id << " with data "
               << DataToString(message->data, message->length, '-') << " from CAN controller "
-              << canController->name << " at " << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
+              << canController->name << " at "
+              << DSVEOSCOSIM_SIMULATION_TIME_TO_SECONDS(simulationTime) << " s.\n";
 }
 
 int main() {
@@ -156,7 +161,8 @@ int main() {
     }
 
     // Get CAN controllers
-    if (DsVeosCoSim_GetCanControllers(handle, &canControllersCount, &canControllers) != DsVeosCoSim_Result_Ok) {
+    if (DsVeosCoSim_GetCanControllers(handle, &canControllersCount, &canControllers)
+        != DsVeosCoSim_Result_Ok) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
         return 1;
@@ -167,7 +173,8 @@ int main() {
     }
 
     // Get outgoing signals
-    if (DsVeosCoSim_GetOutgoingSignals(handle, &outgoingSignalsCount, &outgoingSignals) != DsVeosCoSim_Result_Ok) {
+    if (DsVeosCoSim_GetOutgoingSignals(handle, &outgoingSignalsCount, &outgoingSignals)
+    != DsVeosCoSim_Result_Ok) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
         return 1;
@@ -187,7 +194,8 @@ int main() {
     // callbacks.canMessageReceivedCallback = OnCanMessage;
     // END MODIFICATION
     callbacks.userData = handle;  // Pass the handle to every callback
-    if (DsVeosCoSim_RunCallbackBasedCoSimulation(handle, callbacks) != DsVeosCoSim_Result_Disconnected) {
+    if (DsVeosCoSim_RunCallbackBasedCoSimulation(handle, callbacks)
+        != DsVeosCoSim_Result_Disconnected) {
         DsVeosCoSim_Disconnect(handle);
         DsVeosCoSim_Destroy(handle);
     }
@@ -207,9 +215,11 @@ cmake --build ./build
 
 ## 4 What it does
 
-When the `OnEndStep` function is called at the end of each simulation step, it calls the
-[DsVeosCoSim_ReceiveCanMessage](../api-reference/functions/DsVeosCoSim_ReceiveCanMessage.md) function repeatedly until
-this function returns [DsVeosCoSim_Result_Empty](../api-reference/enumerations/DsVeosCoSim_Result.md).
+When the `OnEndStep` function is called at the end of each simulation step,
+it calls the
+[DsVeosCoSim_ReceiveCanMessage](../api-reference/functions/DsVeosCoSim_ReceiveCanMessage.md)
+function repeatedly until this function returns
+[DsVeosCoSim_Result_Empty](../api-reference/enumerations/DsVeosCoSim_Result.md).
 For each received message, information on the message ID and the simulation time is printed.
 
 ## 5 Running the Co-Simulation

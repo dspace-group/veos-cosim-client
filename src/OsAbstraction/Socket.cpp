@@ -139,12 +139,14 @@ int32_t DoUnlink(const std::string& path)
     return CreateOk();
 }
 
-[[nodiscard]] Result ConvertFromInternetAddress(const sockaddr_in& ipv4Address, std::string& socketAddress)
+[[nodiscard]] Result ConvertFromInternetAddress(const sockaddr_in& ipv4Address,
+                                                std::string& socketAddress)
 {
     uint16_t port = ntohs(ipv4Address.sin_port);
 
     std::array<char, INET_ADDRSTRLEN> ipAddress{};
-    const char* ipAddressString = inet_ntop(AF_INET, &ipv4Address.sin_addr, ipAddress.data(), INET_ADDRSTRLEN);
+    const char* ipAddressString =
+        inet_ntop(AF_INET, &ipv4Address.sin_addr, ipAddress.data(), INET_ADDRSTRLEN);
     if (!ipAddressString) {
         LogError(GetLastNetworkError(), "Could not get address information.");
         return CreateError();
@@ -154,12 +156,14 @@ int32_t DoUnlink(const std::string& path)
     return CreateOk();
 }
 
-[[nodiscard]] Result ConvertFromInternetAddress(const sockaddr_in6& ipv6Address, std::string& socketAddress)
+[[nodiscard]] Result ConvertFromInternetAddress(const sockaddr_in6& ipv6Address,
+                                                std::string& socketAddress)
 {
     uint16_t port = ntohs(ipv6Address.sin6_port);
 
     std::array<char, INET6_ADDRSTRLEN> ipAddress{};
-    const char* ipAddressString = inet_ntop(AF_INET6, &ipv6Address.sin6_addr, ipAddress.data(), INET6_ADDRSTRLEN);
+    const char* ipAddressString =
+        inet_ntop(AF_INET6, &ipv6Address.sin6_addr, ipAddress.data(), INET6_ADDRSTRLEN);
     if (!ipAddressString) {
         LogError(GetLastNetworkError(), "Could not get address information.");
         return CreateError();
@@ -185,8 +189,9 @@ int32_t DoUnlink(const std::string& path)
         return CreateError();
     }
 
-    int32_t result =
-        fcntl(socketHandle.Get(), F_SETFL, flags | O_NONBLOCK);  // NOLINT(cppcoreguidelines-pro-type-vararg)
+    int32_t result = fcntl(socketHandle.Get(),
+                           F_SETFL,
+                           flags | O_NONBLOCK);  // NOLINT(cppcoreguidelines-pro-type-vararg)
     if (result < 0) {
         LogError(GetLastNetworkError(), "Could not switch to non-blocking mode.");
         return CreateError();
@@ -212,8 +217,9 @@ int32_t DoUnlink(const std::string& path)
         return CreateError();
     }
 
-    int32_t result =
-        fcntl(socketHandle.Get(), F_SETFL, flags & ~O_NONBLOCK);  // NOLINT(cppcoreguidelines-pro-type-vararg)
+    int32_t result = fcntl(socketHandle.Get(),
+                           F_SETFL,
+                           flags & ~O_NONBLOCK);  // NOLINT(cppcoreguidelines-pro-type-vararg)
     if (result < 0) {
         LogError(GetLastNetworkError(), "Could not switch to blocking mode.");
         return CreateError();
@@ -288,7 +294,8 @@ int32_t DoUnlink(const std::string& path)
     return CheckSocketError(socketHandle);
 }
 
-[[nodiscard]] Result ConvertAddressFamily(int32_t addressFamily, AddressFamily& convertedAddressFamily)
+[[nodiscard]] Result ConvertAddressFamily(int32_t addressFamily,
+                                          AddressFamily& convertedAddressFamily)
 {
     switch (addressFamily) {
 #ifndef _WIN32
@@ -371,11 +378,10 @@ int32_t DoUnlink(const std::string& path)
 
 [[nodiscard]] Result EnableExclusiveListenAddress(const SocketHandle& socketHandle)
 {
-    // Overlapping binds (same address twice or wildcard plus specific address on the same port) must fail on
-    // all platforms.
-    // On Linux, SO_REUSEADDR still rejects them for listening sockets and only allows rebinding while connections are
-    // in TIME_WAIT.
-    // On Windows, SO_REUSEADDR would allow them, so SO_EXCLUSIVEADDRUSE is used instead.
+    // Overlapping binds (same address twice or wildcard plus specific address on the same port)
+    // must fail on all platforms. On Linux, SO_REUSEADDR still rejects them for listening sockets
+    // and only allows rebinding while connections are in TIME_WAIT. On Windows, SO_REUSEADDR would
+    // allow them, so SO_EXCLUSIVEADDRUSE is used instead.
 #ifdef _WIN32
     int32_t flags = 1;
     int32_t result = setsockopt(socketHandle.Get(),
@@ -394,12 +400,16 @@ int32_t DoUnlink(const std::string& path)
 #endif
 }
 
-[[nodiscard]] Result Bind(const SocketHandle& socketHandle, const std::string& ipAddress, uint16_t port)
+[[nodiscard]] Result Bind(const SocketHandle& socketHandle,
+                          const std::string& ipAddress,
+                          uint16_t port)
 {
     UniqueAddressInfo addressInfo{};
     CheckResult(ConvertToNumericAddress(ipAddress, port, addressInfo));
 
-    int32_t result = bind(socketHandle.Get(), addressInfo->ai_addr, static_cast<SocketLength>(addressInfo->ai_addrlen));
+    int32_t result = bind(socketHandle.Get(),
+                          addressInfo->ai_addr,
+                          static_cast<SocketLength>(addressInfo->ai_addrlen));
     if (result != 0) {
         LogError(GetLastNetworkError(), "Could not bind socket to {}:{}.", ipAddress, port);
         return CreateError();
@@ -430,7 +440,8 @@ int32_t DoUnlink(const std::string& path)
 {
     sockaddr_un address = CreateUnixAddress(path);
 
-    int32_t result = bind(socketHandle.Get(), reinterpret_cast<sockaddr*>(&address), sizeof address);
+    int32_t result =
+        bind(socketHandle.Get(), reinterpret_cast<sockaddr*>(&address), sizeof address);
     if (result != 0) {
         LogError(GetLastNetworkError(), "Could not bind socket.");
         return CreateError();
@@ -458,7 +469,8 @@ int32_t DoUnlink(const std::string& path)
     auto addressLength = static_cast<SocketLength>(sizeof(address));
     address.sin_family = AF_INET;
 
-    int32_t result = getsockname(socketHandle.Get(), reinterpret_cast<sockaddr*>(&address), &addressLength);
+    int32_t result =
+        getsockname(socketHandle.Get(), reinterpret_cast<sockaddr*>(&address), &addressLength);
     if (result != 0) {
         LogError(GetLastNetworkError(), "Could not get local socket address.");
         return CreateError();
@@ -474,7 +486,8 @@ int32_t DoUnlink(const std::string& path)
     auto addressLength = static_cast<SocketLength>(sizeof(address));
     address.sin6_family = AF_INET6;
 
-    int32_t result = getsockname(socketHandle.Get(), reinterpret_cast<sockaddr*>(&address), &addressLength);
+    int32_t result =
+        getsockname(socketHandle.Get(), reinterpret_cast<sockaddr*>(&address), &addressLength);
     if (result != 0) {
         LogError(GetLastNetworkError(), "Could not get local socket address.");
         return CreateError();
@@ -484,13 +497,15 @@ int32_t DoUnlink(const std::string& path)
     return CreateOk();
 }
 
-[[nodiscard]] Result GetRemoteAddressForIpv4(const SocketHandle& socketHandle, std::string& remoteAddress)
+[[nodiscard]] Result GetRemoteAddressForIpv4(const SocketHandle& socketHandle,
+                                             std::string& remoteAddress)
 {
     sockaddr_in address{};
     address.sin_family = AF_INET;
     auto addressLength = static_cast<SocketLength>(sizeof(address));
 
-    int32_t result = getpeername(socketHandle.Get(), reinterpret_cast<sockaddr*>(&address), &addressLength);
+    int32_t result =
+        getpeername(socketHandle.Get(), reinterpret_cast<sockaddr*>(&address), &addressLength);
     if (result != 0) {
         LogError(GetLastNetworkError(), "Could not get remote socket address.");
         return CreateError();
@@ -499,13 +514,15 @@ int32_t DoUnlink(const std::string& path)
     return ConvertFromInternetAddress(address, remoteAddress);
 }
 
-[[nodiscard]] Result GetRemoteAddressForIpv6(const SocketHandle& socketHandle, std::string& remoteAddress)
+[[nodiscard]] Result GetRemoteAddressForIpv6(const SocketHandle& socketHandle,
+                                             std::string& remoteAddress)
 {
     sockaddr_in6 address{};
     address.sin6_family = AF_INET6;
     auto addressLength = static_cast<SocketLength>(sizeof(address));
 
-    int32_t result = getpeername(socketHandle.Get(), reinterpret_cast<sockaddr*>(&address), &addressLength);
+    int32_t result =
+        getpeername(socketHandle.Get(), reinterpret_cast<sockaddr*>(&address), &addressLength);
     if (result != 0) {
         LogError(GetLastNetworkError(), "Could not get remote socket address.");
         return CreateError();
@@ -556,7 +573,8 @@ int32_t DoUnlink(const std::string& path)
 {
     int32_t addressFamily = addressInfo.ai_family;
 
-    socketHandle = SocketHandle(socket(addressFamily, addressInfo.ai_socktype, addressInfo.ai_protocol));
+    socketHandle =
+        SocketHandle(socket(addressFamily, addressInfo.ai_socktype, addressInfo.ai_protocol));
     if (!socketHandle.IsValid()) {
         return CreateError();
     }
@@ -717,7 +735,10 @@ SocketClient::~SocketClient() noexcept
 
     while (currentAddressInfo) {
         SocketHandle socketHandle;
-        if (!IsOk(ConnectInternal(*currentAddressInfo, localPort, timeoutInMilliseconds, socketHandle))) {
+        if (!IsOk(ConnectInternal(*currentAddressInfo,
+                                  localPort,
+                                  timeoutInMilliseconds,
+                                  socketHandle))) {
             currentAddressInfo = currentAddressInfo->ai_next;
             continue;
         }
@@ -763,7 +784,8 @@ SocketClient::~SocketClient() noexcept
 
     sockaddr_un address = CreateUnixAddress(path);
 
-    int32_t result = connect(socketHandle.Get(), reinterpret_cast<sockaddr*>(&address), sizeof address);
+    int32_t result =
+        connect(socketHandle.Get(), reinterpret_cast<sockaddr*>(&address), sizeof address);
     if (result != 0) {
         return CreateNotConnected();
     }
@@ -809,7 +831,9 @@ void SocketClient::Disconnect()
     return CreateOk();
 }
 
-[[nodiscard]] Result SocketClient::Receive(void* destination, size_t size, size_t& receivedSize) const
+[[nodiscard]] Result SocketClient::Receive(void* destination,
+                                           size_t size,
+                                           size_t& receivedSize) const
 {
     if (!IsConnected()) {
         return CreateNotConnected();
@@ -822,7 +846,8 @@ void SocketClient::Disconnect()
 
 #ifdef _WIN32
     int32_t chunkSize = static_cast<int32_t>(std::min<size_t>(size, INT32_MAX));
-    int32_t receivedSizeTmp = recv(_socketHandle.Get(), static_cast<char*>(destination), chunkSize, 0);
+    int32_t receivedSizeTmp =
+        recv(_socketHandle.Get(), static_cast<char*>(destination), chunkSize, 0);
 #else
     ssize_t receivedSizeTmp = recv(_socketHandle.Get(), destination, size, MSG_NOSIGNAL);
 #endif
@@ -950,7 +975,9 @@ SocketListener::SocketListener(SocketHandle socketHandle, AddressFamily addressF
 
 #else
 
-SocketListener::SocketListener(SocketHandle socketHandle, AddressFamily addressFamily, std::string path)
+SocketListener::SocketListener(SocketHandle socketHandle,
+                               AddressFamily addressFamily,
+                               std::string path)
     : _socketHandle(std::move(socketHandle))
     , _addressFamily(addressFamily)
     , _path(std::move(path))
@@ -965,7 +992,9 @@ SocketListener::~SocketListener() noexcept
     Stop();
 }
 
-[[nodiscard]] Result SocketListener::Create(const std::string& ipAddress, uint16_t port, SocketListener& listener)
+[[nodiscard]] Result SocketListener::Create(const std::string& ipAddress,
+                                            uint16_t port,
+                                            SocketListener& listener)
 {
     UniqueAddressInfo addressInfo{};
     CheckResult(ConvertToNumericAddress(ipAddress, port, addressInfo));
@@ -973,7 +1002,8 @@ SocketListener::~SocketListener() noexcept
     AddressFamily addressFamily{};
     CheckResult(ConvertAddressFamily(addressInfo->ai_family, addressFamily));
 
-    SocketHandle socketHandle(socket(addressInfo->ai_family, addressInfo->ai_socktype, addressInfo->ai_protocol));
+    SocketHandle socketHandle(
+        socket(addressInfo->ai_family, addressInfo->ai_socktype, addressInfo->ai_protocol));
     if (!socketHandle.IsValid()) {
         LogError(GetLastNetworkError(), "Could not create TCP socket.");
         return CreateError();

@@ -82,7 +82,9 @@ class ServerWrapper final {
         return _server->Terminate(simulationTime, TerminateReason::Error);
     }
 
-    [[nodiscard]] Result Write(IoSignalId signalId, uint32_t length, const std::vector<uint8_t>& value)
+    [[nodiscard]] Result Write(IoSignalId signalId,
+                               uint32_t length,
+                               const std::vector<uint8_t>& value)
     {
         std::scoped_lock lock(_mutex);
         return _server->Write(signalId, length, value.data());
@@ -259,8 +261,9 @@ void StopPerformanceMeasurement()
 
     PerformanceMeasurementActive = false;
 
-    double seconds =
-        std::chrono::duration<double>(std::chrono::steady_clock::now() - PerformanceMeasurementStart).count();
+    double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() -
+                                                   PerformanceMeasurementStart)
+                         .count();
     if (seconds > 0.0) {
         LogInfo("Performance: {:.1f} steps per second average ({} steps in {:.3f} s).",
                 static_cast<double>(PerformanceStepCount) / seconds,
@@ -424,8 +427,8 @@ void StopSimulationThread()
     StopSimulationThreadFlag = true;
 
     if (SimulationThreadId == std::this_thread::get_id()) {
-        // It's called from inside the simulation thread. That won't work. So let the next simulation thread starter
-        // join this thread
+        // It's called from inside the simulation thread. That won't work. So let the next
+        // simulation thread starter join this thread
         return;
     }
 
